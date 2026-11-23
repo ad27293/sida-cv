@@ -9,7 +9,7 @@
   --fs-body: clamp(14px, 1.0649vw + 9.666px, 25px);
   --fs-small: clamp(14px, 0.5808vw + 11.636px, 20px);
   --header-pt: clamp(24px, 2.1297vw + 15.332px, 46px);
-  --header-pb: clamp(9px, 24.334px - 1.0649vw, 20px);
+  --header-pb: clamp(9.5px, 24.834px - 1.0649vw, 20.5px);
   --nav-row-gap: 16px;
   --nav-mt: clamp(0px, 1.3553vw - 5.516px, 14px);
   --hero-h: clamp(771px, 833.7299px - 4.3562vw, 816px);
@@ -61,7 +61,7 @@
     --fs-body: 3.4398vw;
     --fs-small: 3.4398vw;
     --header-pt: 5.8968vw;
-    --header-pb: 4.914vw;
+    --header-pb: 5.0369vw;
     --nav-row-gap: 3.9312vw;
     --nav-mt: 0vw;
     --hero-h: 200.4914vw;

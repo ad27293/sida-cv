@@ -34,6 +34,56 @@
     </section>
 
     <section class="works" id="work" aria-labelledby="works-title">
+      <div class="container">
+        <h2 class="works__title display" id="works-title" data-i18n="worksTitle">Selected Works</h2>
+      </div>
+
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-labelledby="works-title">
+        <div class="carousel__shade carousel__shade--prev" aria-hidden="true"></div>
+        <div class="carousel__shade carousel__shade--next" aria-hidden="true"></div>
+
+        <div class="container">
+          <ul class="carousel__track" data-carousel-track tabindex="0">
+          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="1 / 4">
+            <a class="project" href="#">
+              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="001">PROJECT 001 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
+              <div class="project__media" aria-hidden="true"></div>
+            </a>
+          </li>
+          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="2 / 4">
+            <a class="project" href="#">
+              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="002">PROJECT 002 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
+              <div class="project__media" aria-hidden="true"></div>
+            </a>
+          </li>
+          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="3 / 4">
+            <a class="project" href="#">
+              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="003">PROJECT 003 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
+              <div class="project__media" aria-hidden="true"></div>
+            </a>
+          </li>
+          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="4 / 4">
+            <a class="project" href="#">
+              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="004">PROJECT 004 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
+              <div class="project__media" aria-hidden="true"></div>
+            </a>
+          </li>
+          </ul>
+        </div>
+
+        <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Previous project" data-i18n-aria="prevLabel">
+          <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
+            <circle cx="22" cy="22" r="21.5" />
+            <path d="M25.6 13.5 17.4 22l8.2 8.5" />
+          </svg>
+        </button>
+        <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Next project" data-i18n-aria="nextLabel">
+          <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
+            <circle cx="22" cy="22" r="21.5" />
+            <path d="m22.1 13 8.25 8.5-8.25 8.5" />
+          </svg>
+        </button>
+      </div>
     </section>
 
     <section class="specialised" aria-labelledby="specialised-title">
@@ -47,5 +97,6 @@
   </main>
 
   <script src="js/main.js" defer></script>
+  <script src="js/carousel.js" defer></script>
 </body>
 </html>

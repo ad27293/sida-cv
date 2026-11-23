@@ -195,3 +195,151 @@ body {
     border-width: 0.5px;
   }
 }
+
+/* ==========================================================================
+   Selected Works – karusell
+   Två kort syns åt gången. Korten bläddras med pilarna (desktop) eller
+   genom att svepa (mobil). Skuggorna i kanterna antyder nästa kort.
+   ========================================================================== */
+.works {
+  margin-top: var(--works-mt);
+}
+
+.works__title {
+  font-size: var(--fs-h2);
+}
+
+.carousel {
+  /* Titelns höjd: två rader på mobil, en rad på desktop */
+  --title-h: calc(var(--fs-project) * var(--lh-body) * 2);
+  --card-top: calc(var(--title-h) + var(--works-title-gap));
+
+  position: relative;
+  max-width: var(--frame);
+  margin-inline: auto;
+  margin-top: var(--works-title-mt);
+}
+
+.carousel__track {
+  display: flex;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__item {
+  flex: 0 0 calc((100% - var(--card-gap)) / 2);
+  scroll-snap-align: start;
+}
+
+.project {
+  display: block;
+}
+
+.project__title {
+  font-size: var(--fs-project);
+  font-weight: 400;
+  line-height: var(--lh-body);
+}
+
+.project__line {
+  display: block;
+}
+
+.project__media {
+  height: var(--card-h);
+  margin-top: var(--works-title-gap);
+  background: var(--c-grey);
+}
+
+.carousel__shade {
+  position: absolute;
+  top: calc(var(--card-top) + var(--shade-top));
+  width: var(--shade-w);
+  height: var(--shade-h);
+  pointer-events: none;
+}
+
+.carousel__shade--prev {
+  left: 0;
+  background: linear-gradient(to left, var(--c-shade) 35.096%, var(--c-shade-light));
+}
+
+.carousel__shade--next {
+  right: 0;
+  background: linear-gradient(to right, var(--c-shade) 35.096%, var(--c-shade-light));
+}
+
+.carousel__arrow {
+  position: absolute;
+  top: calc(var(--card-top) + var(--card-h) / 2 - var(--arrow-size) / 2);
+  display: none;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+
+.carousel__arrow:active {
+  transform: scale(0.94);
+}
+
+.carousel__arrow--prev {
+  left: calc(var(--gutter) + var(--arrow-inset));
+}
+
+.carousel__arrow--next {
+  right: calc(var(--gutter) + 17.72px);
+}
+
+.carousel__arrow svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.carousel__arrow circle {
+  fill: var(--c-grey);
+  stroke: var(--c-black);
+  stroke-width: 1;
+}
+
+.carousel__arrow path {
+  fill: none;
+  stroke: var(--c-black);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+  .carousel {
+    --title-h: calc(var(--fs-project) * var(--lh-body));
+  }
+
+  .project__line {
+    display: inline;
+  }
+
+  .carousel__shade--next {
+    background: linear-gradient(to left, var(--c-shade-light), var(--c-shade) 62.5%);
+  }
+
+  .carousel__arrow {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    scroll-behavior: auto;
+  }
+}

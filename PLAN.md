@@ -52,7 +52,7 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
   och den rundade CTA-knappen.
 - [x] **3. Selected Works.** Rubrik, karusell med 4 kort (titel + grå yta), sidoskuggor i kanterna,
   pilknappar (cirklar med chevron) och bläddring med JS, svep på mobil och tangentbord.
-- [ ] **4. Specialised in och About me.** Fullbredd-platshållaren med rubrik och linje, och About me
+- [x] **4. Specialised in och About me.** Fullbredd-platshållaren med rubrik och linje, och About me
   med rubrik och platshållare.
 - [ ] **5. Contact och footer.** Grå sektion, rubrik och ingress, rader med linjer (GET IN TOUCH +
   e-post, SOCIALS + tre länkar) och språkvalet längst ner.
