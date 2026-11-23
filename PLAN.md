@@ -1,0 +1,72 @@
+# Plan – portfolio (Greybox)
+
+Bygger sidan **Greybox** i Figma-filen
+[Untitled](https://www.figma.com/design/3FEUesgBqyL9FK0paik4L5/Untitled?node-id=51-158)
+som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
+
+- **Desktop:** frame `Desc` (51:153), 1440 px bred
+- **Mobil:** frame `Mobile` (51:152), 407 px bred
+
+## Beslut
+
+| Fråga | Beslut |
+|---|---|
+| Vilken design | Greyboxen, exakt som den ser ut: rutmönstrade platshållare, gråa ytor, texterna "Rubrik" och "CTA". |
+| Teknik | HTML + vanlig CSS + vanlig JavaScript. Inga ramverk och inget byggsteg. |
+| Typsnitt | Krona One (rubriker, meny, CTA) och Inter (brödtext), från Google Fonts. |
+| Responsivitet | Mobile first. Alla mått skalas flytande med `clamp()` mellan mobildesignen (407 px) och desktopdesignen (1440 px), så att sidan ser likadan ut i alla storlekar. Under 407 px skalas mobildesignen ner proportionellt. Över 1440 px låses måtten på desktopvärdena, och innehållet centreras medan bakgrunderna går kant i kant. |
+| Interaktivitet | Allt ska gå att klicka på, men leder ingenstans (`href="#"` med `preventDefault`). Undantagen är karusellen, e-postlänken och språkbytet, som fungerar på riktigt. |
+| Selected Works | En karusell med 4 projekt som man bläddrar i med pilarna (och genom att svepa på mobil). Korten går att klicka på men öppnar inget. |
+| Specialised in / About me | Rutmönstrade platshållare tills innehållet kommer. |
+| Kontakt | `aicha_vbg@icloud.com` är en `mailto:`-länk. Aicha El Ouni = LinkedIn, aicha.elouni = Instagram, aicha.elouni = TikTok (klickbara, riktiga adresser läggs in när de finns). |
+| Språk | SVENSKA/ENGELSKA byter språk på riktigt (sv/en). Standard är engelska, som i designen. Valet sparas i webbläsaren och `<html lang>` uppdateras. |
+| Webbläsare | Senaste versionerna av Chrome, Safari (macOS + iOS), Firefox och Edge. |
+| Commits | En commit per steg, meddelanden på svenska. |
+
+## Designvärden från Figma
+
+**Färger:** vit `#ffffff`, svart `#000000`, grå yta `#d9d9d9`, karusellens sidoskuggor
+`rgba(217,217,217,.65)` → `rgba(255,255,255,.65)`.
+
+**Typografi** (radhöjd 100 %, ingen bokstavsavstånd):
+
+| Stil | Typsnitt | Mobil | Desktop |
+|---|---|---|---|
+| Logo ("Rubrik") | Krona One | 20 px | 30 px |
+| Meny | Krona One | 14 px | 15 px |
+| CTA | Krona One | 18 px | 30 px |
+| Rubrik (H2) | Krona One | 28 px | 60 px |
+| Brödtext stor (ingress, projekttitel) | Inter | 16 / 14 px | 30 px |
+| Brödtext (kontaktrader) | Inter | 14 px | 25 px |
+| Liten (språkval) | Inter | 14 px | 20 px |
+
+**Sidmarginal:** 24 px (mobil) → 115 px (desktop).
+
+## Steg
+
+- [ ] **0. Uppsättning.** Git-repo, `PLAN.md`, `README.md` och `.gitignore`.
+- [ ] **1. Grund.** HTML-skelett med semantiska sektioner (`header`, `main`, `section`, `footer`),
+  typsnitt, CSS-reset, CSS-variabler för färger, typografi och flytande mått, samt platshållarbilden
+  (rutmönstret) från Figma.
+- [ ] **2. Header och hero.** "Rubrik" + menyn (Work, About, Contact, CV), heroytan med rutmönster
+  och den rundade CTA-knappen.
+- [ ] **3. Selected Works.** Rubrik, karusell med 4 kort (titel + grå yta), sidoskuggor i kanterna,
+  pilknappar (cirklar med chevron) och bläddring med JS, svep på mobil och tangentbord.
+- [ ] **4. Specialised in och About me.** Fullbredd-platshållaren med rubrik och linje, och About me
+  med rubrik och platshållare.
+- [ ] **5. Contact och footer.** Grå sektion, rubrik och ingress, rader med linjer (GET IN TOUCH +
+  e-post, SOCIALS + tre länkar) och språkvalet längst ner.
+- [ ] **6. Språkbyte.** Svenska och engelska texter, växling via SVENSKA/ENGELSKA, sparat val och
+  `lang`-attribut.
+- [ ] **7. Responsivitet och pixelkontroll.** Jämförelse mot Figma vid 407 och 1440 px, kontroll av
+  mellanbredder (320, 768, 1024, 1920 px) och finjustering av avstånd.
+- [ ] **8. Tillgänglighet och slutkontroll.** Fokusmarkeringar, alt-texter och aria-etiketter,
+  validering av HTML och CSS, test i flera webbläsare, och uppdaterad README.
+
+## Saker att känna till i designen
+
+- Rubriken "Specialised in.." ligger ovanpå platshållarbildens överkant (x = 7 px på desktop) och har
+  en heldragen linje under sig. Det byggs som i designen.
+- Mobilvyn visar två kort i karusellen samtidigt, precis som desktop. Övriga kort nås med pilarna
+  eller genom att svepa. Pilarna finns bara i desktopdesignen, så på mobil bläddrar man genom att
+  svepa (inga extra pilar läggs till, för att följa designen exakt).
