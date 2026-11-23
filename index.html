@@ -15,10 +15,22 @@
 </head>
 <body>
   <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="site-header__logo display" href="#" data-i18n="logo">Rubrik</a>
+      <nav class="site-nav" aria-label="Huvudmeny" data-i18n-aria="navLabel">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link display" href="#" data-i18n="navWork">Work</a></li>
+          <li><a class="site-nav__link display" href="#" data-i18n="navAbout">About</a></li>
+          <li><a class="site-nav__link display" href="#" data-i18n="navContact">Contact</a></li>
+          <li><a class="site-nav__link display" href="#" data-i18n="navCv">CV</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="hero" aria-label="Intro">
+    <section class="hero placeholder" aria-label="Intro" data-i18n-aria="heroLabel">
+      <a class="hero__cta display" href="#" data-i18n="cta">CTA</a>
     </section>
 
     <section class="works" id="work" aria-labelledby="works-title">
@@ -33,5 +45,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
     </section>
   </main>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

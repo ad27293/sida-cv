@@ -50,7 +50,7 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
   (rutmönstret) från Figma.
 - [x] **2. Header och hero.** "Rubrik" + menyn (Work, About, Contact, CV), heroytan med rutmönster
   och den rundade CTA-knappen.
-- [ ] **3. Selected Works.** Rubrik, karusell med 4 kort (titel + grå yta), sidoskuggor i kanterna,
+- [x] **3. Selected Works.** Rubrik, karusell med 4 kort (titel + grå yta), sidoskuggor i kanterna,
   pilknappar (cirklar med chevron) och bläddring med JS, svep på mobil och tangentbord.
 - [ ] **4. Specialised in och About me.** Fullbredd-platshållaren med rubrik och linje, och About me
   med rubrik och platshållare.

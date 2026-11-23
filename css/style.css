@@ -115,3 +115,83 @@ body {
   outline: 2px solid var(--c-black);
   outline-offset: 3px;
 }
+
+/* ==========================================================================
+   Header
+   Mobil: logga överst, menyn på egen rad (space-between).
+   Desktop (>= 768 px): logga till vänster, menyn på samma rad med samma
+   kolumnpositioner som i Figma (Work 425, About 710, Contact 984, CV högerkant).
+   ========================================================================== */
+.site-header__inner {
+  display: grid;
+  row-gap: var(--nav-row-gap);
+  padding-top: var(--header-pt);
+  padding-bottom: var(--header-pb);
+}
+
+.site-header__logo {
+  justify-self: start;
+  font-size: var(--fs-logo);
+}
+
+.site-nav__list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.site-nav__link {
+  display: block;
+  font-size: var(--fs-nav);
+}
+
+@media (min-width: 768px) {
+  .site-header__inner {
+    /* 310 = 425 - 115 (menyns start), 900 = 1325 - 425 (menyns bredd) */
+    grid-template-columns: 310fr 900fr;
+    align-items: start;
+  }
+
+  .site-nav {
+    margin-top: var(--nav-mt);
+  }
+
+  .site-nav__list {
+    display: grid;
+    /* Work → About 285, About → Contact 273.8, Contact → CV 314.2, CV 27 */
+    grid-template-columns: 285fr 273.8fr 314.2fr auto;
+  }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--hero-h);
+  padding-bottom: var(--cta-bottom);
+}
+
+.hero__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cta-w);
+  height: var(--cta-h);
+  border: 1px solid var(--c-black);
+  border-radius: calc(var(--cta-h) / 2);
+  font-size: var(--fs-cta);
+  transition: background-color 0.2s ease;
+}
+
+.hero__cta:active {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+@media (min-width: 1024px) {
+  .hero__cta {
+    border-width: 0.5px;
+  }
+}
