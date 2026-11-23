@@ -90,6 +90,14 @@ body {
   padding-inline: var(--gutter);
 }
 
+/* 1440 px-ramen utan sidmarginal (för element med egna x-positioner) */
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame);
+  margin-inline: auto;
+}
+
 /* Rutmönstrad platshållare (samma bild som i Figma, beskuren med "cover") */
 .placeholder {
   background: var(--c-white) var(--placeholder) center / cover no-repeat;
@@ -342,4 +350,48 @@ body {
   .carousel__track {
     scroll-behavior: auto;
   }
+}
+
+/* ==========================================================================
+   Specialised in
+   Rubriken ligger ovanpå platshållarens överkant, med en linje i full bredd.
+   ========================================================================== */
+.specialised {
+  position: relative;
+  height: var(--spec-h);
+  margin-top: var(--spec-mt);
+}
+
+.specialised::after {
+  content: "";
+  position: absolute;
+  top: var(--spec-line-top);
+  left: 0;
+  right: 0;
+  height: var(--line-w);
+  background: var(--c-black);
+}
+
+.specialised__title {
+  padding-left: var(--spec-x);
+  font-size: var(--fs-h2);
+}
+
+/* ==========================================================================
+   About me
+   ========================================================================== */
+.about {
+  margin-top: var(--about-mt);
+}
+
+.about__title {
+  padding-left: var(--about-x);
+  font-size: var(--fs-h2);
+}
+
+.about__media {
+  height: var(--about-img-h);
+  margin-top: var(--about-img-mt);
+  margin-left: var(--about-img-x);
+  margin-right: var(--about-img-xr);
 }

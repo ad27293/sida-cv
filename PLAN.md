@@ -54,7 +54,7 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
   pilknappar (cirklar med chevron) och bläddring med JS, svep på mobil och tangentbord.
 - [x] **4. Specialised in och About me.** Fullbredd-platshållaren med rubrik och linje, och About me
   med rubrik och platshållare.
-- [ ] **5. Contact och footer.** Grå sektion, rubrik och ingress, rader med linjer (GET IN TOUCH +
+- [x] **5. Contact och footer.** Grå sektion, rubrik och ingress, rader med linjer (GET IN TOUCH +
   e-post, SOCIALS + tre länkar) och språkvalet längst ner.
 - [ ] **6. Språkbyte.** Svenska och engelska texter, växling via SVENSKA/ENGELSKA, sparat val och
   `lang`-attribut.
