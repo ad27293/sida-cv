@@ -58,7 +58,7 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
   e-post, SOCIALS + tre länkar) och språkvalet längst ner.
 - [x] **6. Språkbyte.** Svenska och engelska texter, växling via SVENSKA/ENGELSKA, sparat val och
   `lang`-attribut.
-- [ ] **7. Responsivitet och pixelkontroll.** Jämförelse mot Figma vid 407 och 1440 px, kontroll av
+- [x] **7. Responsivitet och pixelkontroll.** Jämförelse mot Figma vid 407 och 1440 px, kontroll av
   mellanbredder (320, 768, 1024, 1920 px) och finjustering av avstånd.
 - [ ] **8. Tillgänglighet och slutkontroll.** Fokusmarkeringar, alt-texter och aria-etiketter,
   validering av HTML och CSS, test i flera webbläsare, och uppdaterad README.

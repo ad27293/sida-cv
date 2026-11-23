@@ -395,3 +395,82 @@ body {
   margin-left: var(--about-img-x);
   margin-right: var(--about-img-xr);
 }
+
+/* ==========================================================================
+   Contact och footer (grå yta)
+   Linjerna ligger ovanför sin y-position i Figma, därför dras linjens
+   tjocklek av från avstånden ovanför.
+   ========================================================================== */
+.contact,
+.site-footer {
+  background: var(--c-grey);
+}
+
+.contact {
+  margin-top: var(--contact-mt);
+  padding-top: var(--contact-pt);
+}
+
+.contact__title {
+  font-size: var(--fs-h2);
+  text-align: center;
+}
+
+.contact__lead {
+  max-width: var(--contact-lead-w);
+  margin: var(--contact-lead-mt) auto 0;
+  font-size: var(--fs-lead);
+  text-align: center;
+}
+
+/* Linjen ritas som bakgrund (i stället för border) så att 1,5 px-tjockleken
+   inte avrundas nedåt av webbläsaren */
+.contact__row,
+.site-footer__row {
+  background: linear-gradient(var(--c-black), var(--c-black)) top left / 100% var(--line-w) no-repeat;
+  font-size: var(--fs-body);
+}
+
+.contact__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: calc(var(--row-gap-1) - var(--line-w));
+  padding-top: calc(var(--line-w) + var(--row-pt));
+}
+
+.contact__lead + .contact__row {
+  margin-top: calc(var(--contact-line-mt) - var(--line-w));
+}
+
+.contact__label {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.contact__link {
+  display: inline-block;
+}
+
+.contact__socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--socials-gap);
+  text-align: right;
+}
+
+.site-footer {
+  padding-top: calc(var(--row-gap-2) - var(--line-w));
+  padding-bottom: var(--contact-pb);
+}
+
+.site-footer__row {
+  padding-top: calc(var(--line-w) + var(--lang-pt));
+  font-size: var(--fs-small);
+}
+
+.lang-switch__btn {
+  text-transform: uppercase;
+}
