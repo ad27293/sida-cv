@@ -44,8 +44,8 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
 
 ## Steg
 
-- [ ] **0. Uppsättning.** Git-repo, `PLAN.md`, `README.md` och `.gitignore`.
-- [ ] **1. Grund.** HTML-skelett med semantiska sektioner (`header`, `main`, `section`, `footer`),
+- [x] **0. Uppsättning.** Git-repo, `PLAN.md`, `README.md` och `.gitignore`.
+- [x] **1. Grund.** HTML-skelett med semantiska sektioner (`header`, `main`, `section`, `footer`),
   typsnitt, CSS-reset, CSS-variabler för färger, typografi och flytande mått, samt platshållarbilden
   (rutmönstret) från Figma.
 - [ ] **2. Header och hero.** "Rubrik" + menyn (Work, About, Contact, CV), heroytan med rutmönster
