@@ -48,7 +48,7 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
 - [x] **1. Grund.** HTML-skelett med semantiska sektioner (`header`, `main`, `section`, `footer`),
   typsnitt, CSS-reset, CSS-variabler för färger, typografi och flytande mått, samt platshållarbilden
   (rutmönstret) från Figma.
-- [ ] **2. Header och hero.** "Rubrik" + menyn (Work, About, Contact, CV), heroytan med rutmönster
+- [x] **2. Header och hero.** "Rubrik" + menyn (Work, About, Contact, CV), heroytan med rutmönster
   och den rundade CTA-knappen.
 - [ ] **3. Selected Works.** Rubrik, karusell med 4 kort (titel + grå yta), sidoskuggor i kanterna,
   pilknappar (cirklar med chevron) och bläddring med JS, svep på mobil och tangentbord.
