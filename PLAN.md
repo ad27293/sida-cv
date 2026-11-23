@@ -60,7 +60,7 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
   `lang`-attribut.
 - [x] **7. Responsivitet och pixelkontroll.** Jämförelse mot Figma vid 407 och 1440 px, kontroll av
   mellanbredder (320, 768, 1024, 1920 px) och finjustering av avstånd.
-- [ ] **8. Tillgänglighet och slutkontroll.** Fokusmarkeringar, alt-texter och aria-etiketter,
+- [x] **8. Tillgänglighet och slutkontroll.** Fokusmarkeringar, alt-texter och aria-etiketter,
   validering av HTML och CSS, test i flera webbläsare, och uppdaterad README.
 
 ## Saker att känna till i designen
