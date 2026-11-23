@@ -56,7 +56,7 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
   med rubrik och platshållare.
 - [x] **5. Contact och footer.** Grå sektion, rubrik och ingress, rader med linjer (GET IN TOUCH +
   e-post, SOCIALS + tre länkar) och språkvalet längst ner.
-- [ ] **6. Språkbyte.** Svenska och engelska texter, växling via SVENSKA/ENGELSKA, sparat val och
+- [x] **6. Språkbyte.** Svenska och engelska texter, växling via SVENSKA/ENGELSKA, sparat val och
   `lang`-attribut.
 - [ ] **7. Responsivitet och pixelkontroll.** Jämförelse mot Figma vid 407 och 1440 px, kontroll av
   mellanbredder (320, 768, 1024, 1920 px) och finjustering av avstånd.

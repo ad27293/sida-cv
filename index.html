@@ -100,8 +100,36 @@
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="contact__title display" id="contact-title" data-i18n="contactTitle">Contact</h2>
+        <p class="contact__lead" data-i18n="contactLead">Feel free to contact me for future job partnership</p>
+
+        <div class="contact__row">
+          <h3 class="contact__label" data-i18n="getInTouch">GET IN TOUCH</h3>
+          <a class="contact__link" href="mailto:aicha_vbg@icloud.com">aicha_vbg@icloud.com</a>
+        </div>
+
+        <div class="contact__row contact__row--socials">
+          <h3 class="contact__label" data-i18n="socials">SOCIALS</h3>
+          <ul class="contact__socials">
+            <li><a class="contact__link" href="#" aria-label="LinkedIn: Aicha El Ouni">Aicha El Ouni</a></li>
+            <li><a class="contact__link" href="#" aria-label="Instagram: aicha.elouni">aicha.elouni</a></li>
+            <li><a class="contact__link" href="#" aria-label="TikTok: aicha.elouni">aicha.elouni</a></li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__row">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+          <button class="lang-switch__btn" type="button" data-lang="sv" lang="sv">SVENSKA</button><span aria-hidden="true">/</span><button class="lang-switch__btn" type="button" data-lang="en" lang="en" data-i18n="langEn">ENGELSKA</button>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script src="js/main.js" defer></script>
   <script src="js/carousel.js" defer></script>
