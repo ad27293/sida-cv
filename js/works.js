@@ -1,9 +1,16 @@
-/* Selected Works – karusell med två projekt i sex lägen (som i Figma).
-   Pilarna, prickarna eller ett klick på en telefon i raden byter läge.
-   Läge 1, 3, 5 visar projekt 01 och läge 2, 4, 6 visar projekt 02.
-   Karusellen bläddrar själv var 5:e sekund ("Auto" i Figma) och pausar
-   när man håller muspekaren över den, har fokus i den, när den inte syns,
-   efter ett eget klick och vid reducerad rörelse. */
+/* Selected Works – en karusell som glider av sig själv.
+   Telefonerna i raden glider ett steg åt vänster var 3:e sekund. När en
+   telefon hamnat längst till vänster tar den stora telefonen över dess
+   projekt, och texterna byts. Pilarna, prickarna (mobil), ett klick på en
+   telefon i raden och piltangenterna flyttar också karusellen.
+
+   Skärmarna visar projektets video (01°) eller bild (02°). Videon spelas
+   ljudlöst i den stora telefonen och ritas av därifrån till alla andra
+   skärmar, även speglingarna i vattnet, så att allt går i takt.
+   Vågorna i vattnet rör sig genom att vågtexturen i SVG-filtren flyttas.
+
+   Karusellen står still när den inte syns, när fokus är i den och vid
+   reducerad rörelse. */
 (function () {
   "use strict";
 
@@ -15,6 +22,8 @@
       num: "01°",
       title: "FN - Globala mål",
       type: { sv: "App", en: "App" },
+      video: "assets/video/app-01.mp4",
+      image: "assets/img/app-01.webp",
       text: {
         sv: "En app som håller koll på avfallet som slängs och på avvikelser i rörsystemet. Soporna slängs blandat i ett rör under diskbänken, röntgas och sorteras med AI och skickas med lufttryck till rätt sortering – för en enklare vardag och mer sopsortering.",
         en: "An app that keeps track of the waste being thrown away and of irregularities in the pipe system. Mixed waste goes into a pipe under the sink, is X-rayed and sorted with AI, and is sent by air pressure to the right recycling – for an easier everyday life and more recycling."
@@ -24,192 +33,488 @@
       num: "02°",
       title: "FN - Globala mål",
       type: { sv: "Socials", en: "Socials" },
+      image: "assets/img/screen-02.webp",
       text: {
         sv: "En kort video för sociala medier som uppmanar till att sortera och kasta rätt – en del av kampanjen kring FN:s globala mål.",
         en: "A short video for social media that encourages people to sort and dispose of waste correctly – part of the campaign around the UN Sustainable Development Goals."
       }
     }
   ];
-  var POSITIONS = 6;
-  var AUTO_MS = 5000;
+
+  var STEP_MS = 3000;
+  var GLIDE_MS = 1100;
+  var POOL = 6; // telefoner i raden: en på väg ut, fyra synliga, en på väg in
+  var DOTS = 6;
+
+  // Telefonradens lägen på desktop, i scenens koordinater (från Figma).
+  // p = 0 är längst till vänster; -1 och 4 är på väg ut och in.
+  var ROW = [
+    { p: -1, x: 470, angle: 110, label: 455, alpha: 0 },
+    { p: 0, x: 625, angle: 95, label: 612, alpha: 1 },
+    { p: 1, x: 786, angle: 74, label: 752, alpha: 1 },
+    { p: 2, x: 975, angle: 30, label: 903, alpha: 1 },
+    { p: 3, x: 1173, angle: 20, label: 1097, alpha: 1 },
+    { p: 4, x: 1370, angle: 14, label: 1290, alpha: 0 }
+  ];
+  var PHONE_W = 170;
+  var MINI_STEP = 64;
+  var MINI_LEFT = 13;
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var desktop = window.matchMedia("(min-width: 1024px)");
 
   var info = root.querySelector(".works__info");
   var numEl = root.querySelector("[data-works-num]");
   var titleEl = root.querySelector("[data-works-title]");
   var typeEl = root.querySelector("[data-works-type]");
   var textEl = root.querySelector("[data-works-text]");
-  var scenes = root.querySelectorAll("[data-scene]");
-  var phones = root.querySelectorAll("[data-phone]");
+  var scene = root.querySelector(".works__scene");
+  var rowEl = root.querySelector("[data-row]");
+  var rowReflEl = root.querySelector("[data-row-refl]");
+  var miniTrack = root.querySelector("[data-mini-track]");
+  var miniBox = root.querySelector(".works__mini");
+  var bigScreens = root.querySelectorAll("[data-big-screen]");
+  var video = root.querySelector("[data-works-video]");
   var dots = root.querySelectorAll("[data-works-dot]");
-  var track = root.querySelector("[data-works-track]");
-  var minis = track ? track.querySelectorAll(".mini") : [];
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var waves = document.querySelectorAll("[data-waves]");
 
-  var position = 0;
-  var stoppedByUser = false;
-  var hovered = false;
-  var focused = false;
-  var visible = false;
-  var timer = null;
+  function mod(n, m) {
+    return ((n % m) + m) % m;
+  }
 
   function lang() {
     return document.documentElement.lang === "en" ? "en" : "sv";
   }
 
-  function projectAt(pos) {
-    return PROJECTS[pos % 2];
+  // ---------- Bilder och video för skärmarna ----------
+  var images = PROJECTS.map(function (project) {
+    var img = new Image();
+    img.src = project.image;
+    return img;
+  });
+
+  function videoReady() {
+    return video && video.readyState >= 2 && video.videoWidth > 0;
   }
 
+  function sourceFor(project) {
+    if (PROJECTS[project].video && videoReady()) return video;
+    var img = images[project];
+    return img.complete && img.naturalWidth ? img : null;
+  }
+
+  // Alla skärmar som ritas av: { canvas, ctx, project, drawn }
+  var screens = [];
+
+  function addScreen(canvas, project) {
+    var screen = { canvas: canvas, ctx: canvas.getContext("2d"), project: project, drawn: null };
+    screens.push(screen);
+    return screen;
+  }
+
+  function sizeScreen(screen) {
+    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.round(screen.canvas.offsetWidth * ratio));
+    var h = Math.max(1, Math.round(screen.canvas.offsetHeight * ratio));
+    if (screen.canvas.width !== w || screen.canvas.height !== h) {
+      screen.canvas.width = w;
+      screen.canvas.height = h;
+      screen.drawn = null;
+    }
+  }
+
+  function drawScreen(screen, videoFrame) {
+    if (!screen.canvas.offsetWidth) return;
+    var src = sourceFor(screen.project);
+    if (!src) return;
+    // Bilder ritas bara en gång; videon varje ny bildruta
+    if (src === video ? !videoFrame && screen.drawn === video : screen.drawn === src) return;
+    screen.ctx.drawImage(src, 0, 0, screen.canvas.width, screen.canvas.height);
+    screen.drawn = src;
+  }
+
+  // ---------- Bygg telefonerna ----------
+  function el(tag, className, parent) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function frontFace(parent) {
+    var screenBox = el("div", "screen", parent);
+    var canvas = el("canvas", "screen__canvas", screenBox);
+    var frame = el("img", "phone-frame", parent);
+    frame.src = "assets/img/phone-frame.webp";
+    frame.alt = "";
+    return canvas;
+  }
+
+  function makeRowPhone(parent, withLabel) {
+    var item = el("div", "rp", parent);
+    var label = null;
+    if (withLabel) {
+      label = el("span", "rp__label", item);
+      el("span", "", label);
+    }
+    var phone = el("div", "rp__phone", item);
+    var front = el("div", "rp__face rp__front", phone);
+    el("div", "rp__face rp__side", phone);
+    var back = el("div", "rp__face rp__back", phone);
+    el("span", "rp__camera", back);
+    return { item: item, label: label, phone: phone, screen: addScreen(frontFace(front), 0), j: null };
+  }
+
+  function makeMini(parent) {
+    var item = el("div", "mini", parent);
+    var label = el("span", "mini__label", item);
+    el("span", "", label);
+    var phone = el("div", "mini__phone", item);
+    var refl = el("div", "mini__refl", item);
+    return {
+      item: item,
+      label: label,
+      screen: addScreen(frontFace(phone), 0),
+      refl: addScreen(frontFace(refl), 0),
+      j: null
+    };
+  }
+
+  var rows = [];
+  var rowRefls = [];
+  var minis = [];
+  for (var i = 0; i < POOL; i++) {
+    if (rowEl) rows.push(makeRowPhone(rowEl, true));
+    if (rowReflEl) rowRefls.push(makeRowPhone(rowReflEl, false));
+    if (miniTrack) minis.push(makeMini(miniTrack));
+  }
+
+  var bigRefl = root.querySelector("[data-big-refl]");
+  var bigReflScreen = bigRefl ? addScreen(bigRefl, 0) : null;
+
+  // ---------- Läge ----------
+  var s = 0; // var karusellen står; heltal = vila, decimaler = mitt i en glidning
+  var target = 0;
+  var glide = null; // { from, to, start, duration }
+  var bigProject = -1;
+  var layoutDirty = true;
+
+  function rowState(p) {
+    if (p <= ROW[0].p) return ROW[0];
+    if (p >= ROW[ROW.length - 1].p) return ROW[ROW.length - 1];
+    var k = Math.floor(p) + 1;
+    var a = ROW[k];
+    var b = ROW[k + 1];
+    var t = p - a.p;
+    return {
+      x: a.x + (b.x - a.x) * t,
+      angle: a.angle + (b.angle - a.angle) * t,
+      label: a.label + (b.label - a.label) * t,
+      alpha: a.alpha + (b.alpha - a.alpha) * t
+    };
+  }
+
+  function setPhoneProject(entry, j) {
+    if (entry.j === j) return;
+    entry.j = j;
+    var project = mod(j, 2);
+    if (entry.screen.project !== project) {
+      entry.screen.project = project;
+      entry.screen.drawn = null;
+    }
+    if (entry.refl && entry.refl.project !== project) {
+      entry.refl.project = project;
+      entry.refl.drawn = null;
+    }
+    if (entry.label) entry.label.firstChild.textContent = PROJECTS[project].num;
+  }
+
+  function layout() {
+    layoutDirty = false;
+    var base = Math.floor(s);
+    var isDesktop = desktop.matches;
+    var u = isDesktop ? scene.offsetWidth / 1440 : miniBox.offsetWidth / 264;
+    if (!u) return;
+
+    for (var j = base - 1; j <= base + 4; j++) {
+      var k = mod(j, POOL);
+      var p = j - s;
+
+      if (isDesktop) {
+        var st = rowState(p);
+        var tx = (st.x - PHONE_W / 2) * u;
+        var transform = "translate3d(" + tx.toFixed(2) + "px,0,0) perspective(" + (1100 * u).toFixed(1) +
+          "px) rotateY(" + (-st.angle).toFixed(2) + "deg)";
+        [rows[k], rowRefls[k]].forEach(function (entry) {
+          if (!entry) return;
+          setPhoneProject(entry, j);
+          entry.phone.style.transform = transform;
+          // Genomskinligheten sätts på omslaget: på själva 3D-telefonen
+          // skulle den platta till lådan
+          entry.item.style.opacity = st.alpha.toFixed(3);
+        });
+        if (rows[k]) {
+          rows[k].label.style.transform = "translate3d(" + ((st.label - 10) * u).toFixed(2) + "px,0,0)";
+        }
+      } else if (minis[k]) {
+        setPhoneProject(minis[k], j);
+        minis[k].item.style.transform = "translate3d(" + ((MINI_LEFT + MINI_STEP * p) * u).toFixed(2) + "px,0,0)";
+      }
+    }
+  }
+
+  // ---------- Stora telefonen och texterna ----------
   function renderInfo() {
-    var p = projectAt(position);
+    var p = PROJECTS[Math.max(bigProject, 0)];
     numEl.textContent = p.num;
     titleEl.textContent = p.title;
     typeEl.textContent = p.type[lang()];
     textEl.textContent = p.text[lang()];
   }
 
-  function setImages(list, attr, key) {
-    list.forEach(function (img) {
-      img.classList.toggle("is-active", img.getAttribute(attr) === key);
-    });
+  // Videon ligger i den stora telefon som syns (desktop eller mobil)
+  function placeVideo() {
+    if (!video) return;
+    var holder = root.querySelector('[data-big="' + (desktop.matches ? "desktop" : "mobile") + '"] [data-big-screen]');
+    if (holder && video.parentNode !== holder) {
+      holder.insertBefore(video, holder.firstChild);
+    }
+    playVideo();
   }
 
-  // Den lilla telefonraden (mobil): byt bild på alla telefoner så att
-  // mönstret 01/02 börjar med det projekt som visas.
-  function setMiniImages(pos) {
-    var startB = pos % 2 === 1;
-    minis.forEach(function (mini, i) {
-      var isB = (i % 2 === 1) !== startB;
-      var src = "assets/img/phone-" + (isB ? "b" : "a") + ".webp";
-      mini.querySelectorAll("img").forEach(function (img) {
-        if (img.getAttribute("src") !== src) img.setAttribute("src", src);
-      });
-      mini.querySelector(".mini__label span").textContent = isB ? "02°" : "01°";
-    });
+  function playVideo() {
+    if (!video || reduceMotion.matches) return;
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () { /* stillbilden (poster) syns */ });
   }
 
-  function slideMini(direction, pos) {
-    if (!track || reduceMotion.matches || track.offsetParent === null) {
-      setMiniImages(pos);
+  function setBig(project, immediate) {
+    if (project === bigProject) return;
+    var first = bigProject < 0;
+    bigProject = project;
+    bigScreens.forEach(function (screen) {
+      screen.setAttribute("data-project", String(project));
+    });
+    if (bigReflScreen) {
+      bigReflScreen.project = project;
+      bigReflScreen.drawn = null;
+    }
+    if (first || immediate || reduceMotion.matches) {
+      renderInfo();
       return;
     }
-    track.classList.remove("no-transition");
-    track.classList.add(direction > 0 ? "is-moving" : "is-moving-back");
-
-    var done = function () {
-      track.removeEventListener("transitionend", done);
-      track.classList.add("no-transition");
-      track.classList.remove("is-moving", "is-moving-back");
-      setMiniImages(pos);
-      // Tvinga omritning innan övergången slås på igen
-      void track.offsetWidth;
-      track.classList.remove("no-transition");
-    };
-    track.addEventListener("transitionend", done);
+    info.classList.add("is-switching");
+    window.setTimeout(function () {
+      renderInfo();
+      info.classList.remove("is-switching");
+    }, 250);
   }
 
-  function goTo(next, direction) {
-    next = ((next % POSITIONS) + POSITIONS) % POSITIONS;
-    if (next === position) return;
-    var projectChanged = next % 2 !== position % 2;
-    position = next;
-
-    var key = position % 2 === 0 ? "a" : "b";
-    setImages(scenes, "data-scene", key);
-    setImages(phones, "data-phone", key);
-
+  function updateDots() {
+    var active = mod(Math.round(target), DOTS);
     dots.forEach(function (dot, i) {
-      var active = i === position;
-      dot.classList.toggle("is-active", active);
-      if (active) {
+      dot.classList.toggle("is-active", i === active);
+      if (i === active) {
         dot.setAttribute("aria-current", "true");
       } else {
         dot.removeAttribute("aria-current");
       }
     });
-
-    slideMini(direction || 1, position);
-
-    if (projectChanged) {
-      info.classList.add("is-switching");
-      window.setTimeout(function () {
-        renderInfo();
-        info.classList.remove("is-switching");
-      }, reduceMotion.matches ? 0 : 250);
-    } else {
-      renderInfo();
-    }
   }
 
-  // ---------- Automatisk bläddring ----------
+  // ---------- Glidning ----------
+  function ease(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function goTo(next) {
+    target = next;
+    updateDots();
+    if (reduceMotion.matches) {
+      s = target;
+      glide = null;
+      arrive();
+      return;
+    }
+    var distance = Math.abs(target - s);
+    glide = {
+      from: s,
+      to: target,
+      start: performance.now(),
+      duration: GLIDE_MS * (1 + 0.35 * Math.max(0, distance - 1))
+    };
+    startLoop();
+  }
+
+  function arrive() {
+    layoutDirty = true;
+    setBig(mod(target, 2));
+    startLoop();
+  }
+
+  // ---------- Automatisk glidning ----------
+  var timer = null;
+  var focused = false;
+  var visible = false;
+
   function shouldRun() {
-    return !stoppedByUser && !hovered && !focused && visible && !reduceMotion.matches;
+    return visible && !focused && !reduceMotion.matches && !document.hidden;
   }
 
   function schedule() {
     window.clearTimeout(timer);
+    info.setAttribute("aria-live", shouldRun() ? "off" : "polite");
     if (shouldRun()) {
       timer = window.setTimeout(function () {
-        goTo(position + 1, 1);
+        goTo(target + 1);
         schedule();
-      }, AUTO_MS);
+      }, STEP_MS);
     }
   }
 
-  function userGo(next, direction) {
-    stoppedByUser = true;
-    goTo(next, direction);
+  function userGo(next) {
+    goTo(next);
     schedule();
   }
 
   root.querySelector("[data-works-prev]").addEventListener("click", function () {
-    userGo(position - 1, -1);
+    userGo(target - 1);
   });
 
   root.querySelector("[data-works-next]").addEventListener("click", function () {
-    userGo(position + 1, 1);
+    userGo(target + 1);
   });
 
   // Klick på telefon nr k i raden flyttar fram k steg
   root.querySelectorAll("[data-works-slot]").forEach(function (slot) {
     slot.addEventListener("click", function () {
       var steps = parseInt(slot.getAttribute("data-works-slot"), 10);
-      if (steps > 0) userGo(position + steps, 1);
+      if (steps > 0) userGo(target + steps);
     });
   });
 
   dots.forEach(function (dot, i) {
     dot.addEventListener("click", function () {
-      userGo(i, i >= position ? 1 : -1);
+      var current = mod(target, DOTS);
+      var diff = i - current;
+      if (diff) userGo(target + diff);
     });
   });
 
   root.addEventListener("keydown", function (event) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      userGo(position + 1, 1);
+      userGo(target + 1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      userGo(position - 1, -1);
+      userGo(target - 1);
     }
   });
 
-  root.addEventListener("mouseenter", function () { hovered = true; schedule(); });
-  root.addEventListener("mouseleave", function () { hovered = false; schedule(); });
   root.addEventListener("focusin", function () { focused = true; schedule(); });
   root.addEventListener("focusout", function () { focused = false; schedule(); });
+  document.addEventListener("visibilitychange", schedule);
+
+  // ---------- Ritslinga ----------
+  var looping = false;
+  var lastVideoTime = -1;
+  var WAVE_SPEED = 0.06; // vågornas fart i förhållande till vågtexturens storlek per sekund
+
+  function moveWaves(now) {
+    if (reduceMotion.matches) return;
+    waves.forEach(function (wave) {
+      var size = parseFloat(wave.getAttribute("data-waves"));
+      var offset = ((now / 1000) * WAVE_SPEED * size) % size;
+      if (wave.hasAttribute("data-waves-up")) offset = -offset;
+      wave.setAttribute("y", offset.toFixed(1));
+    });
+  }
+
+  function frame(now) {
+    if (!visible) {
+      looping = false;
+      return;
+    }
+
+    if (glide) {
+      var t = Math.min(1, (now - glide.start) / glide.duration);
+      s = glide.from + (glide.to - glide.from) * ease(t);
+      layoutDirty = true;
+      if (t >= 1) {
+        s = glide.to;
+        glide = null;
+        arrive();
+      }
+    }
+    if (layoutDirty) layout();
+
+    var videoFrame = false;
+    if (videoReady() && video.currentTime !== lastVideoTime) {
+      lastVideoTime = video.currentTime;
+      videoFrame = true;
+    }
+    screens.forEach(function (screen) {
+      drawScreen(screen, videoFrame);
+    });
+
+    moveWaves(now);
+    window.requestAnimationFrame(frame);
+  }
+
+  function startLoop() {
+    if (!looping && visible) {
+      looping = true;
+      window.requestAnimationFrame(frame);
+    }
+  }
+
+  function resize() {
+    screens.forEach(sizeScreen);
+    layoutDirty = true;
+    startLoop();
+  }
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
+      if (visible) {
+        playVideo();
+        resize();
+      } else if (video) {
+        video.pause();
+      }
       schedule();
-    }, { threshold: 0.3 }).observe(root);
+    }, { threshold: 0.05 }).observe(root);
+  } else {
+    visible = true;
   }
+
+  window.addEventListener("resize", resize);
+  [desktop, reduceMotion].forEach(function (query) {
+    var onChange = function () {
+      placeVideo();
+      resize();
+      schedule();
+    };
+    if (query.addEventListener) {
+      query.addEventListener("change", onChange);
+    } else if (query.addListener) {
+      query.addListener(onChange);
+    }
+  });
+  images.forEach(function (img) {
+    img.addEventListener("load", function () {
+      screens.forEach(function (screen) { screen.drawn = null; });
+      startLoop();
+    });
+  });
 
   // Texterna följer språkvalet
   document.addEventListener("languagechange", renderInfo);
 
-  renderInfo();
-  setMiniImages(position);
-  dots[0].setAttribute("aria-current", "true");
+  setBig(0, true);
+  updateDots();
+  placeVideo();
+  resize();
+  schedule();
 })();

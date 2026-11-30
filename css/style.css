@@ -259,6 +259,16 @@ body {
   color: var(--c-black);
 }
 
+/* Varje bokstav byter färg efter det som syns bakom den (js/main.js) */
+.hero__ch {
+  color: var(--c-black);
+  transition: color 0.25s ease;
+}
+
+.hero__ch.is-light {
+  color: var(--c-white);
+}
+
 /* Två korta linjer under rubriken, en i varje ände */
 .hero__lines {
   position: relative;
@@ -457,6 +467,50 @@ body {
   opacity: 0;
 }
 
+/* ---------- Telefon: ram med genomskinlig skärm ----------
+   Ramen (phone-frame.webp, 318 × 632) ligger över skärmen. Skärmen sitter
+   där den genomskinliga ytan är: x 25–292, y 27–608. */
+.phone-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.screen {
+  position: absolute;
+  top: 4.272%;
+  left: 7.862%;
+  width: 84.277%;
+  height: 92.089%;
+  overflow: hidden;
+  border-radius: 13.4% / 6.2%;
+  background: var(--c-white);
+}
+
+.screen__video,
+.screen__img,
+.screen__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Den stora telefonen tonar mellan video (01°) och bild (02°) */
+[data-big-screen] .screen__video,
+[data-big-screen] .screen__img {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+[data-big-screen][data-project="0"] .screen__video,
+[data-big-screen][data-project="1"] .screen__img {
+  opacity: 1;
+}
+
 /* ---------- Mobil: stor telefon ---------- */
 .works__phone {
   position: absolute;
@@ -464,21 +518,6 @@ body {
   left: calc(124 * var(--u));
   width: calc(158.08 * var(--u));
   height: calc(326.567 * var(--u));
-}
-
-.works__phone-img,
-.works__scene-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-
-.works__phone-img.is-active,
-.works__scene-img.is-active {
-  opacity: 1;
 }
 
 /* ---------- Mobil: liten telefonrad i vatten ---------- */
@@ -495,34 +534,17 @@ body {
 .works__mini-track {
   position: absolute;
   inset: 0;
-  transition: transform 0.6s var(--ease-out);
 }
 
-.works__mini-track.is-moving {
-  transform: translateX(calc(-64 * var(--u)));
-}
-
-.works__mini-track.is-moving-back {
-  transform: translateX(calc(64 * var(--u)));
-}
-
-.works__mini-track.no-transition {
-  transition: none;
-}
-
+/* Varje telefon placeras av js/works.js med transform: translateX */
 .mini {
   position: absolute;
   top: calc(38 * var(--u));
+  left: 0;
   width: calc(46.47 * var(--u));
   height: calc(96 * var(--u));
+  will-change: transform;
 }
-
-.mini:nth-child(1) { left: calc(13 * var(--u)); }
-.mini:nth-child(2) { left: calc(77 * var(--u)); }
-.mini:nth-child(3) { left: calc(141 * var(--u)); }
-.mini:nth-child(4) { left: calc(205 * var(--u)); }
-.mini:nth-child(5) { left: calc(269 * var(--u)); }
-.mini:nth-child(6) { left: calc(-51 * var(--u)); }
 
 .mini__phone,
 .mini__refl {
@@ -536,7 +558,7 @@ body {
   top: 0;
 }
 
-/* Spegling i vattnet: uppochnedvänd, svagare och tonad mot vitt */
+/* Spegling i vattnet: uppochnedvänd, svagare, krusig och tonad mot vitt */
 .mini__refl {
   top: calc(96 * var(--u));
   opacity: 0.7;
@@ -691,15 +713,130 @@ body {
   background: var(--c-black);
 }
 
-/* ---------- Desktop: vatten med krusig spegling ----------
-   Scenbilden slutar vid vattenytan (y = 447). Under den speglas
-   telefonraden och den stora telefonen på nytt i webbläsaren, och ett
-   SVG-filter (#water-ripple) förskjuter speglingen i vågor. */
+/* ---------- Desktop: stor telefon, telefonrad och vatten ----------
+   Allt ritas i scenens koordinater (1440 × 724, vattenytan vid y = 447).
+   Telefonerna i raden är 3D-lådor (framsida, sida, baksida) som
+   js/works.js flyttar och vrider: längst till höger nästan rakt framifrån,
+   längst till vänster från kanten. Under ytan speglas samma rad och den
+   stora telefonen, och SVG-filtret #water-ripple gör speglingen krusig. */
 .works__filters {
   position: absolute;
   width: 0;
   height: 0;
   overflow: hidden;
+}
+
+.works__big {
+  position: absolute;
+  top: calc(67 * var(--u));
+  left: calc(108 * var(--u));
+  width: calc(318 * var(--u));
+  height: calc(632 * var(--u));
+}
+
+.works__row {
+  position: absolute;
+  inset: 0;
+}
+
+.rp {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.rp__label,
+.rp__phone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.rp__label {
+  top: calc(14 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(20 * var(--u));
+  height: calc(52 * var(--u));
+  font-family: var(--ff-thin-rounded);
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.045em currentColor;
+  paint-order: stroke fill;
+}
+
+.rp__label > span {
+  transform: rotate(-90deg);
+}
+
+.rp__label::after {
+  content: "";
+  position: absolute;
+  top: calc(66 * var(--u));
+  left: 50%;
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: var(--c-black);
+  transform: translateX(-50%);
+}
+
+.rp__phone {
+  top: calc(117 * var(--u));
+  width: calc(170 * var(--u));
+  height: calc(338 * var(--u));
+  transform-style: preserve-3d;
+}
+
+.rp__face {
+  position: absolute;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.rp__front {
+  inset: 0;
+  transform: translateZ(calc(8 * var(--u)));
+}
+
+.rp__back {
+  top: 2.8%;
+  left: 4.4%;
+  width: 90.9%;
+  height: 94.7%;
+  border-radius: 15% / 7.5%;
+  background: linear-gradient(100deg, #2b2b2d, #161617 55%, #232325);
+  transform: rotateY(180deg) translateZ(calc(8 * var(--u)));
+}
+
+.rp__camera {
+  position: absolute;
+  top: 3%;
+  left: 7%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background:
+    radial-gradient(circle at 30% 30%, #050505 0 15%, #3a3a3c 16% 21%, transparent 22%),
+    radial-gradient(circle at 30% 72%, #050505 0 15%, #3a3a3c 16% 21%, transparent 22%),
+    radial-gradient(circle at 72% 50%, #050505 0 15%, #3a3a3c 16% 21%, transparent 22%),
+    #1d1d1f;
+  box-shadow: 0 0 0 calc(1 * var(--u)) #3c3c3e;
+}
+
+.rp__side {
+  top: 6%;
+  left: calc(95.3% - 8 * var(--u));
+  width: calc(16 * var(--u));
+  height: 88%;
+  border-radius: calc(8 * var(--u));
+  background: linear-gradient(to right, #0d0d0e, #3b3b3d 45%, #1a1a1b);
+  transform: rotateY(90deg);
 }
 
 .works__lake {
@@ -735,11 +872,22 @@ body {
 
 .works__refl--row {
   top: 0;
-  left: calc(580 * var(--u));
-  width: calc(700 * var(--u));
+  left: calc(430 * var(--u));
+  width: calc(1010 * var(--u));
   height: 100%;
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4) 45%, transparent 90%);
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4) 45%, transparent 90%);
+}
+
+/* Spegelvänd kopia av raden, vänd kring vattenytan */
+.works__row--refl {
+  inset: auto;
+  top: calc(-447 * var(--u));
+  left: calc(-430 * var(--u));
+  width: calc(1440 * var(--u));
+  height: calc(724 * var(--u));
+  transform-origin: 0 calc(447 * var(--u));
+  transform: scaleY(-1);
 }
 
 /* Den stora telefonen står längre fram, med botten vid y = 687 */
@@ -752,28 +900,10 @@ body {
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
 }
 
-.works__refl-img {
-  position: absolute;
-  width: calc(1440 * var(--u));
-  max-width: none;
-  height: calc(724 * var(--u));
-  opacity: 0;
+.works__big--refl {
+  top: calc(-12 * var(--u));
+  left: calc(-2 * var(--u));
   transform: scaleY(-1);
-  transition: opacity 0.45s ease;
-}
-
-.works__refl-img.is-active {
-  opacity: 1;
-}
-
-.works__refl--row .works__refl-img {
-  top: calc(-277 * var(--u));
-  left: calc(-580 * var(--u));
-}
-
-.works__refl--big .works__refl-img {
-  top: calc(-37 * var(--u));
-  left: calc(-110 * var(--u));
 }
 
 /* Desktop-delar döljs på mobil */
@@ -926,10 +1056,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .works__scene-img,
-  .works__refl-img,
-  .works__phone-img,
-  .works__mini-track,
+  [data-big-screen] .screen__video,
+  [data-big-screen] .screen__img,
   .works__dot {
     transition: none;
   }

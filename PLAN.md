@@ -113,3 +113,9 @@ Greybox-versionen (del 1) ersätts helt.
 - [x] **18. Krusigt vatten.** Den inbakade speglingen i Selected Works ersätts av en spegling som ritas
   i webbläsaren och förskjuts i vågor med ett SVG-filter: nästan stilla vid ytan, mer krusig längre ner.
   Gäller både telefonraden på desktop och den lilla raden på mobil.
+- [x] **19. Levande karusell och hero.** Telefonraden är 3D-telefoner som glider ett steg var
+  3:e sekund; den stora telefonen tar över projektet från telefonen längst till vänster. 01° visar
+  appvideon (`app-01.mp4`, utklippt ur `frame31-app-demo.mp4`), 02° en stillbild tills video finns.
+  Speglingen i vattnet följer telefonerna och visar videon, och vågorna rör sig. I hero vänder
+  tjejen huvudet mot muspekaren på desktop (`hero-blick.mp4`), och rubriken får svart eller vit
+  text bokstav för bokstav efter det som syns bakom.
