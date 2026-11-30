@@ -58,6 +58,22 @@ T = [
     ("band-pb", 10, 12),
     ("band-label-fs", 11, 20),
     ("band-name-fs", 30, 110),
+
+    # Contact
+    ("contact-pt", 15, 21),
+    ("contact-pb", 28, 64),
+    ("contact-px", 24, 136),
+    ("contact-gap", 60, 138),
+    ("contact-head-gap", 35, 46),
+    ("contact-title-fs", 51, 128),
+    ("contact-lead-fs", 14, 30),
+    ("contact-rows-gap", 20, 64),
+    ("contact-row-pt", 12, 15),
+    ("contact-fs", 13, 25),
+    ("contact-icon", 13, 24),
+    ("contact-icon-gap", 6, 12),
+    ("contact-socials-gap", 16, 59),
+    ("contact-lang-fs", 12, 20),
 ]
 
 

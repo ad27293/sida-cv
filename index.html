@@ -305,9 +305,40 @@
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title" data-theme="dark">
-    </section>
   </main>
+
+  <footer class="contact" id="contact" aria-labelledby="contact-title" data-theme="dark">
+    <div class="contact__inner">
+      <div class="contact__head">
+        <h2 class="contact__title thin-letters" id="contact-title" data-i18n="contactTitle">Contact</h2>
+        <p class="contact__lead"><span data-i18n="contactLead1">Have a project in mind?</span> <br class="contact__br"><span data-i18n="contactLead2">Let`s create something together.</span></p>
+      </div>
+
+      <div class="contact__rows">
+        <div class="contact__row">
+          <h3 class="contact__label" data-i18n="getInTouch">GET IN TOUCH</h3>
+          <a class="contact__link" href="mailto:aicha_vbg@icloud.com">
+            <img src="assets/icons/email.svg" alt="" width="24" height="24">aicha_vbg@icloud.com
+          </a>
+        </div>
+
+        <div class="contact__row">
+          <h3 class="contact__label" data-i18n="socials">SOCIALS</h3>
+          <ul class="contact__socials">
+            <li><a class="contact__link" href="#" aria-label="LinkedIn: Aicha El Ouni"><img src="assets/icons/linkedin.svg" alt="" width="24" height="24">Aicha El Ouni</a></li>
+            <li><a class="contact__link" href="#" aria-label="Instagram: aicha.elouni"><img src="assets/icons/instagram.svg" alt="" width="24" height="24">aicha.elouni</a></li>
+            <li><a class="contact__link" href="#" aria-label="TikTok: aicha.elouni"><img src="assets/icons/tiktok.svg" alt="" width="24" height="24">aicha.elouni</a></li>
+          </ul>
+        </div>
+
+        <div class="contact__row contact__row--lang">
+          <div class="lang-switch" role="group" aria-label="Språk" data-i18n-aria="langLabel">
+            <button class="lang-switch__btn" type="button" data-lang="sv" lang="sv">SVENSKA</button>/<button class="lang-switch__btn" type="button" data-lang="en" lang="sv" data-i18n="langEn">ENGELSKA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script src="js/main.js" defer></script>
   <script src="js/works.js" defer></script>

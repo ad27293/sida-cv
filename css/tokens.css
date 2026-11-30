@@ -46,6 +46,20 @@
   --band-pb: clamp(10px, 0.1936vw + 9.212px, 12px);
   --band-label-fs: clamp(11px, 0.8712vw + 7.454px, 20px);
   --band-name-fs: clamp(30px, 7.7444vw - 1.5198px, 110px);
+  --contact-pt: clamp(15px, 0.5808vw + 12.636px, 21px);
+  --contact-pb: clamp(28px, 3.485vw + 13.8161px, 64px);
+  --contact-px: clamp(24px, 10.8422vw - 20.1278px, 136px);
+  --contact-gap: clamp(60px, 7.5508vw + 29.2682px, 138px);
+  --contact-head-gap: clamp(35px, 1.0649vw + 30.666px, 46px);
+  --contact-title-fs: clamp(51px, 7.454vw + 20.6621px, 128px);
+  --contact-lead-fs: clamp(14px, 1.5489vw + 7.696px, 30px);
+  --contact-rows-gap: clamp(20px, 4.2594vw + 2.6641px, 64px);
+  --contact-row-pt: clamp(12px, 0.2904vw + 10.818px, 15px);
+  --contact-fs: clamp(13px, 1.1617vw + 8.272px, 25px);
+  --contact-icon: clamp(13px, 1.0649vw + 8.666px, 24px);
+  --contact-icon-gap: clamp(6px, 0.5808vw + 3.636px, 12px);
+  --contact-socials-gap: clamp(16px, 4.1626vw - 0.9419px, 59px);
+  --contact-lang-fs: clamp(12px, 0.7744vw + 8.848px, 20px);
 }
 
 @media (max-width: 406.98px) {
@@ -97,5 +111,19 @@
     --band-pb: 2.457vw;
     --band-label-fs: 2.7027vw;
     --band-name-fs: 7.371vw;
+    --contact-pt: 3.6855vw;
+    --contact-pb: 6.8796vw;
+    --contact-px: 5.8968vw;
+    --contact-gap: 14.742vw;
+    --contact-head-gap: 8.5995vw;
+    --contact-title-fs: 12.5307vw;
+    --contact-lead-fs: 3.4398vw;
+    --contact-rows-gap: 4.914vw;
+    --contact-row-pt: 2.9484vw;
+    --contact-fs: 3.1941vw;
+    --contact-icon: 3.1941vw;
+    --contact-icon-gap: 1.4742vw;
+    --contact-socials-gap: 3.9312vw;
+    --contact-lang-fs: 2.9484vw;
   }
 }

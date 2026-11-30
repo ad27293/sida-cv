@@ -1562,3 +1562,108 @@ body {
     animation-duration: 0.01s;
   }
 }
+
+/* ==========================================================================
+   Contact (sidfot)
+   Svart. Stor tunn rubrik (CONTACT), ingress och rader med vit linje
+   överst: e-post, sociala medier och språkval.
+   ========================================================================== */
+.contact {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.contact__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--contact-gap);
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding: var(--contact-pt) var(--contact-px) var(--contact-pb);
+}
+
+.contact__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--contact-head-gap);
+  text-align: center;
+}
+
+.contact__title {
+  font-family: var(--ff-thin-rounded);
+  font-size: var(--contact-title-fs);
+  font-weight: 100;
+  line-height: 1.2;
+}
+
+.contact__lead {
+  font-size: var(--contact-lead-fs);
+}
+
+.contact__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--contact-rows-gap);
+}
+
+.contact__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1em;
+  padding-top: var(--contact-row-pt);
+  border-top: 1px solid var(--c-white);
+  font-size: var(--contact-fs);
+}
+
+.contact__label {
+  font-size: inherit;
+  font-weight: 300;
+}
+
+.contact__socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--contact-socials-gap);
+}
+
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--contact-icon-gap);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.contact__link img {
+  width: var(--contact-icon);
+  height: var(--contact-icon);
+}
+
+.contact__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact__row--lang {
+  font-size: var(--contact-lang-fs);
+  font-weight: 300;
+}
+
+.lang-switch__btn {
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+.lang-switch__btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 768px) {
+  .contact__br {
+    display: none;
+  }
+}
