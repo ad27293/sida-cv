@@ -52,9 +52,10 @@
   // Telefonradens lägen på desktop, i scenens koordinater (från Figma).
   // p = 0 är längst till vänster; -1 och 4 är på väg ut och in.
   // Telefonen som åker ut till vänster tonas bort innan den når vänsterpilen.
+  // Den glider i samma takt som de andra och är borta innan den når pilen.
   var ROW = [
-    { p: -1, x: 600, angle: 110, label: 589, alpha: 0 },
-    { p: -0.5, x: 625, angle: 102, label: 614, alpha: 0.2 },
+    { p: -1, x: 500, angle: 110, label: 489, alpha: 0 },
+    { p: -0.45, x: 583, angle: 102, label: 572, alpha: 0 },
     { p: 0, x: 650, angle: 95, label: 639, alpha: 1 },
     { p: 1, x: 800, angle: 74, label: 770, alpha: 1 },
     { p: 2, x: 975, angle: 30, label: 912, alpha: 1 },
@@ -519,8 +520,13 @@
     if (reduceMotion.matches) return;
     waves.forEach(function (wave) {
       var size = parseFloat(wave.getAttribute("data-waves"));
-      var offset = ((now / 1000) * WAVE_SPEED * size) % size;
-      if (wave.hasAttribute("data-waves-up")) offset = -offset;
+      // Vågtexturen innehåller två hela våglängder i höjdled. Den flyttas en
+      // våglängd och börjar sedan om (sömlöst), och hålls hela tiden så att
+      // den täcker hela ytan – annars kan webbläsaren klippa bort den och
+      // vågorna försvinner en stund.
+      var period = size / 2;
+      var phase = ((now / 1000) * WAVE_SPEED * size) % period;
+      var offset = wave.hasAttribute("data-waves-up") ? -phase : phase - period;
       wave.setAttribute("y", offset.toFixed(1));
     });
   }

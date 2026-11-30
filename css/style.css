@@ -566,7 +566,7 @@ body {
 /* Spegling i vattnet: uppochnedvänd, svagare, krusig och tonad mot vitt */
 .mini__refl {
   top: 100%;
-  opacity: 0.7;
+  opacity: 0.85;
   transform: scaleY(-1);
   filter: url(#water-ripple-sm);
   -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) calc(20 * var(--u)), transparent calc(40 * var(--u)));
@@ -622,7 +622,7 @@ body {
   height: calc(40 * var(--u));
   background:
     linear-gradient(to right, rgba(204, 209, 219, 0), rgba(204, 209, 219, 0.9) 50%, rgba(204, 209, 219, 0)) 0 calc(1 * var(--u)) / 100% 1px no-repeat,
-    linear-gradient(to bottom, rgba(196, 207, 222, 0.55), rgba(220, 228, 238, 0.35) 55%, rgba(255, 255, 255, 0));
+    linear-gradient(to bottom, rgba(120, 124, 130, 0.14), rgba(150, 154, 160, 0.06) 45%, rgba(255, 255, 255, 0));
 }
 
 /* Krusningar som rör sig hela tiden (vågtexturen flyttas av js/works.js) */
@@ -887,12 +887,12 @@ body {
 }
 
 /* Svaga krusningar på ytan, tonade mot kanterna och nedåt */
-/* Vattnet syns alltid: en svag blågrå yta över hela bredden ... */
+/* Vattnet syns alltid: en svag grå ton vid ytan över hela bredden ... */
 .works__lake::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(196, 207, 222, 0.5), rgba(218, 226, 236, 0.32) 45%, rgba(255, 255, 255, 0) 95%);
+  background: linear-gradient(to bottom, rgba(120, 124, 130, 0.14), rgba(150, 154, 160, 0.06) 35%, rgba(255, 255, 255, 0) 80%);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
@@ -901,7 +901,7 @@ body {
 .works__ripples {
   position: absolute;
   inset: 0;
-  opacity: 0.7;
+  opacity: 0.55;
   filter: url(#water-surface);
   -webkit-mask-image:
     linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.6) 50%, transparent),
@@ -924,8 +924,8 @@ body {
   left: calc(572 * var(--u));
   width: calc(773 * var(--u));
   height: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4) 45%, transparent 90%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4) 45%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.55) 45%, transparent 92%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.55) 45%, transparent 92%);
 }
 
 /* Spegelvänd kopia av raden, vänd kring vattenytan */

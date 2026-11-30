@@ -12,8 +12,8 @@
   <!-- Material Symbols används bara för sina bokstäver (tunna versaler och siffror), inte för ikoner -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght@100;700&family=Material+Symbols+Sharp:wght@100&display=swap">
 
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tokens.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <header class="site-header" data-header>
@@ -89,9 +89,9 @@
             <filter id="water-ripple" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
               <feImage href="assets/img/water-waves.png" x="0" y="0" width="720" height="720" preserveAspectRatio="none" data-waves="720" result="tile"/>
               <feTile in="tile" result="flat"/>
-              <feImage preserveAspectRatio="none" result="depth" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23262626'/%3E%3Cstop offset='.55' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Crect width='10' height='10' fill='url(%23g)'/%3E%3C/svg%3E"/>
+              <feImage preserveAspectRatio="none" result="depth" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234d4d4d'/%3E%3Cstop offset='.5' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Crect width='10' height='10' fill='url(%23g)'/%3E%3C/svg%3E"/>
               <feComposite in="flat" in2="depth" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="map"/>
-              <feDisplacementMap in="SourceGraphic" in2="map" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+              <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G"/>
               <feGaussianBlur stdDeviation="0.4 1"/>
             </filter>
             <filter id="water-ripple-sm" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
@@ -100,7 +100,7 @@
               <!-- Speglingen vänds efter filtret, så här är ytan längst ner -->
               <feImage preserveAspectRatio="none" result="depth" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='.6' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23262626'/%3E%3C/linearGradient%3E%3Crect width='10' height='10' fill='url(%23g)'/%3E%3C/svg%3E"/>
               <feComposite in="flat" in2="depth" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="map"/>
-              <feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+              <feDisplacementMap in="SourceGraphic" in2="map" scale="12" xChannelSelector="R" yChannelSelector="G"/>
             </filter>
             <filter id="water-surface-sm" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
               <feImage href="assets/img/water-waves.png" x="0" y="0" width="160" height="160" preserveAspectRatio="none" data-waves="160" result="tile"/>
@@ -356,9 +356,9 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
-  <script src="js/works.js" defer></script>
-  <script src="js/museum.js" defer></script>
-  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js?v=21" defer></script>
+  <script src="js/works.js?v=21" defer></script>
+  <script src="js/museum.js?v=21" defer></script>
+  <script src="js/i18n.js?v=21" defer></script>
 </body>
 </html>
