@@ -52,6 +52,12 @@ T = [
     ("tool-r", 8.1, 10.8),
     ("tool-gap", 20, 28),
     ("tool-fs", 11, 14),
+
+    # About me (namnet)
+    ("band-gap", 12, 16),
+    ("band-pb", 10, 12),
+    ("band-label-fs", 11, 20),
+    ("band-name-fs", 30, 110),
 ]
 
 

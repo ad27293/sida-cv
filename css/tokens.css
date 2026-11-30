@@ -42,6 +42,10 @@
   --tool-r: clamp(8.1px, 0.2614vw + 7.0362px, 10.8px);
   --tool-gap: clamp(20px, 0.7744vw + 16.848px, 28px);
   --tool-fs: clamp(11px, 0.2904vw + 9.818px, 14px);
+  --band-gap: clamp(12px, 0.3872vw + 10.424px, 16px);
+  --band-pb: clamp(10px, 0.1936vw + 9.212px, 12px);
+  --band-label-fs: clamp(11px, 0.8712vw + 7.454px, 20px);
+  --band-name-fs: clamp(30px, 7.7444vw - 1.5198px, 110px);
 }
 
 @media (max-width: 406.98px) {
@@ -89,5 +93,9 @@
     --tool-r: 1.9902vw;
     --tool-gap: 4.914vw;
     --tool-fs: 2.7027vw;
+    --band-gap: 2.9484vw;
+    --band-pb: 2.457vw;
+    --band-label-fs: 2.7027vw;
+    --band-name-fs: 7.371vw;
   }
 }

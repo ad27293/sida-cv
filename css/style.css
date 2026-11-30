@@ -988,3 +988,34 @@ body {
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   About me – det stora namnet
+   Vit linje överst, "About me" och namnet i tunna versaler
+   (Material Symbols Sharp, vikt 100).
+   ========================================================================== */
+.name-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--band-gap);
+  padding-bottom: var(--band-pb);
+  overflow: hidden;
+  border-top: 1px solid var(--c-white);
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.name-band__label {
+  margin-top: var(--band-gap);
+  font-size: var(--band-label-fs);
+  line-height: 1.25;
+}
+
+.name-band__name {
+  font-family: var(--ff-thin-sharp);
+  font-size: var(--band-name-fs);
+  font-weight: 100;
+  line-height: 1.2;
+  white-space: nowrap;
+}
