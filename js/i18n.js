@@ -10,7 +10,7 @@
 
   var translations = {
     en: {
-      pageTitle: "Portfolio",
+      pageTitle: "Aicha El Ouni – Portfolio",
       logo: "Rubrik",
       navLabel: "Main menu",
       navWork: "Work",
@@ -22,6 +22,7 @@
       worksTitle: "Selected Works",
       projectLine1: "PROJECT {n} -",
       projectLine2: "FOR COMPANY:",
+      projectsLabel: "Projects",
       prevLabel: "Previous project",
       nextLabel: "Next project",
       specialisedTitle: "Specialised in..",
@@ -33,7 +34,7 @@
       langLabel: "Language"
     },
     sv: {
-      pageTitle: "Portfolio",
+      pageTitle: "Aicha El Ouni – Portfolio",
       logo: "Rubrik",
       navLabel: "Huvudmeny",
       navWork: "Arbeten",
@@ -45,6 +46,7 @@
       worksTitle: "Utvalda arbeten",
       projectLine1: "PROJEKT {n} -",
       projectLine2: "FÖR FÖRETAG:",
+      projectsLabel: "Projekt",
       prevLabel: "Föregående projekt",
       nextLabel: "Nästa projekt",
       specialisedTitle: "Specialiserad på..",

@@ -35,6 +35,7 @@
   --about-x: clamp(28px, 8.4395vw - 6.3488px, 115.18px);
   --about-img-mt: clamp(19px, 3.9835vw + 2.787px, 60.15px);
   --about-img-x: clamp(1px, 11.0358vw - 43.9158px, 115px);
+  --about-img-xr: clamp(0px, 11.1326vw - 45.3098px, 115px);
   --about-img-h: clamp(423px, 15.1016vw + 361.5363px, 579px);
   --contact-mt: clamp(114px, 7.8412vw + 82.0862px, 195px);
   --contact-pt: clamp(38px, 0.8712vw + 34.454px, 47px);
@@ -87,6 +88,7 @@
     --about-x: 6.8796vw;
     --about-img-mt: 4.6683vw;
     --about-img-x: 0.2457vw;
+    --about-img-xr: 0vw;
     --about-img-h: 103.9312vw;
     --contact-mt: 28.0098vw;
     --contact-pt: 9.3366vw;

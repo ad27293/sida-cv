@@ -15,7 +15,7 @@ T = [
  ("spec-mt",255,349.36),("spec-h",911,885.48),("spec-x",18,7),("spec-line-top",41,90.56),
  ("line-w",1.5,2),
  ("about-mt",205,232.94),("about-x",28,115.18),("about-img-mt",19,60.15),
- ("about-img-x",1,115),("about-img-h",423,579),
+ ("about-img-x",1,115),("about-img-xr",0,115),("about-img-h",423,579),
  ("contact-mt",114,195),("contact-pt",38,47),("contact-pb",37,47.4),
  ("contact-lead-mt",29,53),("contact-lead-w",319,700),("contact-line-mt",72,132),
  ("row-pt",12,15.5),("row-gap-1",234,599.7),("socials-gap",16,51.9),("row-gap-2",234,389.5),

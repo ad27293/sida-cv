@@ -365,7 +365,7 @@ body {
 .specialised::after {
   content: "";
   position: absolute;
-  top: var(--spec-line-top);
+  top: calc(var(--spec-line-top) - var(--line-w));
   left: 0;
   right: 0;
   height: var(--line-w);
