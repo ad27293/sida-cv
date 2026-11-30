@@ -2,11 +2,9 @@
    Sektionen står still medan man skrollar; tavlorna glider in i kamerans
    sökare en i taget (som stegen "in" i Figma). Mellan tavlorna saktar
    rörelsen in så att varje tavla stannar en stund i sökaren.
-   Kameran tar en bild (blixt, fokusruta och miniatyr nere till vänster):
-   - när man trycker på avtryckaren; sedan bläddrar den vidare till nästa
-     tavla, och efter den sista börjar den om från den första (loop),
-   - när en tavla hamnar mitt i sökaren för att man swipear eller skrollar
-     upp eller ner (en bild per tavla). */
+   Kameran tar en bild (blixt, fokusruta och miniatyr nere till vänster)
+   bara när man trycker på avtryckaren. Sedan bläddrar den vidare till nästa
+   tavla, och efter den sista börjar den om från den första (loop). */
 (function () {
   "use strict";
 
@@ -29,8 +27,6 @@
   var shownThumb = -2;
   var ticking = false;
   var busy = false;
-  var centered = -1;              // tavlan som senast stod mitt i sökaren
-  var primed = false;             // ingen blixt vid första ritningen
   var autoScroll = null;          // mål (y) när avtryckaren bläddrar själv
 
   function clamp(v, lo, hi) {
@@ -101,17 +97,6 @@
       autoScroll = null;
     }
 
-    // Swipe/skroll: en bild när en ny tavla står mitt i sökaren
-    if (bestF > 0.95) {
-      if (best !== centered) {
-        centered = best;
-        if (primed && autoScroll === null) takePhoto(best);
-      }
-    } else if (bestF < 0.5) {
-      centered = -1;
-    }
-    primed = true;
-
     if (current >= 0) {
       tech.textContent = arts[current].getAttribute("data-tech");
       tech.classList.add("is-visible");
@@ -129,12 +114,10 @@
     }
   }
 
-  // Bläddra så att tavla nr i står mitt i sökaren. Tavlorna som passeras
-  // på vägen (t.ex. tillbaka till den första) fotas inte.
+  // Bläddra så att tavla nr i står mitt i sökaren
   function goToArt(i) {
     var r = scrollRange();
     var y = Math.round(r.top + ((i + 1) / STEPS) * r.total);
-    centered = i;
     autoScroll = y;
     window.scrollTo({ top: y, behavior: reduceMotion.matches ? "auto" : "smooth" });
     // Säkerhet om webbläsaren inte når exakt fram
