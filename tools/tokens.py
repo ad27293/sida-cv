@@ -29,6 +29,29 @@ T = [
     ("cta-border", 1.389, 0),
     ("hero-video-top", 0, -33),
     ("hero-video-h", 814, 904),
+
+    # About
+    ("about-pt", 40, 44),
+    ("about-pb", 56, 79),
+    ("about-px", 24, 136),
+    ("about-gap", 36, 73),
+    ("portrait-w", 116, 186),
+    ("portrait-h", 108, 173),
+    ("portrait-r", 9.677, 12),
+    ("about-fs", 15, 24),
+    ("cv-pt", 0, 40),
+    ("cv-py", 16, 24),
+    ("cv-gap", 12, 24),
+    ("cv-label-w", 110, 280),
+    ("cv-label-fs", 13, 25),
+    ("cv-value-fs", 13, 25),
+    ("cv-sub-fs", 12, 20),
+    ("logo-size", 32, 40),
+    ("logo-r", 7.2, 9),
+    ("tool-size", 36, 48),
+    ("tool-r", 8.1, 10.8),
+    ("tool-gap", 20, 28),
+    ("tool-fs", 11, 14),
 ]
 
 

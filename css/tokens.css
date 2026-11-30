@@ -21,6 +21,27 @@
   --cta-border: clamp(0px, 1.9363px - 0.1345vw, 1.389px);
   --hero-video-top: clamp(-33px, 13.0019px - 3.1946vw, 0px);
   --hero-video-h: clamp(814px, 8.7125vw + 778.5402px, 904px);
+  --about-pt: clamp(40px, 0.3872vw + 38.424px, 44px);
+  --about-pb: clamp(56px, 2.2265vw + 46.938px, 79px);
+  --about-px: clamp(24px, 10.8422vw - 20.1278px, 136px);
+  --about-gap: clamp(36px, 3.5818vw + 21.4221px, 73px);
+  --portrait-w: clamp(116px, 6.7764vw + 88.4201px, 186px);
+  --portrait-h: clamp(108px, 6.2924vw + 82.3901px, 173px);
+  --portrait-r: clamp(9.677px, 0.2249vw + 8.7617px, 12px);
+  --about-fs: clamp(15px, 0.8712vw + 11.454px, 24px);
+  --cv-pt: clamp(0px, 3.8722vw - 15.7599px, 40px);
+  --cv-py: clamp(16px, 0.7744vw + 12.848px, 24px);
+  --cv-gap: clamp(12px, 1.1617vw + 7.272px, 24px);
+  --cv-label-w: clamp(110px, 16.4569vw + 43.0203px, 280px);
+  --cv-label-fs: clamp(13px, 1.1617vw + 8.272px, 25px);
+  --cv-value-fs: clamp(13px, 1.1617vw + 8.272px, 25px);
+  --cv-sub-fs: clamp(12px, 0.7744vw + 8.848px, 20px);
+  --logo-size: clamp(32px, 0.7744vw + 28.848px, 40px);
+  --logo-r: clamp(7.2px, 0.1742vw + 6.4908px, 9px);
+  --tool-size: clamp(36px, 1.1617vw + 31.272px, 48px);
+  --tool-r: clamp(8.1px, 0.2614vw + 7.0362px, 10.8px);
+  --tool-gap: clamp(20px, 0.7744vw + 16.848px, 28px);
+  --tool-fs: clamp(11px, 0.2904vw + 9.818px, 14px);
 }
 
 @media (max-width: 406.98px) {
@@ -47,5 +68,26 @@
     --cta-border: 0.3413vw;
     --hero-video-top: 0vw;
     --hero-video-h: 200vw;
+    --about-pt: 9.828vw;
+    --about-pb: 13.7592vw;
+    --about-px: 5.8968vw;
+    --about-gap: 8.8452vw;
+    --portrait-w: 28.5012vw;
+    --portrait-h: 26.5356vw;
+    --portrait-r: 2.3776vw;
+    --about-fs: 3.6855vw;
+    --cv-pt: 0vw;
+    --cv-py: 3.9312vw;
+    --cv-gap: 2.9484vw;
+    --cv-label-w: 27.027vw;
+    --cv-label-fs: 3.1941vw;
+    --cv-value-fs: 3.1941vw;
+    --cv-sub-fs: 2.9484vw;
+    --logo-size: 7.8624vw;
+    --logo-r: 1.769vw;
+    --tool-size: 8.8452vw;
+    --tool-r: 1.9902vw;
+    --tool-gap: 4.914vw;
+    --tool-fs: 2.7027vw;
   }
 }

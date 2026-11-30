@@ -839,3 +839,152 @@ body {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   About
+   Svart sektion. Mobil: porträttet centrerat överst, text och CV-rader
+   under. Desktop (>= 768 px): porträttet till vänster, text och CV-rader
+   till höger.
+   ========================================================================== */
+.about {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.about__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--about-gap);
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding: var(--about-pt) var(--about-px) var(--about-pb);
+}
+
+.about__portrait,
+.about__portrait img {
+  display: block;
+  width: var(--portrait-w);
+  height: var(--portrait-h);
+  border-radius: var(--portrait-r);
+}
+
+.about__portrait {
+  flex: none;
+  overflow: hidden;
+}
+
+.about__portrait img {
+  object-fit: cover;
+}
+
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--about-gap);
+  width: 100%;
+}
+
+.about__intro {
+  font-size: var(--about-fs);
+}
+
+.about__lead {
+  font-weight: 500;
+}
+
+.about__sub {
+  color: var(--c-grey-300);
+}
+
+/* Tom rad mellan underrubriken och texten, som i Figma */
+.about__text {
+  margin-top: 1.21em;
+}
+
+/* ---------- CV-rader ---------- */
+.cv {
+  margin: 0;
+  padding-top: var(--cv-pt);
+}
+
+.cv__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cv-gap);
+  padding-block: var(--cv-py);
+  border-top: 1px solid var(--c-grey-300);
+}
+
+.cv__label {
+  flex: none;
+  width: var(--cv-label-w);
+  font-size: var(--cv-label-fs);
+  font-weight: 300;
+}
+
+.cv__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+.cv__content--edu {
+  gap: 10px;
+}
+
+.cv__value {
+  font-size: var(--cv-value-fs);
+  font-weight: 500;
+}
+
+.cv__sub {
+  color: var(--c-grey-500);
+  font-size: var(--cv-sub-fs);
+  font-weight: 300;
+}
+
+.cv__logo {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: var(--logo-r);
+  object-fit: cover;
+}
+
+.cv__tools {
+  display: flex;
+  gap: var(--tool-gap);
+}
+
+.cv__tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-grey-300);
+  font-size: var(--tool-fs);
+  font-weight: 300;
+}
+
+.cv__tool img {
+  width: var(--tool-size);
+  height: var(--tool-size);
+  border-radius: var(--tool-r);
+}
+
+@media (min-width: 768px) {
+  .about__inner {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .about__body {
+    flex: 1;
+    gap: 28px;
+    min-width: 0;
+  }
+}

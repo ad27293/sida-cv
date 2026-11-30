@@ -148,7 +148,56 @@
       </div>
     </section>
 
-    <section class="about" id="about" aria-label="About" data-theme="dark">
+    <section class="about" id="about" aria-label="About" data-i18n-aria="aboutLabel" data-theme="dark">
+      <div class="about__inner">
+        <picture class="about__portrait">
+          <source srcset="assets/img/portrait.webp" type="image/webp">
+          <img src="assets/img/portrait.jpg" alt="Porträtt av Aicha El Ouni" data-i18n-alt="portraitAlt" width="372" height="346" loading="lazy">
+        </picture>
+
+        <div class="about__body">
+          <div class="about__intro">
+            <p class="about__lead" data-i18n="aboutLead">Digital designer med fokus på UI &amp; UX</p>
+            <p class="about__sub" data-i18n="aboutSub">Skapar idéer som känns meningsfulla och lämnar ett avtryck.</p>
+            <p class="about__text" data-i18n="aboutText">Hi im Aicha, I believe good design is more than just making things look beautiful. It’s about creating ideas that feel meaningful and leave an impression. I’m passionate about exploring the space between creativity, design and storytelling, turning ideas into visual experiences that connect with people.</p>
+          </div>
+
+          <dl class="cv">
+            <div class="cv__row">
+              <dt class="cv__label" data-i18n="cvProfile">PROFIL</dt>
+              <dd class="cv__content">
+                <span class="cv__value" data-i18n="cvProfileValue">Digital designer med fokus på UI och UX</span>
+                <span class="cv__sub" data-i18n="cvProfileSub">Skapar idéer som känns meningsfulla och lämnar ett avtryck</span>
+              </dd>
+            </div>
+            <div class="cv__row">
+              <dt class="cv__label" data-i18n="cvEducation">UTBILDNING</dt>
+              <dd class="cv__content cv__content--edu">
+                <img class="cv__logo" src="assets/img/yrgo.webp" alt="" width="80" height="80" loading="lazy">
+                <span class="cv__value">Yrgo</span>
+                <span class="cv__sub">2026</span>
+              </dd>
+            </div>
+            <div class="cv__row">
+              <dt class="cv__label" data-i18n="cvSkills">KOMPETENSER</dt>
+              <dd class="cv__content">
+                <span class="cv__value" data-i18n="cvSkillsValue">UI-design · UX-design · Prototyper</span>
+                <span class="cv__sub" data-i18n="cvSkillsSub">Storytelling · Visuell design</span>
+              </dd>
+            </div>
+            <div class="cv__row">
+              <dt class="cv__label" data-i18n="cvTools">VERKTYG</dt>
+              <dd class="cv__content">
+                <ul class="cv__tools">
+                  <li class="cv__tool"><img src="assets/img/icon-illustrator.webp" alt="" width="96" height="96" loading="lazy"><span>Illustrator</span></li>
+                  <li class="cv__tool"><img src="assets/img/icon-figma.webp" alt="" width="96" height="96" loading="lazy"><span>Figma</span></li>
+                  <li class="cv__tool"><img src="assets/img/icon-adobe.webp" alt="" width="96" height="96" loading="lazy"><span>Adobe</span></li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </section>
 
     <section class="name-band" aria-labelledby="name-title" data-theme="dark">
