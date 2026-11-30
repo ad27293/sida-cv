@@ -45,7 +45,7 @@
   ];
 
   var STEP_MS = 3000;
-  var GLIDE_MS = 1100;
+  var GLIDE_MS = 1500;
   var POOL = 6; // telefoner i raden: en på väg ut, fyra synliga, en på väg in
   var DOTS = 6;
 
@@ -60,6 +60,9 @@
     { p: 1, L: 729.23, T: 327.42, lab: 9.13, a: 1, alpha: 1 },
     { p: 2, L: 880.89, T: 324.23, lab: 8.3, a: 2, alpha: 1 },
     { p: 3, L: 1073.72, T: 328.17, lab: 9.96, a: 3, alpha: 1 },
+    // Den nya telefonen syns direkt när den börjar glida in under högerpilen,
+    // så att det tydligt syns att raden rör sig från höger till vänster
+    { p: 3.88, L: 1366.76, T: 328.17, lab: 9.96, a: 3, alpha: 1 },
     { p: 4, L: 1406.72, T: 328.17, lab: 9.96, a: 3, alpha: 0 }
   ];
   var LABEL_TOP = 220;
@@ -317,12 +320,27 @@
     });
   }
 
+  // Hur mycket av varje vinkelbild (01°–04°) som syns. Bytet sker snabbt
+  // mitt i glidningen, så att telefonen syns som en hel telefon som flyttar
+  // sig och inte som två bilder som tonas över varandra.
+  function angleWeights(a) {
+    var i = Math.max(0, Math.min(3, Math.floor(a)));
+    var f = Math.max(0, Math.min(1, a - i));
+    var g = f <= 0.35 ? 0 : f >= 0.65 ? 1 : (f - 0.35) / 0.3;
+    g = g * g * (3 - 2 * g);
+    var w = [0, 0, 0, 0];
+    w[i] += 1 - g;
+    w[Math.min(3, i + 1)] += g;
+    return w;
+  }
+
   function layoutRowPhone(entry, st, u) {
     entry.item.style.transform = "translate3d(" + (st.L * u).toFixed(2) + "px," + (st.T * u).toFixed(2) + "px,0)";
     entry.item.style.opacity = st.alpha.toFixed(3);
     // Kroppsbilderna tonas efter vinkeln; skärmen för samma vinkel syns
+    st.w = angleWeights(st.a);
     for (var b = 0; b < 4; b++) {
-      var w = Math.max(0, 1 - Math.abs(st.a - b));
+      var w = st.w[b];
       entry.bodies[b].style.opacity = w.toFixed(3);
       if (b > 0) {
         entry.scr[b].box.style.opacity = w.toFixed(3);
@@ -699,7 +717,7 @@
     ctx.save();
     ctx.translate(st.L, st.T);
     [1, 2, 3].forEach(function (a) {
-      var w = 1 - Math.abs(st.a - a);
+      var w = st.w[a];
       var media = e.scr[a].media;
       var S = SCR[a];
       if (w <= 0 || !media.width || !S.clip) return;
@@ -721,7 +739,7 @@
     });
     ctx.globalCompositeOperation = "multiply";
     for (var b = 0; b < 4; b++) {
-      var wb = 1 - Math.abs(st.a - b);
+      var wb = st.w[b];
       if (wb <= 0 || !imgReady(BODY_IMGS[b])) continue;
       var bs = BODY_SIZE[b];
       ctx.globalAlpha = wb * st.alpha;
