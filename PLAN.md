@@ -70,3 +70,43 @@ som en responsiv sajt i HTML, vanlig CSS och lite vanlig JavaScript.
 - Mobilvyn visar två kort i karusellen samtidigt, precis som desktop. Övriga kort nås med pilarna
   eller genom att svepa. Pilarna finns bara i desktopdesignen, så på mobil bläddrar man genom att
   svepa (inga extra pilar läggs till, för att följa designen exakt).
+
+---
+
+# Del 2 – Ready Design
+
+Sidan byggs om efter sidan **Ready Design** i Figma
+([Ready / Design](https://www.figma.com/design/3FEUesgBqyL9FK0paik4L5/Portfoliio?node-id=4-7)):
+frame `Desc` (316:1114, 1440 px) och frame `Mobile` (414:10352, 407 px).
+Greybox-versionen (del 1) ersätts helt.
+
+## Beslut
+
+| Fråga | Beslut |
+|---|---|
+| Hero | Ljudlös video som loopar: `hero-skugga-v2.mp4` på desktop, `hero-skugga-v2-staende.mp4` på mobil. En stillbild visas medan videon laddar och för den som valt reducerad rörelse. |
+| Selected Works | Pilarna eller klick på en telefon byter vilket projekt som visas: stor telefon, nummer, rubrik och text. Telefonraden står i "vatten" med spegling som i Figma. "View more" går att klicka på men leder ingenstans än. |
+| My artmuseum | Tavlorna glider förbi kamerans sökare när man skrollar. Sektionen står still (sticky) tills sista tavlan passerat, sedan skrollar sidan vidare. Kameraknappen tar en bild (blixt) och bläddrar till nästa tavla. |
+| Publicering | En commit per steg på datorn. Pushas till GitHub (ad27293.github.io/sida-cv) först när hela designen är klar. |
+| Typsnitt | Krona One (rubriker, meny, knappar), Inter 300/400/500 (brödtext), Material Symbols Rounded/Sharp i tunn vikt för de stora orden CONTACT och AICHA EL OUNI samt numren 01° (utan ikon-ligaturer). |
+| Bilder | Exporteras från Figma till `assets/`. Videorna flyttas till `assets/video/`. |
+| Interaktion | Hover enligt Figma: Contact-knappar blir svarta (200 ms), menylänkar växer (200 ms), headern blir svart med vit text. Headern är fast överst. |
+| Språk | Svenska/engelska byts som tidigare. Texter som bara finns på svenska i Figma översätts till engelska av mig. |
+| Responsivitet | Som i del 1: flytande mått mellan 407 och 1440 px. Där layouten skiljer sig (hero, Selected Works, artmuseum) byts layout vid 768 px. |
+
+## Steg
+
+- [ ] **9. Grund för nya designen.** Nya färger, typsnitt och mått, fast header med hover, ta bort
+  greybox-sektionerna, flytta videorna till `assets/video/`.
+- [ ] **10. Hero.** Video, rubriken "Digital Designer" med linjerna under och Contact-knappen.
+- [ ] **11. Selected Works.** Rubrik, undertext, projektinfo, stor telefon, telefonrad med spegling,
+  pilar, klick som byter projekt och prickar på mobil.
+- [ ] **12. About.** Svart sektion med porträtt, presentation och CV-raderna Profil, Utbildning,
+  Kompetenser och Verktyg med ikoner.
+- [ ] **13. About me.** "About me" och det stora namnet AICHA EL OUNI.
+- [ ] **14. My artmuseum.** Kamera-telefon, inramade tavlor, ljuskägla, skrollstyrd karusell och
+  kameraknapp med blixt.
+- [ ] **15. Contact.** Svart sektion med CONTACT, ingress, rader med ikoner och språkval.
+- [ ] **16. Språk, responsivitet och kontroll.** Översättningar, jämförelse mot Figma vid 407 och
+  1440 px, mellanbredder, tillgänglighet och prestanda (videostorlek, bildstorlekar).
+- [ ] **17. Publicera.** Push till GitHub och kontroll av den publika sidan.
