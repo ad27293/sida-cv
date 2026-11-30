@@ -124,3 +124,11 @@ Greybox-versionen (del 1) ersätts helt.
   början till slut i den stora telefonen innan karusellen fortsätter. Telefonerna är lite mindre och
   mindre förvrängda, kroppen är hel i 3D (staplade skivor), och telefonen som åker ut till vänster
   försvinner innan vänsterpilen. Vattnet syns hela tiden och vågorna rör sig.
+- [x] **21. Vatten utan paus.** Vågtexturen täcker alltid ytan så att vågorna inte försvinner, och
+  CSS/JS laddas med versionsnummer så att webbläsaren inte visar gamla skript.
+- [x] **22. Karusellen exakt som i Figma.** Desktop byggs nu som komponenten "iPhone karusell – ljus"
+  (Komponenter-sidan, använd på Ready Design): Figmas renderade telefonkroppar i fyra vinklar
+  (`assets/img/works/body-0X.webp`, multiply mot vit bakgrund) som tonas mellan när de glider,
+  skärmformerna som masker med videon snedställd som i Figma och 22 % dämpning, Figmas lägen för
+  varje plats, vatten- och krusningsbilderna, speglingen i 4 px-remsor och den stora telefonen
+  (`big-body.webp`). Mobilen har Figmas mått igen.

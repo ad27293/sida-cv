@@ -49,24 +49,42 @@
   var POOL = 6; // telefoner i raden: en på väg ut, fyra synliga, en på väg in
   var DOTS = 6;
 
-  // Telefonradens lägen på desktop, i scenens koordinater (från Figma).
-  // p = 0 är längst till vänster; -1 och 4 är på väg ut och in.
-  // Telefonen som åker ut till vänster tonas bort innan den når vänsterpilen.
-  // Den glider i samma takt som de andra och är borta innan den når pilen.
-  var ROW = [
-    { p: -1, x: 500, angle: 110, label: 489, alpha: 0 },
-    { p: -0.45, x: 583, angle: 102, label: 572, alpha: 0 },
-    { p: 0, x: 650, angle: 95, label: 639, alpha: 1 },
-    { p: 1, x: 800, angle: 74, label: 770, alpha: 1 },
-    { p: 2, x: 975, angle: 30, label: 912, alpha: 1 },
-    { p: 3, x: 1160, angle: 20, label: 1093, alpha: 1 },
-    { p: 4, x: 1330, angle: 14, label: 1263, alpha: 0 }
+  // Telefonradens lägen på desktop, exakt som komponenten "iPhone karusell –
+  // ljus" i Figma (koordinater 1440 × 954). p = 0 är längst till vänster;
+  // -1 och 4 är på väg ut och in och syns inte. L/T = kroppens vänster- och
+  // överkant, lab = etikettens läge i förhållande till L, a = vinkel
+  // (0 = 01°, kanten; 1 = 02°; 2 = 03°; 3 = 04°, nästan rakt framifrån).
+  var SLOTS = [
+    { p: -1, L: 570.34, T: 323.59, lab: -3.32, a: 0, alpha: 0 },
+    { p: 0, L: 601.34, T: 323.59, lab: -3.32, a: 0, alpha: 1 },
+    { p: 1, L: 729.23, T: 327.42, lab: 9.13, a: 1, alpha: 1 },
+    { p: 2, L: 880.89, T: 324.23, lab: 8.3, a: 2, alpha: 1 },
+    { p: 3, L: 1073.72, T: 328.17, lab: 9.96, a: 3, alpha: 1 },
+    { p: 4, L: 1406.72, T: 328.17, lab: 9.96, a: 3, alpha: 0 }
   ];
-  var PHONE_W = 150;
-  var PERSPECTIVE = 1600; // längre avstånd = mindre förvrängning ("utzoomat")
-  var LAYERS = 8; // skivor som bygger telefonens kant i 3D
+  var LABEL_TOP = 220;
+
+  // Videon i skärmen per vinkel (02°, 03°, 04°), från Figma: appen fyller
+  // skärmen (app), Socials-videon står i full bredd på blå bakgrund (soc).
+  // x/y/w/h i förhållande till skärmens ruta, tf = snedställningen.
+  var MEDIA = {
+    1: { tf: "rotate(-50.09deg) scale(1, 0.64) skewX(-50.09deg)",
+         app: { x: -15.255, y: 5.61, w: 72.954, h: 551.808 },
+         soc: { x: -12.057, y: -25.8, w: 67.274, h: 564.544 } },
+    2: { tf: "rotate(-16.53deg) scale(1, 0.96) skewX(-16.53deg)",
+         app: { x: -16.65, y: 1.44, w: 164.507, h: 561.726 },
+         soc: { x: -2.88, y: -19.83, w: 139.391, h: 561.728 } },
+    3: { tf: "rotate(-16.57deg) scale(1, 0.96) skewX(-16.57deg)",
+         app: { x: -18.27, y: 2.42, w: 178.345, h: 581.562 },
+         soc: { x: -3.13, y: -21.49, w: 150.68, h: 583.312 } }
+  };
+  var SOCIALS_BACKDROP = "#a5c2e0";
+  // Socials-videon är utfylld till skärmens form; själva filmen (9:16) ligger
+  // i y 80–824 av 904
+  var SOCIALS_CROP = { x: 0, y: 80, w: 416, h: 744 };
+
   var MINI_STEP = 64;
-  var MINI_LEFT = 15.2;
+  var MINI_LEFT = 13;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var desktop = window.matchMedia("(min-width: 1024px)");
@@ -114,11 +132,20 @@
     return img.complete && img.naturalWidth ? img : null;
   }
 
-  // Alla skärmar som ritas av: { canvas, ctx, project, drawn }
+  // Alla skärmar som ritas av: { canvas, ctx, project, drawn, fit, visible }
+  // fit: "cover" fyller rutan; "soc" ritar Socials-filmen i full bredd på blå
+  // bakgrund (bara i telefonraden på desktop, som i Figma)
   var screens = [];
 
-  function addScreen(canvas, project) {
-    var screen = { canvas: canvas, ctx: canvas.getContext("2d"), project: project, drawn: null };
+  function addScreen(canvas, project, fit) {
+    var screen = {
+      canvas: canvas,
+      ctx: canvas.getContext("2d"),
+      project: project,
+      drawn: null,
+      fit: fit || "cover",
+      visible: true
+    };
     screens.push(screen);
     return screen;
   }
@@ -135,12 +162,33 @@
   }
 
   function drawScreen(screen, newFrames) {
-    if (!screen.canvas.offsetWidth) return;
+    if (!screen.visible || !screen.canvas.offsetWidth) return;
     var src = sourceFor(screen.project);
     if (!src) return;
     // Bilder ritas bara en gång; videor varje ny bildruta
     if (screen.drawn === src && !(src.tagName === "VIDEO" && newFrames[screen.project])) return;
-    screen.ctx.drawImage(src, 0, 0, screen.canvas.width, screen.canvas.height);
+    var ctx = screen.ctx;
+    var W = screen.canvas.width;
+    var H = screen.canvas.height;
+    var sw = src.videoWidth || src.naturalWidth;
+    var sh = src.videoHeight || src.naturalHeight;
+    if (screen.fit === "soc" && screen.project === 1) {
+      var c = SOCIALS_CROP;
+      var k = sw / 416;
+      var dh = W * (c.h / c.w);
+      ctx.fillStyle = SOCIALS_BACKDROP;
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(src, c.x * k, c.y * k, c.w * k, c.h * k, 0, (H - dh) / 2, W, dh);
+    } else if (screen.fit === "soc") {
+      // Appen i telefonraden: hela skärmen sträcks över rutan, som i Figma
+      ctx.drawImage(src, 0, 0, W, H);
+    } else {
+      // Fyll rutan (object-fit: cover)
+      var scale = Math.max(W / sw, H / sh);
+      var cw = W / scale;
+      var ch = H / scale;
+      ctx.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W, H);
+    }
     screen.drawn = src;
   }
 
@@ -161,6 +209,8 @@
     return canvas;
   }
 
+  // En telefon i raden: tre skärmar (02°, 03°, 04°) under fyra kroppsbilder
+  // (01°–04°) som tonas mellan när telefonen glider till nästa läge
   function makeRowPhone(parent, withLabel) {
     var item = el("div", "rp", parent);
     var label = null;
@@ -168,19 +218,33 @@
       label = el("span", "rp__label", item);
       el("span", "", label);
     }
-    var phone = el("div", "rp__phone", item);
-    // Kroppen byggs av tunna skivor med telefonens form, staplade på djupet,
-    // så att kanten blir hel runt de rundade hörnen
-    for (var i = 0; i < LAYERS; i++) {
-      var layer = el("div", "rp__layer", phone);
-      var z = -7 + (14 * i) / (LAYERS - 1);
-      layer.style.setProperty("--z", z.toFixed(2));
+    var scr = {};
+    [1, 2, 3].forEach(function (a) {
+      var box = el("div", "rp__scr rp__scr--" + (a + 1), item);
+      var media = el("canvas", "rp__media", box);
+      media.style.transform = MEDIA[a].tf;
+      scr[a] = { box: box, media: media, screen: addScreen(media, 0, "soc") };
+    });
+    var bodies = [];
+    for (var b = 1; b <= 4; b++) {
+      var img = el("img", "rp__body rp__body--" + b, item);
+      img.src = "assets/img/works/body-0" + b + ".webp";
+      img.alt = "";
+      bodies.push(img);
     }
-    var front = el("div", "rp__face rp__front", phone);
-    el("div", "rp__face rp__side", phone);
-    var back = el("div", "rp__face rp__back", phone);
-    el("span", "rp__camera", back);
-    return { item: item, label: label, phone: phone, screen: addScreen(frontFace(front), 0), j: null };
+    return { item: item, label: label, scr: scr, bodies: bodies, j: null };
+  }
+
+  // Skärmens video får Figmas mått för projektet (appen eller Socials)
+  function placeMedia(entry, project, u) {
+    [1, 2, 3].forEach(function (a) {
+      var g = MEDIA[a][project === 1 ? "soc" : "app"];
+      var m = entry.scr[a].media;
+      m.style.left = (g.x * u).toFixed(2) + "px";
+      m.style.top = (g.y * u).toFixed(2) + "px";
+      m.style.width = (g.w * u).toFixed(2) + "px";
+      m.style.height = (g.h * u).toFixed(2) + "px";
+    });
   }
 
   function makeMini(parent) {
@@ -217,27 +281,38 @@
   var bigProject = -1;
   var layoutDirty = true;
 
-  function rowState(p) {
-    if (p <= ROW[0].p) return ROW[0];
-    if (p >= ROW[ROW.length - 1].p) return ROW[ROW.length - 1];
+  function slotState(p) {
+    if (p <= SLOTS[0].p) return SLOTS[0];
+    if (p >= SLOTS[SLOTS.length - 1].p) return SLOTS[SLOTS.length - 1];
     var k = 0;
-    while (k < ROW.length - 2 && p > ROW[k + 1].p) k++;
-    var a = ROW[k];
-    var b = ROW[k + 1];
+    while (k < SLOTS.length - 2 && p > SLOTS[k + 1].p) k++;
+    var a = SLOTS[k];
+    var b = SLOTS[k + 1];
     var t = (p - a.p) / (b.p - a.p);
     return {
-      x: a.x + (b.x - a.x) * t,
-      angle: a.angle + (b.angle - a.angle) * t,
-      label: a.label + (b.label - a.label) * t,
+      L: a.L + (b.L - a.L) * t,
+      T: a.T + (b.T - a.T) * t,
+      lab: a.lab + (b.lab - a.lab) * t,
+      a: a.a + (b.a - a.a) * t,
       alpha: a.alpha + (b.alpha - a.alpha) * t
     };
   }
 
-  function setPhoneProject(entry, j) {
-    if (entry.j === j) return;
-    entry.j = j;
+  function setPhoneProject(entry, j, u) {
     var project = mod(j, 2);
-    if (entry.screen.project !== project) {
+    if (entry.j === j && entry.u === u) return;
+    entry.j = j;
+    entry.u = u;
+    if (entry.scr) {
+      placeMedia(entry, project, u);
+      [1, 2, 3].forEach(function (a) {
+        var sc = entry.scr[a].screen;
+        sc.project = project;
+        sc.drawn = null;
+      });
+      sizeRowScreens(entry);
+    }
+    if (entry.screen && entry.screen.project !== project) {
       entry.screen.project = project;
       entry.screen.drawn = null;
     }
@@ -246,6 +321,29 @@
       entry.refl.drawn = null;
     }
     if (entry.label) entry.label.firstChild.textContent = PROJECTS[project].num;
+  }
+
+  function sizeRowScreens(entry) {
+    [1, 2, 3].forEach(function (a) {
+      sizeScreen(entry.scr[a].screen);
+    });
+  }
+
+  function layoutRowPhone(entry, st, u) {
+    entry.item.style.transform = "translate3d(" + (st.L * u).toFixed(2) + "px," + (st.T * u).toFixed(2) + "px,0)";
+    entry.item.style.opacity = st.alpha.toFixed(3);
+    // Kroppsbilderna tonas efter vinkeln; skärmen för samma vinkel syns
+    for (var b = 0; b < 4; b++) {
+      var w = Math.max(0, 1 - Math.abs(st.a - b));
+      entry.bodies[b].style.opacity = w.toFixed(3);
+      if (b > 0) {
+        entry.scr[b].box.style.opacity = w.toFixed(3);
+        entry.scr[b].screen.visible = w > 0 && st.alpha > 0;
+      }
+    }
+    if (entry.label) {
+      entry.label.style.transform = "translate3d(" + (st.lab * u).toFixed(2) + "px," + ((LABEL_TOP - st.T) * u).toFixed(2) + "px,0)";
+    }
   }
 
   function layout() {
@@ -260,23 +358,14 @@
       var p = j - s;
 
       if (isDesktop) {
-        var st = rowState(p);
-        var tx = (st.x - PHONE_W / 2) * u;
-        var transform = "translate3d(" + tx.toFixed(2) + "px,0,0) perspective(" + (PERSPECTIVE * u).toFixed(1) +
-          "px) rotateY(" + (-st.angle).toFixed(2) + "deg)";
+        var st = slotState(p);
         [rows[k], rowRefls[k]].forEach(function (entry) {
           if (!entry) return;
-          setPhoneProject(entry, j);
-          entry.phone.style.transform = transform;
-          // Genomskinligheten sätts på omslaget: på själva 3D-telefonen
-          // skulle den platta till lådan
-          entry.item.style.opacity = st.alpha.toFixed(3);
+          setPhoneProject(entry, j, u);
+          layoutRowPhone(entry, st, u);
         });
-        if (rows[k]) {
-          rows[k].label.style.transform = "translate3d(" + ((st.label - 10) * u).toFixed(2) + "px,0,0)";
-        }
       } else if (minis[k]) {
-        setPhoneProject(minis[k], j);
+        setPhoneProject(minis[k], j, u);
         minis[k].item.style.transform = "translate3d(" + ((MINI_LEFT + MINI_STEP * p) * u).toFixed(2) + "px,0,0)";
       }
     }
@@ -570,6 +659,7 @@
   }
 
   function resize() {
+    rows.concat(rowRefls).forEach(function (entry) { entry.u = null; });
     screens.forEach(sizeScreen);
     layoutDirty = true;
     startLoop();
