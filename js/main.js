@@ -129,13 +129,32 @@
     if (mode === "gaze") {
       video.loop = false;
       video.pause();
-      video.src = video.dataset.srcGaze;
       video.preload = "auto";
       video.addEventListener("loadedmetadata", function onMeta() {
         video.removeEventListener("loadedmetadata", onMeta);
         seeking = false;
         seekGaze();
       });
+      // Hela videon hämtas först: en pausad video laddas annars bara bit
+      // för bit från nätet, och varje steg med musen skulle få vänta.
+      var gazeSrc = video.dataset.srcGaze;
+      var useDirect = function () {
+        if (mode === "gaze") video.src = gazeSrc;
+      };
+      video.removeAttribute("src");
+      if (window.fetch && window.URL && URL.createObjectURL) {
+        fetch(gazeSrc)
+          .then(function (response) {
+            if (!response.ok) throw new Error(response.status);
+            return response.blob();
+          })
+          .then(function (blob) {
+            if (mode === "gaze") video.src = URL.createObjectURL(blob);
+          })
+          .catch(useDirect);
+      } else {
+        useDirect();
+      }
       startLoop();
       return;
     }
