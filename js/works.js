@@ -4,9 +4,11 @@
    projekt, och texterna byts. Pilarna, prickarna (mobil), ett klick på en
    telefon i raden och piltangenterna flyttar också karusellen.
 
-   Skärmarna visar projektets video (01°) eller bild (02°). Videon spelas
+   Skärmarna visar projektets video (01° appen, 02° Socials). Videorna spelas
    ljudlöst i den stora telefonen och ritas av därifrån till alla andra
-   skärmar, även speglingarna i vattnet, så att allt går i takt.
+   skärmar, även speglingarna i vattnet, så att allt går i takt. Klickar man
+   på en telefon glider den fram, och dess video spelas från början till slut
+   i den stora telefonen innan karusellen fortsätter.
    Vågorna i vattnet rör sig genom att vågtexturen i SVG-filtren flyttas.
 
    Karusellen står still när den inte syns, när fokus är i den och vid
@@ -33,7 +35,8 @@
       num: "02°",
       title: "FN - Globala mål",
       type: { sv: "Socials", en: "Socials" },
-      image: "assets/img/screen-02.webp",
+      video: "assets/video/socials-02.mp4",
+      image: "assets/img/socials-02.webp",
       text: {
         sv: "En kort video för sociala medier som uppmanar till att sortera och kasta rätt – en del av kampanjen kring FN:s globala mål.",
         en: "A short video for social media that encourages people to sort and dispose of waste correctly – part of the campaign around the UN Sustainable Development Goals."
@@ -48,17 +51,21 @@
 
   // Telefonradens lägen på desktop, i scenens koordinater (från Figma).
   // p = 0 är längst till vänster; -1 och 4 är på väg ut och in.
+  // Telefonen som åker ut till vänster tonas bort innan den når vänsterpilen.
   var ROW = [
-    { p: -1, x: 470, angle: 110, label: 455, alpha: 0 },
-    { p: 0, x: 625, angle: 95, label: 612, alpha: 1 },
-    { p: 1, x: 786, angle: 74, label: 752, alpha: 1 },
-    { p: 2, x: 975, angle: 30, label: 903, alpha: 1 },
-    { p: 3, x: 1173, angle: 20, label: 1097, alpha: 1 },
-    { p: 4, x: 1370, angle: 14, label: 1290, alpha: 0 }
+    { p: -1, x: 600, angle: 110, label: 589, alpha: 0 },
+    { p: -0.5, x: 625, angle: 102, label: 614, alpha: 0.2 },
+    { p: 0, x: 650, angle: 95, label: 639, alpha: 1 },
+    { p: 1, x: 800, angle: 74, label: 770, alpha: 1 },
+    { p: 2, x: 975, angle: 30, label: 912, alpha: 1 },
+    { p: 3, x: 1160, angle: 20, label: 1093, alpha: 1 },
+    { p: 4, x: 1330, angle: 14, label: 1263, alpha: 0 }
   ];
-  var PHONE_W = 170;
+  var PHONE_W = 150;
+  var PERSPECTIVE = 1600; // längre avstånd = mindre förvrängning ("utzoomat")
+  var LAYERS = 8; // skivor som bygger telefonens kant i 3D
   var MINI_STEP = 64;
-  var MINI_LEFT = 13;
+  var MINI_LEFT = 15.2;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var desktop = window.matchMedia("(min-width: 1024px)");
@@ -74,7 +81,10 @@
   var miniTrack = root.querySelector("[data-mini-track]");
   var miniBox = root.querySelector(".works__mini");
   var bigScreens = root.querySelectorAll("[data-big-screen]");
-  var video = root.querySelector("[data-works-video]");
+  var videos = [];
+  root.querySelectorAll("[data-works-video]").forEach(function (v) {
+    videos[parseInt(v.getAttribute("data-works-video"), 10)] = v;
+  });
   var dots = root.querySelectorAll("[data-works-dot]");
   var waves = document.querySelectorAll("[data-waves]");
 
@@ -93,12 +103,12 @@
     return img;
   });
 
-  function videoReady() {
-    return video && video.readyState >= 2 && video.videoWidth > 0;
+  function videoReady(v) {
+    return v && v.readyState >= 2 && v.videoWidth > 0;
   }
 
   function sourceFor(project) {
-    if (PROJECTS[project].video && videoReady()) return video;
+    if (videoReady(videos[project])) return videos[project];
     var img = images[project];
     return img.complete && img.naturalWidth ? img : null;
   }
@@ -123,12 +133,12 @@
     }
   }
 
-  function drawScreen(screen, videoFrame) {
+  function drawScreen(screen, newFrames) {
     if (!screen.canvas.offsetWidth) return;
     var src = sourceFor(screen.project);
     if (!src) return;
-    // Bilder ritas bara en gång; videon varje ny bildruta
-    if (src === video ? !videoFrame && screen.drawn === video : screen.drawn === src) return;
+    // Bilder ritas bara en gång; videor varje ny bildruta
+    if (screen.drawn === src && !(src.tagName === "VIDEO" && newFrames[screen.project])) return;
     screen.ctx.drawImage(src, 0, 0, screen.canvas.width, screen.canvas.height);
     screen.drawn = src;
   }
@@ -158,6 +168,13 @@
       el("span", "", label);
     }
     var phone = el("div", "rp__phone", item);
+    // Kroppen byggs av tunna skivor med telefonens form, staplade på djupet,
+    // så att kanten blir hel runt de rundade hörnen
+    for (var i = 0; i < LAYERS; i++) {
+      var layer = el("div", "rp__layer", phone);
+      var z = -7 + (14 * i) / (LAYERS - 1);
+      layer.style.setProperty("--z", z.toFixed(2));
+    }
     var front = el("div", "rp__face rp__front", phone);
     el("div", "rp__face rp__side", phone);
     var back = el("div", "rp__face rp__back", phone);
@@ -202,10 +219,11 @@
   function rowState(p) {
     if (p <= ROW[0].p) return ROW[0];
     if (p >= ROW[ROW.length - 1].p) return ROW[ROW.length - 1];
-    var k = Math.floor(p) + 1;
+    var k = 0;
+    while (k < ROW.length - 2 && p > ROW[k + 1].p) k++;
     var a = ROW[k];
     var b = ROW[k + 1];
-    var t = p - a.p;
+    var t = (p - a.p) / (b.p - a.p);
     return {
       x: a.x + (b.x - a.x) * t,
       angle: a.angle + (b.angle - a.angle) * t,
@@ -243,7 +261,7 @@
       if (isDesktop) {
         var st = rowState(p);
         var tx = (st.x - PHONE_W / 2) * u;
-        var transform = "translate3d(" + tx.toFixed(2) + "px,0,0) perspective(" + (1100 * u).toFixed(1) +
+        var transform = "translate3d(" + tx.toFixed(2) + "px,0,0) perspective(" + (PERSPECTIVE * u).toFixed(1) +
           "px) rotateY(" + (-st.angle).toFixed(2) + "deg)";
         [rows[k], rowRefls[k]].forEach(function (entry) {
           if (!entry) return;
@@ -272,20 +290,70 @@
     textEl.textContent = p.text[lang()];
   }
 
-  // Videon ligger i den stora telefon som syns (desktop eller mobil)
-  function placeVideo() {
-    if (!video) return;
+  // Videorna ligger i den stora telefon som syns (desktop eller mobil)
+  function placeVideos() {
     var holder = root.querySelector('[data-big="' + (desktop.matches ? "desktop" : "mobile") + '"] [data-big-screen]');
-    if (holder && video.parentNode !== holder) {
-      holder.insertBefore(video, holder.firstChild);
-    }
-    playVideo();
+    videos.forEach(function (v) {
+      if (holder && v.parentNode !== holder) holder.appendChild(v);
+    });
+    playVideos();
   }
 
-  function playVideo() {
-    if (!video || reduceMotion.matches) return;
-    var playing = video.play();
+  function play(v) {
+    if (!v || reduceMotion.matches) return;
+    var playing = v.play();
     if (playing && playing.catch) playing.catch(function () { /* stillbilden (poster) syns */ });
+  }
+
+  function playVideos() {
+    videos.forEach(play);
+  }
+
+  function pauseVideos() {
+    videos.forEach(function (v) { v.pause(); });
+  }
+
+  // ---------- Klick på en telefon: videon spelas från början till slut ----------
+  // Medan den spelas står karusellen still; när den är klar fortsätter den.
+  var featured = -1; // projektet vars video spelas klart just nu
+  var featureNext = false; // starta när karusellen har glidit fram
+
+  function startFeature(project) {
+    var v = videos[project];
+    if (!v || reduceMotion.matches) return;
+    stopFeature();
+    featured = project;
+    v.loop = false;
+    v.currentTime = 0;
+    play(v);
+    schedule();
+  }
+
+  function stopFeature() {
+    if (featured < 0) return;
+    var v = videos[featured];
+    featured = -1;
+    if (v) {
+      v.loop = true;
+      play(v);
+    }
+  }
+
+  videos.forEach(function (v, project) {
+    v.addEventListener("ended", function () {
+      if (featured !== project) return;
+      stopFeature();
+      schedule();
+    });
+  });
+
+  function selectPhone(steps) {
+    if (steps > 0) {
+      featureNext = true;
+      userGo(target + steps);
+    } else {
+      startFeature(mod(target, 2));
+    }
   }
 
   function setBig(project, immediate) {
@@ -349,6 +417,10 @@
   function arrive() {
     layoutDirty = true;
     setBig(mod(target, 2));
+    if (featureNext) {
+      featureNext = false;
+      startFeature(mod(target, 2));
+    }
     startLoop();
   }
 
@@ -358,7 +430,7 @@
   var visible = false;
 
   function shouldRun() {
-    return visible && !focused && !reduceMotion.matches && !document.hidden;
+    return visible && !focused && featured < 0 && !reduceMotion.matches && !document.hidden;
   }
 
   function schedule() {
@@ -377,19 +449,42 @@
     schedule();
   }
 
+  // Pilar, prickar och tangenter avbryter en video som spelas klart
+  function userStep(next) {
+    featureNext = false;
+    stopFeature();
+    userGo(next);
+  }
+
   root.querySelector("[data-works-prev]").addEventListener("click", function () {
-    userGo(target - 1);
+    userStep(target - 1);
   });
 
   root.querySelector("[data-works-next]").addEventListener("click", function () {
-    userGo(target + 1);
+    userStep(target + 1);
   });
 
-  // Klick på telefon nr k i raden flyttar fram k steg
+  // Klick på telefon nr k i raden (desktop) flyttar fram k steg så att den
+  // hamnar längst till vänster, och dess video spelas i den stora telefonen
   root.querySelectorAll("[data-works-slot]").forEach(function (slot) {
     slot.addEventListener("click", function () {
-      var steps = parseInt(slot.getAttribute("data-works-slot"), 10);
-      if (steps > 0) userGo(target + steps);
+      selectPhone(parseInt(slot.getAttribute("data-works-slot"), 10));
+    });
+  });
+
+  // Mobil: klick på en liten telefon gör samma sak
+  minis.forEach(function (mini) {
+    mini.item.addEventListener("click", function () {
+      if (mini.j === null) return;
+      var steps = Math.round(mini.j - target);
+      if (steps >= 0) selectPhone(steps);
+    });
+  });
+
+  // Klick på den stora telefonen spelar dess video från början
+  bigScreens.forEach(function (screen) {
+    screen.parentNode.addEventListener("click", function () {
+      if (!glide) startFeature(mod(target, 2));
     });
   });
 
@@ -397,17 +492,17 @@
     dot.addEventListener("click", function () {
       var current = mod(target, DOTS);
       var diff = i - current;
-      if (diff) userGo(target + diff);
+      if (diff) userStep(target + diff);
     });
   });
 
   root.addEventListener("keydown", function (event) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      userGo(target + 1);
+      userStep(target + 1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      userGo(target - 1);
+      userStep(target - 1);
     }
   });
 
@@ -417,7 +512,7 @@
 
   // ---------- Ritslinga ----------
   var looping = false;
-  var lastVideoTime = -1;
+  var lastVideoTimes = [];
   var WAVE_SPEED = 0.06; // vågornas fart i förhållande till vågtexturens storlek per sekund
 
   function moveWaves(now) {
@@ -448,13 +543,13 @@
     }
     if (layoutDirty) layout();
 
-    var videoFrame = false;
-    if (videoReady() && video.currentTime !== lastVideoTime) {
-      lastVideoTime = video.currentTime;
-      videoFrame = true;
-    }
+    var newFrames = videos.map(function (v, i) {
+      if (!videoReady(v) || v.currentTime === lastVideoTimes[i]) return false;
+      lastVideoTimes[i] = v.currentTime;
+      return true;
+    });
     screens.forEach(function (screen) {
-      drawScreen(screen, videoFrame);
+      drawScreen(screen, newFrames);
     });
 
     moveWaves(now);
@@ -478,10 +573,10 @@
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
       if (visible) {
-        playVideo();
+        playVideos();
         resize();
-      } else if (video) {
-        video.pause();
+      } else {
+        pauseVideos();
       }
       schedule();
     }, { threshold: 0.05 }).observe(root);
@@ -492,7 +587,7 @@
   window.addEventListener("resize", resize);
   [desktop, reduceMotion].forEach(function (query) {
     var onChange = function () {
-      placeVideo();
+      placeVideos();
       resize();
       schedule();
     };
@@ -514,7 +609,7 @@
 
   setBig(0, true);
   updateDots();
-  placeVideo();
+  placeVideos();
   resize();
   schedule();
 })();

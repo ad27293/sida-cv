@@ -47,13 +47,8 @@
 })();
 
 /* Hero-video
-   - Mobil: den stående videon spelas och loopar som den är.
-   - Desktop med mus: "blick"-videon (hero-blick.mp4) spelas inte upp av sig
-     själv. Hon vänder huvudet mot muspekaren: videon går från att hon tittar
-     åt vänster (början), rakt fram (mitten) till höger (slutet), och
-     pekarens läge i sidled väljer bildruta. Rörelsen dämpas så att den
-     blir mjuk.
-   - Desktop utan mus (t.ex. pekskärm): den liggande videon spelas.
+   - Liggande video på desktop, stående på mobil. Den spelas ljudlöst och
+     loopar som den är.
    - Reducerad rörelse: stillbilden visas.
    Rubriken "Digital Designer" får svart text där det bakom är ljust och
    vit text där det är mörkt, bokstav för bokstav, medan videon rör sig. */
@@ -70,51 +65,14 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var desktop = window.matchMedia("(min-width: 768px)");
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  var GAZE_FRONT = 1.42; // sekund i hero-blick.mp4 där hon tittar rakt fram
   var mode = "";
   var visible = true;
   var looping = false;
 
-  // ---------- Blick som följer musen ----------
-  var gazeTarget = 0; // -1 vänster … 0 rakt fram … 1 höger
-  var gazeNow = 0;
-  var seeking = false;
-
-  function gazeTime(g) {
-    var d = video.duration || 0;
-    if (!d) return 0;
-    var front = Math.min(GAZE_FRONT, d);
-    return g < 0 ? front + g * front : front + g * (d - front);
-  }
-
-  function seekGaze() {
-    if (seeking || video.readyState < 1) return;
-    var t = gazeTime(gazeNow);
-    if (Math.abs(video.currentTime - t) > 1 / 60) {
-      seeking = true;
-      video.currentTime = t;
-    }
-  }
-
-  video.addEventListener("seeked", function () {
-    seeking = false;
-    if (mode === "gaze") video.classList.add("is-playing");
-  });
-
-  window.addEventListener("pointermove", function (event) {
-    if (mode !== "gaze" || event.pointerType !== "mouse") return;
-    var rect = media.getBoundingClientRect();
-    var center = rect.left + rect.width / 2;
-    var g = (event.clientX - center) / (window.innerWidth / 2);
-    gazeTarget = Math.max(-1, Math.min(1, g));
-    startLoop();
-  }, { passive: true });
-
   // ---------- Välj video ----------
   function load() {
-    var nextMode = reduceMotion.matches ? "still" : desktop.matches && finePointer.matches ? "gaze" : "play";
+    var nextMode = reduceMotion.matches ? "still" : desktop.matches ? "desktop" : "mobile";
     if (nextMode === mode) return;
     mode = nextMode;
     video.classList.remove("is-playing");
@@ -123,39 +81,6 @@
       video.pause();
       video.removeAttribute("src");
       video.load();
-      return;
-    }
-
-    if (mode === "gaze") {
-      video.loop = false;
-      video.pause();
-      video.preload = "auto";
-      video.addEventListener("loadedmetadata", function onMeta() {
-        video.removeEventListener("loadedmetadata", onMeta);
-        seeking = false;
-        seekGaze();
-      });
-      // Hela videon hämtas först: en pausad video laddas annars bara bit
-      // för bit från nätet, och varje steg med musen skulle få vänta.
-      var gazeSrc = video.dataset.srcGaze;
-      var useDirect = function () {
-        if (mode === "gaze") video.src = gazeSrc;
-      };
-      video.removeAttribute("src");
-      if (window.fetch && window.URL && URL.createObjectURL) {
-        fetch(gazeSrc)
-          .then(function (response) {
-            if (!response.ok) throw new Error(response.status);
-            return response.blob();
-          })
-          .then(function (blob) {
-            if (mode === "gaze") video.src = URL.createObjectURL(blob);
-          })
-          .catch(useDirect);
-      } else {
-        useDirect();
-      }
-      startLoop();
       return;
     }
 
@@ -271,27 +196,15 @@
   }
 
   // ---------- Slinga ----------
-  var lastFrame = 0;
-
   function frame(now) {
     if (!visible) {
       looping = false;
-      lastFrame = 0;
       return;
-    }
-    if (mode === "gaze") {
-      // Dämpningen räknas på tid, inte bildrutor, så att huvudet vänder
-      // lika snabbt på alla skärmar (60 Hz, 120 Hz eller en seg dator)
-      var dt = lastFrame ? Math.min(now - lastFrame, 250) : 16;
-      gazeNow += (gazeTarget - gazeNow) * (1 - Math.exp(-dt / 130));
-      if (Math.abs(gazeTarget - gazeNow) < 0.001) gazeNow = gazeTarget;
-      seekGaze();
     }
     if (now - lastSample > SAMPLE_MS) {
       lastSample = now;
       sampleTitle();
     }
-    lastFrame = now;
     window.requestAnimationFrame(frame);
   }
 
@@ -305,7 +218,7 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
-      if (mode === "play") {
+      if (mode !== "still") {
         if (visible) {
           var playing = video.play();
           if (playing && playing.catch) playing.catch(function () {});
@@ -317,7 +230,7 @@
     }).observe(hero);
   }
 
-  [reduceMotion, desktop, finePointer].forEach(function (query) {
+  [reduceMotion, desktop].forEach(function (query) {
     if (query.addEventListener) {
       query.addEventListener("change", load);
     } else if (query.addListener) {

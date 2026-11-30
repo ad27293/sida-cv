@@ -36,8 +36,7 @@
         <video class="hero__video" muted loop playsinline preload="none"
                data-hero-video
                data-src-desktop="assets/video/hero-desktop.mp4"
-               data-src-mobile="assets/video/hero-mobil.mp4"
-               data-src-gaze="assets/video/hero-blick.mp4"></video>
+               data-src-mobile="assets/video/hero-mobil.mp4"></video>
       </div>
 
       <div class="hero__content">
@@ -62,9 +61,10 @@
           <div class="works__scene" aria-hidden="true">
             <div class="works__big" data-big="desktop">
               <div class="screen" data-big-screen>
-                <video class="screen__video" data-works-video muted loop playsinline autoplay preload="auto"
+                <video class="screen__video" data-works-video="0" muted loop playsinline autoplay preload="auto"
                        poster="assets/img/app-01.webp" src="assets/video/app-01.mp4"></video>
-                <img class="screen__img" src="assets/img/screen-02.webp" alt="" width="268" height="582">
+                <video class="screen__video" data-works-video="1" muted loop playsinline autoplay preload="auto"
+                       poster="assets/img/socials-02.webp" src="assets/video/socials-02.mp4"></video>
               </div>
               <img class="phone-frame" src="assets/img/phone-frame.webp" alt="" width="318" height="632">
             </div>
@@ -102,18 +102,21 @@
               <feComposite in="flat" in2="depth" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="map"/>
               <feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G"/>
             </filter>
+            <filter id="water-surface-sm" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feImage href="assets/img/water-waves.png" x="0" y="0" width="160" height="160" preserveAspectRatio="none" data-waves="160" result="tile"/>
+              <feTile in="tile" result="flat"/>
+              <feColorMatrix in="flat" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.6  0 0 0 0 0.68  5 0 0 0 -3.6"/>
+            </filter>
             <filter id="water-surface" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
               <feImage href="assets/img/water-waves.png" x="0" y="0" width="900" height="900" preserveAspectRatio="none" data-waves="900" result="tile"/>
               <feTile in="tile" result="flat"/>
-              <feColorMatrix in="flat" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.64  0 0 0 0 0.68  6 0 0 0 -4.9"/>
+              <feColorMatrix in="flat" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.6  0 0 0 0 0.68  5 0 0 0 -3.5"/>
             </filter>
           </svg>
 
           <!-- Mobil: stor telefon -->
           <div class="works__phone" data-big="mobile" aria-hidden="true">
-            <div class="screen" data-big-screen>
-              <img class="screen__img" src="assets/img/screen-02.webp" alt="" width="268" height="582">
-            </div>
+            <div class="screen" data-big-screen></div>
             <img class="phone-frame" src="assets/img/phone-frame.webp" alt="" width="318" height="632">
           </div>
 
@@ -137,8 +140,9 @@
 
           <!-- Mobil: liten telefonrad i vatten (telefonerna byggs av js/works.js) -->
           <div class="works__mini" aria-hidden="true">
-            <div class="works__mini-track" data-mini-track></div>
             <span class="works__water" aria-hidden="true"></span>
+            <span class="works__mini-ripples" aria-hidden="true"></span>
+            <div class="works__mini-track" data-mini-track></div>
           </div>
 
           <button class="works__arrow works__arrow--prev" type="button" data-works-prev aria-label="Föregående projekt" data-i18n-aria="prevLabel">

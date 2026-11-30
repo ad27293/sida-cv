@@ -119,3 +119,8 @@ Greybox-versionen (del 1) ersätts helt.
   Speglingen i vattnet följer telefonerna och visar videon, och vågorna rör sig. I hero vänder
   tjejen huvudet mot muspekaren på desktop (`hero-blick.mp4`), och rubriken får svart eller vit
   text bokstav för bokstav efter det som syns bakom.
+- [x] **20. Justeringar av karusell och hero.** Hero spelar videon som vanligt (ingen musstyrning).
+  02° visar Socials-videon (`socials-02.mp4`, utan ljud). Klick på en telefon spelar dess video från
+  början till slut i den stora telefonen innan karusellen fortsätter. Telefonerna är lite mindre och
+  mindre förvrängda, kroppen är hel i 3D (staplade skivor), och telefonen som åker ut till vänster
+  försvinner innan vänsterpilen. Vattnet syns hela tiden och vågorna rör sig.

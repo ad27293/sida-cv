@@ -14,7 +14,7 @@ Publiceras med GitHub Pages: https://ad27293.github.io/sida-cv/
 index.html            Sidan
 css/tokens.css        Mått från Figma som flytande variabler (genererad)
 css/style.css         Stilmallar per sektion
-js/main.js            Header, hero-video (blick efter musen, rubrikens färg) och länkar som inte leder någonstans än
+js/main.js            Header, hero-video (rubrikens färg) och länkar som inte leder någonstans än
 js/works.js           Selected Works: glidande 3D-telefoner, videoskärmar, spegling och vågor
 js/museum.js          My artmuseum: skrollstyrda tavlor och kameran
 js/i18n.js            Svenska/engelska texter och språkbytet
@@ -29,8 +29,8 @@ tools/tokens.py       Genererar css/tokens.css
 | Sektion | Beteende |
 |---|---|
 | Header | Fast överst. Svart med vit text vid hover, vit text över mörka sektioner. |
-| Hero | Mobil: ljudlös video som loopar. Desktop med mus: hon vänder huvudet mot muspekaren. Rubriken får svart eller vit text efter bakgrunden. Stillbild vid reducerad rörelse. |
-| Selected Works | Telefonraden glider ett steg var 3:e sekund och den stora telefonen tar över projektet från telefonen längst till vänster. Pilar, prickar (mobil), klick på en telefon och piltangenter flyttar också. Skärmarna visar appvideon (01°) eller en bild (02°); speglingen i vattnet följer med och vågorna rör sig. |
+| Hero | Ljudlös video som loopar (liggande på desktop, stående på mobil). Rubriken får svart eller vit text efter bakgrunden. Stillbild vid reducerad rörelse. |
+| Selected Works | Telefonraden glider ett steg var 3:e sekund och den stora telefonen tar över projektet från telefonen längst till vänster. Klick på en telefon låter den glida fram och spelar dess video från början till slut i den stora telefonen; sedan fortsätter karusellen. Pilar, prickar (mobil) och piltangenter flyttar också. 01° visar appvideon och 02° Socials-videon, ljudlöst. Vattnet syns hela tiden, vågorna rör sig och speglingen följer telefonerna. |
 | About | Porträtt, presentation och CV-rader. |
 | About me | Namnet i tunna versaler. |
 | My artmuseum | Sektionen står still medan man skrollar och tavlorna glider in i kamerans sökare. Avtryckaren tar en bild och går vidare till nästa tavla. |
