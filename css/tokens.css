@@ -18,6 +18,9 @@
   --cta-w: clamp(179.28px, 6.7493vw + 151.8105px, 249px);
   --cta-h: clamp(32.4px, 1.2197vw + 27.4356px, 45px);
   --cta-fs: clamp(17.28px, 0.6505vw + 14.6323px, 24px);
+  --cta-border: clamp(0px, 1.9363px - 0.1345vw, 1.389px);
+  --hero-video-top: clamp(-33px, 13.0019px - 3.1946vw, 0px);
+  --hero-video-h: clamp(814px, 8.7125vw + 778.5402px, 904px);
 }
 
 @media (max-width: 406.98px) {
@@ -41,5 +44,8 @@
     --cta-w: 44.0491vw;
     --cta-h: 7.9607vw;
     --cta-fs: 4.2457vw;
+    --cta-border: 0.3413vw;
+    --hero-video-top: 0vw;
+    --hero-video-h: 200vw;
   }
 }

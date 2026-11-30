@@ -114,8 +114,8 @@ body {
 
 /* ==========================================================================
    Header
-   Fast överst. Ljus frostad (7 % vit) med svart text; vid hover helt svart
-   med vit text (direkt, utan animering). Över mörka sektioner blir texten
+   Fast överst. Genomskinlig med svart text (som i Figma-instansen); vid
+   hover helt svart med vit text (direkt, utan animering). Över mörka sektioner blir texten
    vit så att menyn syns.
    Menylänkarna växer vid hover (200 ms ease-out).
    ========================================================================== */
@@ -127,9 +127,7 @@ body {
   right: 0;
   height: var(--header-h);
   color: var(--c-black);
-  background: rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: transparent;
 }
 
 .site-header.is-on-dark {
@@ -171,5 +169,139 @@ body {
     justify-content: center;
     width: var(--nav-item-w);
     height: 44px;
+  }
+}
+
+/* ==========================================================================
+   Knapp (Contact / CTA)
+   Halvgenomskinlig vit, blir helt svart med vit text vid hover (200 ms).
+   ========================================================================== */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cta-w);
+  height: var(--cta-h);
+  padding-top: 1px;
+  border: var(--cta-border) solid var(--c-black);
+  border-radius: 29.627px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--c-black);
+  font-size: var(--cta-fs);
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.cta-button:hover {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+/* ==========================================================================
+   Hero
+   Mobil: vit bakgrund, stående video i full höjd, rubriken högt upp.
+   Desktop: svart bakgrund, liggande video (33 px ovanför sektionen),
+   rubriken längst ner med "gital Design" i vitt.
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: var(--hero-h);
+  padding-top: var(--hero-pt);
+  overflow: hidden;
+  background: var(--c-white);
+}
+
+.hero__media {
+  position: absolute;
+  top: var(--hero-video-top);
+  left: 0;
+  width: 100%;
+  height: var(--hero-video-h);
+}
+
+.hero__poster,
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__video {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero__video.is-playing {
+  opacity: 1;
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__title {
+  width: var(--hero-title-w);
+  font-size: var(--hero-title-fs);
+  line-height: 70px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero__ink-dark,
+.hero__ink-light {
+  color: var(--c-black);
+}
+
+/* Två korta linjer under rubriken, en i varje ände */
+.hero__lines {
+  position: relative;
+  display: block;
+  width: var(--hero-lines-w);
+  height: var(--hero-lines-h);
+}
+
+.hero__lines::before,
+.hero__lines::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--hero-line-y) - var(--hero-line-t) / 2);
+  width: var(--hero-line-w);
+  height: var(--hero-line-t);
+  background: var(--c-black);
+}
+
+.hero__lines::before {
+  left: 0;
+}
+
+.hero__lines::after {
+  right: 0;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    justify-content: flex-end;
+    padding-bottom: var(--hero-pb);
+    background: var(--c-black);
+  }
+
+  .hero__ink-light {
+    color: var(--c-white);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* I mobildesignen är linjerna beskurna (utanför sin ram) och syns inte,
+     men ytan på 16 px finns kvar mellan rubrik och knapp. */
+  .hero__lines::before,
+  .hero__lines::after {
+    display: none;
   }
 }

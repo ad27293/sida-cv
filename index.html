@@ -28,6 +28,24 @@
 
   <main>
     <section class="hero" aria-label="Intro" data-i18n-aria="heroLabel">
+      <div class="hero__media" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 768px)" srcset="assets/img/hero-desktop.jpg">
+          <img class="hero__poster" src="assets/img/hero-mobil.jpg" alt="" width="814" height="1628">
+        </picture>
+        <video class="hero__video" muted loop playsinline preload="none"
+               data-hero-video
+               data-src-desktop="assets/video/hero-desktop.mp4"
+               data-src-mobile="assets/video/hero-mobil.mp4"></video>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__title display">
+          <span class="visually-hidden">Aicha El Ouni – </span><span class="hero__title-text" data-i18n="heroTitle"><span class="hero__ink-dark">Di</span><span class="hero__ink-light">gital Design</span><span class="hero__ink-dark">er</span></span>
+        </h1>
+        <span class="hero__lines" aria-hidden="true"></span>
+        <a class="cta-button hero__cta display" href="#" data-i18n="heroCta">Contact</a>
+      </div>
     </section>
 
     <section class="works" id="work" aria-labelledby="works-title">
