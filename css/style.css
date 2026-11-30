@@ -539,10 +539,11 @@ body {
 /* Spegling i vattnet: uppochnedvänd, svagare och tonad mot vitt */
 .mini__refl {
   top: calc(96 * var(--u));
-  opacity: 0.6;
+  opacity: 0.7;
   transform: scaleY(-1);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent calc(44 * var(--u)));
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent calc(44 * var(--u)));
+  filter: url(#water-ripple-sm);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) calc(20 * var(--u)), transparent calc(40 * var(--u)));
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) calc(20 * var(--u)), transparent calc(40 * var(--u)));
 }
 
 .mini__label {
@@ -688,6 +689,91 @@ body {
 .works__dot.is-active {
   width: calc(18 * var(--u));
   background: var(--c-black);
+}
+
+/* ---------- Desktop: vatten med krusig spegling ----------
+   Scenbilden slutar vid vattenytan (y = 447). Under den speglas
+   telefonraden och den stora telefonen på nytt i webbläsaren, och ett
+   SVG-filter (#water-ripple) förskjuter speglingen i vågor. */
+.works__filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.works__lake {
+  position: absolute;
+  top: calc(447 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(277 * var(--u));
+  pointer-events: none;
+}
+
+/* Svaga krusningar på ytan, tonade mot kanterna och nedåt */
+.works__ripples {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  filter: url(#water-surface);
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.5) 50%, transparent),
+    linear-gradient(to right, transparent 29.5%, #000 40%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.5) 50%, transparent),
+    linear-gradient(to right, transparent 29.5%, #000 40%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+
+.works__refl {
+  position: absolute;
+  overflow: hidden;
+  filter: url(#water-ripple);
+}
+
+.works__refl--row {
+  top: 0;
+  left: calc(580 * var(--u));
+  width: calc(700 * var(--u));
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4) 45%, transparent 90%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4) 45%, transparent 90%);
+}
+
+/* Den stora telefonen står längre fram, med botten vid y = 687 */
+.works__refl--big {
+  top: calc(240 * var(--u));
+  left: calc(110 * var(--u));
+  width: calc(320 * var(--u));
+  height: calc(37 * var(--u));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+}
+
+.works__refl-img {
+  position: absolute;
+  width: calc(1440 * var(--u));
+  max-width: none;
+  height: calc(724 * var(--u));
+  opacity: 0;
+  transform: scaleY(-1);
+  transition: opacity 0.45s ease;
+}
+
+.works__refl-img.is-active {
+  opacity: 1;
+}
+
+.works__refl--row .works__refl-img {
+  top: calc(-277 * var(--u));
+  left: calc(-580 * var(--u));
+}
+
+.works__refl--big .works__refl-img {
+  top: calc(-37 * var(--u));
+  left: calc(-110 * var(--u));
 }
 
 /* Desktop-delar döljs på mobil */
@@ -841,6 +927,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .works__scene-img,
+  .works__refl-img,
   .works__phone-img,
   .works__mini-track,
   .works__dot {

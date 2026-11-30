@@ -110,3 +110,6 @@ Greybox-versionen (del 1) ersätts helt.
 - [x] **16. Språk, responsivitet och kontroll.** Översättningar, jämförelse mot Figma vid 407 och
   1440 px, mellanbredder, tillgänglighet och prestanda (videostorlek, bildstorlekar).
 - [x] **17. Publicera.** Push till GitHub och kontroll av den publika sidan.
+- [x] **18. Krusigt vatten.** Den inbakade speglingen i Selected Works ersätts av en spegling som ritas
+  i webbläsaren och förskjuts i vågor med ett SVG-filter: nästan stilla vid ytan, mer krusig längre ner.
+  Gäller både telefonraden på desktop och den lilla raden på mobil.

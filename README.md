@@ -30,7 +30,7 @@ tools/tokens.py       Genererar css/tokens.css
 |---|---|
 | Header | Fast överst. Svart med vit text vid hover, vit text över mörka sektioner. |
 | Hero | Ljudlös video som loopar. Stillbild vid reducerad rörelse. |
-| Selected Works | Två projekt i sex lägen. Pilar, prickar (mobil), klick på en telefon och piltangenter byter projekt. Bläddrar själv var 5:e sekund tills man interagerar. |
+| Selected Works | Två projekt i sex lägen. Pilar, prickar (mobil), klick på en telefon och piltangenter byter projekt. Bläddrar själv var 5:e sekund tills man interagerar. Vattnet under telefonerna är en spegling som SVG-filter (`#water-ripple`) gör krusig. |
 | About | Porträtt, presentation och CV-rader. |
 | About me | Namnet i tunna versaler. |
 | My artmuseum | Sektionen står still medan man skrollar och tavlorna glider in i kamerans sökare. Avtryckaren tar en bild och går vidare till nästa tavla. |
