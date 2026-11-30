@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,6 +49,103 @@
     </section>
 
     <section class="works" id="work" aria-labelledby="works-title">
+      <div class="works__stage">
+        <header class="works__head">
+          <h2 class="works__title display" id="works-title" data-i18n="worksTitle">Selected Works</h2>
+          <p class="works__lead" data-i18n="worksLead">Ett urval av projekt inom UI- och UX-design, från idé och research till färdig prototyp.</p>
+        </header>
+
+        <div class="works__carousel" data-works aria-roledescription="carousel" aria-label="Projects" data-i18n-aria="projectsLabel">
+          <!-- Desktop: scenen (stor telefon, telefonrad och vatten) i två lägen -->
+          <div class="works__scene" aria-hidden="true">
+            <picture>
+              <source srcset="assets/img/works-a.webp" type="image/webp">
+              <img class="works__scene-img is-active" data-scene="a" src="assets/img/works-a.jpg" alt="" width="1440" height="724">
+            </picture>
+            <picture>
+              <source srcset="assets/img/works-b.webp" type="image/webp">
+              <img class="works__scene-img" data-scene="b" src="assets/img/works-b.jpg" alt="" width="1440" height="724" loading="lazy">
+            </picture>
+          </div>
+
+          <!-- Mobil: stor telefon -->
+          <div class="works__phone" aria-hidden="true">
+            <img class="works__phone-img is-active" data-phone="a" src="assets/img/phone-a.webp" alt="" width="318" height="632">
+            <img class="works__phone-img" data-phone="b" src="assets/img/phone-b.webp" alt="" width="318" height="632" loading="lazy">
+          </div>
+
+          <div class="works__info" aria-live="polite">
+            <p class="works__num thin-letters" data-works-num>01°</p>
+            <a class="works__more" href="#" data-i18n="viewMore">View more</a>
+            <h3 class="works__case">
+              <span class="works__case-title display" data-works-title>FN - Globala mål</span>
+              <span class="works__case-type" data-works-type>App</span>
+            </h3>
+            <p class="works__case-text" data-works-text>En app som håller koll på avfallet som slängs och på avvikelser i rörsystemet. Soporna slängs blandat i ett rör under diskbänken, röntgas och sorteras med AI och skickas med lufttryck till rätt sortering – för en enklare vardag och mer sopsortering.</p>
+          </div>
+
+          <!-- Desktop: klickytor över telefonerna i raden -->
+          <div class="works__slots">
+            <button class="works__slot" type="button" data-works-slot="0" aria-label="Project 01"></button>
+            <button class="works__slot" type="button" data-works-slot="1" aria-label="Project 02"></button>
+            <button class="works__slot" type="button" data-works-slot="2" aria-label="Project 01"></button>
+            <button class="works__slot" type="button" data-works-slot="3" aria-label="Project 02"></button>
+          </div>
+
+          <!-- Mobil: liten telefonrad i vatten -->
+          <div class="works__mini" aria-hidden="true">
+            <ul class="works__mini-track" data-works-track>
+              <li class="mini" data-mini="0">
+                <span class="mini__label" aria-hidden="true"><span>01°</span></span>
+                <img class="mini__phone" src="assets/img/phone-a.webp" alt="" width="318" height="632" loading="lazy">
+                <img class="mini__refl" src="assets/img/phone-a.webp" alt="" width="318" height="632" loading="lazy">
+              </li>
+              <li class="mini" data-mini="1">
+                <span class="mini__label" aria-hidden="true"><span>02°</span></span>
+                <img class="mini__phone" src="assets/img/phone-b.webp" alt="" width="318" height="632" loading="lazy">
+                <img class="mini__refl" src="assets/img/phone-b.webp" alt="" width="318" height="632" loading="lazy">
+              </li>
+              <li class="mini" data-mini="2">
+                <span class="mini__label" aria-hidden="true"><span>01°</span></span>
+                <img class="mini__phone" src="assets/img/phone-a.webp" alt="" width="318" height="632" loading="lazy">
+                <img class="mini__refl" src="assets/img/phone-a.webp" alt="" width="318" height="632" loading="lazy">
+              </li>
+              <li class="mini" data-mini="3">
+                <span class="mini__label" aria-hidden="true"><span>02°</span></span>
+                <img class="mini__phone" src="assets/img/phone-b.webp" alt="" width="318" height="632" loading="lazy">
+                <img class="mini__refl" src="assets/img/phone-b.webp" alt="" width="318" height="632" loading="lazy">
+              </li>
+              <li class="mini" data-mini="4">
+                <span class="mini__label" aria-hidden="true"><span>01°</span></span>
+                <img class="mini__phone" src="assets/img/phone-a.webp" alt="" width="318" height="632" loading="lazy">
+                <img class="mini__refl" src="assets/img/phone-a.webp" alt="" width="318" height="632" loading="lazy">
+              </li>
+              <li class="mini" data-mini="5">
+                <span class="mini__label" aria-hidden="true"><span>02°</span></span>
+                <img class="mini__phone" src="assets/img/phone-b.webp" alt="" width="318" height="632" loading="lazy">
+                <img class="mini__refl" src="assets/img/phone-b.webp" alt="" width="318" height="632" loading="lazy">
+              </li>
+            </ul>
+            <span class="works__water" aria-hidden="true"></span>
+          </div>
+
+          <button class="works__arrow works__arrow--prev" type="button" data-works-prev aria-label="Previous project" data-i18n-aria="prevLabel">
+            <svg viewBox="0 0 37 37" aria-hidden="true" focusable="false"><circle cx="18.5" cy="18.5" r="18"/><path d="M20.5 24.5 14.5 18.5l6-6"/></svg>
+          </button>
+          <button class="works__arrow works__arrow--next" type="button" data-works-next aria-label="Next project" data-i18n-aria="nextLabel">
+            <svg viewBox="0 0 37 37" aria-hidden="true" focusable="false"><circle cx="18.5" cy="18.5" r="18"/><path d="m17 25 6-6-6-6"/></svg>
+          </button>
+
+          <div class="works__dots" role="group" aria-label="Positions">
+            <button class="works__dot is-active" type="button" data-works-dot="0" aria-label="1"></button>
+            <button class="works__dot" type="button" data-works-dot="1" aria-label="2"></button>
+            <button class="works__dot" type="button" data-works-dot="2" aria-label="3"></button>
+            <button class="works__dot" type="button" data-works-dot="3" aria-label="4"></button>
+            <button class="works__dot" type="button" data-works-dot="4" aria-label="5"></button>
+            <button class="works__dot" type="button" data-works-dot="5" aria-label="6"></button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="about" id="about" aria-label="About" data-theme="dark">
@@ -65,6 +162,7 @@
   </main>
 
   <script src="js/main.js" defer></script>
+  <script src="js/works.js" defer></script>
   <script src="js/i18n.js" defer></script>
 </body>
 </html>

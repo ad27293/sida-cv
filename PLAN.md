@@ -99,7 +99,7 @@ Greybox-versionen (del 1) ersätts helt.
 - [x] **9. Grund för nya designen.** Nya färger, typsnitt och mått, fast header med hover, ta bort
   greybox-sektionerna, flytta videorna till `assets/video/`.
 - [x] **10. Hero.** Video, rubriken "Digital Designer" med linjerna under och Contact-knappen.
-- [ ] **11. Selected Works.** Rubrik, undertext, projektinfo, stor telefon, telefonrad med spegling,
+- [x] **11. Selected Works.** Rubrik, undertext, projektinfo, stor telefon, telefonrad med spegling,
   pilar, klick som byter projekt och prickar på mobil.
 - [ ] **12. About.** Svart sektion med porträtt, presentation och CV-raderna Profil, Utbildning,
   Kompetenser och Verktyg med ikoner.

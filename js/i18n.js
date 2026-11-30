@@ -1,61 +1,50 @@
 /* Språkbyte – svenska / engelska
-   Texter märks med data-i18n="nyckel" (textinnehåll) och
-   data-i18n-aria="nyckel" (aria-label). Engelska är standard, som i designen.
-   Valet sparas i webbläsaren. */
+   Svenska är standard och visar texterna precis som i Figma (där vissa
+   rubriker och knappar är på engelska). Engelska översätter resten.
+   Texter märks med data-i18n="nyckel" (textinnehåll, HTML tillåten för
+   nycklar som slutar på "Html") och data-i18n-aria="nyckel" (aria-label).
+   Valet sparas i webbläsaren. När språket byts skickas händelsen
+   "languagechange" så att andra skript (t.ex. karusellen) kan uppdatera sig. */
 (function () {
   "use strict";
 
   var STORAGE_KEY = "portfolio-lang";
-  var DEFAULT_LANG = "en";
+  var DEFAULT_LANG = "sv";
 
   var translations = {
-    en: {
-      pageTitle: "Aicha El Ouni – Portfolio",
-      logo: "Rubrik",
-      navLabel: "Main menu",
-      navWork: "Work",
-      navAbout: "About",
-      navContact: "Contact",
-      navCv: "CV",
-      heroLabel: "Intro",
-      cta: "CTA",
-      worksTitle: "Selected Works",
-      projectLine1: "PROJECT {n} -",
-      projectLine2: "FOR COMPANY:",
-      projectsLabel: "Projects",
-      prevLabel: "Previous project",
-      nextLabel: "Next project",
-      specialisedTitle: "Specialised in..",
-      aboutTitle: "About me",
-      contactTitle: "Contact",
-      contactLead: "Feel free to contact me for future job partnership",
-      getInTouch: "GET IN TOUCH",
-      socials: "SOCIALS",
-      langLabel: "Language"
-    },
     sv: {
       pageTitle: "Aicha El Ouni – Portfolio",
-      logo: "Rubrik",
       navLabel: "Huvudmeny",
-      navWork: "Arbeten",
-      navAbout: "Om mig",
-      navContact: "Kontakt",
+      navWork: "Work",
+      navAbout: "About",
       navCv: "CV",
       heroLabel: "Intro",
-      cta: "CTA",
-      worksTitle: "Utvalda arbeten",
-      projectLine1: "PROJEKT {n} -",
-      projectLine2: "FÖR FÖRETAG:",
+      heroTitleHtml: '<span class="hero__ink-dark">Di</span><span class="hero__ink-light">gital Design</span><span class="hero__ink-dark">er</span>',
+      heroCta: "Contact",
+      worksTitle: "Selected Works",
+      worksLead: "Ett urval av projekt inom UI- och UX-design, från idé och research till färdig prototyp.",
+      viewMore: "View more",
       projectsLabel: "Projekt",
       prevLabel: "Föregående projekt",
       nextLabel: "Nästa projekt",
-      specialisedTitle: "Specialiserad på..",
-      aboutTitle: "Om mig",
-      contactTitle: "Kontakt",
-      contactLead: "Hör gärna av dig om framtida jobbsamarbeten",
-      getInTouch: "KONTAKTA MIG",
-      socials: "SOCIALA MEDIER",
       langLabel: "Språk"
+    },
+    en: {
+      pageTitle: "Aicha El Ouni – Portfolio",
+      navLabel: "Main menu",
+      navWork: "Work",
+      navAbout: "About",
+      navCv: "CV",
+      heroLabel: "Intro",
+      heroTitleHtml: '<span class="hero__ink-dark">Di</span><span class="hero__ink-light">gital Design</span><span class="hero__ink-dark">er</span>',
+      heroCta: "Contact",
+      worksTitle: "Selected Works",
+      worksLead: "A selection of projects in UI and UX design, from idea and research to finished prototype.",
+      viewMore: "View more",
+      projectsLabel: "Projects",
+      prevLabel: "Previous project",
+      nextLabel: "Next project",
+      langLabel: "Language"
     }
   };
 
@@ -75,23 +64,21 @@
     }
   }
 
-  function text(dict, key, el) {
-    var value = dict[key];
-    if (value === undefined) return null;
-    return value.replace("{n}", el.getAttribute("data-n") || "");
-  }
-
   function apply(lang) {
     var dict = translations[lang] || translations[DEFAULT_LANG];
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var value = text(dict, el.getAttribute("data-i18n"), el);
-      if (value !== null) el.textContent = value;
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) {
+        el.textContent = dict[key];
+      } else if (dict[key + "Html"] !== undefined) {
+        el.innerHTML = dict[key + "Html"];
+      }
     });
 
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      var value = text(dict, el.getAttribute("data-i18n-aria"), el);
-      if (value !== null) el.setAttribute("aria-label", value);
+      var value = dict[el.getAttribute("data-i18n-aria")];
+      if (value !== undefined) el.setAttribute("aria-label", value);
     });
 
     document.documentElement.lang = lang;
@@ -100,14 +87,16 @@
     document.querySelectorAll("[data-lang]").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.getAttribute("data-lang") === lang));
     });
+
+    document.dispatchEvent(new CustomEvent("languagechange", { detail: { lang: lang } }));
   }
 
-  document.querySelectorAll("[data-lang]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var lang = button.getAttribute("data-lang");
-      save(lang);
-      apply(lang);
-    });
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-lang]");
+    if (!button) return;
+    var lang = button.getAttribute("data-lang");
+    save(lang);
+    apply(lang);
   });
 
   var saved = readSaved();

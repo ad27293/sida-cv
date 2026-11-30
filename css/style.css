@@ -305,3 +305,537 @@ body {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Selected Works
+   Hela sektionen ritas i Figmas koordinater, multiplicerade med --u:
+   - desktop (>= 1024 px): 1440 px-ramen, --u = 1 px vid 1440 och mindre under
+   - mobil (< 1024 px): 407 px-ramen, --u = 1 px vid 407 och upp till 1,5 px
+   Bilden av scenen (stor telefon, telefonrad och vatten) finns i två lägen
+   som tonas mellan; text, knappar och klickytor ligger ovanpå som HTML.
+   ========================================================================== */
+.works {
+  --u: min(1.5px, 0.24570vw);
+  overflow: hidden;
+  background: var(--c-white);
+}
+
+.works__stage {
+  position: relative;
+  width: calc(407 * var(--u));
+  margin-inline: auto;
+  padding: calc(36 * var(--u)) 0 calc(10 * var(--u));
+}
+
+.works__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding-inline: calc(24 * var(--u));
+  text-align: center;
+}
+
+.works__title {
+  font-size: calc(24 * var(--u));
+  line-height: calc(70 * var(--u));
+  white-space: nowrap;
+}
+
+.works__lead {
+  color: var(--c-grey-800);
+  font-size: calc(14 * var(--u));
+  font-weight: 300;
+}
+
+.works__carousel {
+  position: relative;
+  height: calc(798.567 * var(--u));
+  margin-top: calc(16 * var(--u));
+}
+
+/* ---------- Projektinfo ---------- */
+.works__num {
+  position: absolute;
+  top: calc(27.5 * var(--u));
+  left: calc(79 * var(--u));
+  padding-left: calc(24 * var(--u));
+  font-family: var(--ff-thin-rounded);
+  font-size: calc(16 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.works__num::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(12 * var(--u));
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.works__more {
+  position: absolute;
+  top: calc(25.95 * var(--u));
+  left: calc(223.81 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(111 * var(--u));
+  height: calc(22.1 * var(--u));
+  border: calc(0.8 * var(--u)) solid var(--c-black);
+  border-radius: calc(23.702 * var(--u));
+  background: rgba(246, 246, 246, 0.68);
+  font-size: calc(12.63 * var(--u));
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.works__more:hover {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.works__info {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.works__case {
+  position: absolute;
+  top: calc(73 * var(--u));
+  left: calc(79 * var(--u));
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--u));
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.works__case-title {
+  font-size: calc(14 * var(--u));
+}
+
+.works__case-type {
+  color: var(--c-grey-500);
+  font-size: calc(12 * var(--u));
+  font-weight: 300;
+}
+
+.works__case-text {
+  position: absolute;
+  top: calc((73 + 17 + 8) * var(--u));
+  left: calc(79 * var(--u));
+  width: calc(249 * var(--u));
+  color: var(--c-grey-800);
+  font-size: calc(14 * var(--u));
+  font-weight: 300;
+}
+
+.works__info [data-works-title],
+.works__info [data-works-type],
+.works__info [data-works-text],
+.works__info [data-works-num] {
+  transition: opacity 0.25s ease;
+}
+
+.works__info.is-switching [data-works-title],
+.works__info.is-switching [data-works-type],
+.works__info.is-switching [data-works-text],
+.works__info.is-switching [data-works-num] {
+  opacity: 0;
+}
+
+/* ---------- Mobil: stor telefon ---------- */
+.works__phone {
+  position: absolute;
+  top: calc(246 * var(--u));
+  left: calc(124 * var(--u));
+  width: calc(158.08 * var(--u));
+  height: calc(326.567 * var(--u));
+}
+
+.works__phone-img,
+.works__scene-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.works__phone-img.is-active,
+.works__scene-img.is-active {
+  opacity: 1;
+}
+
+/* ---------- Mobil: liten telefonrad i vatten ---------- */
+.works__mini {
+  position: absolute;
+  top: calc(586.57 * var(--u));
+  left: calc(72 * var(--u));
+  width: calc(264 * var(--u));
+  height: calc(174 * var(--u));
+  overflow: hidden;
+  background: var(--c-white);
+}
+
+.works__mini-track {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.works__mini-track.is-moving {
+  transform: translateX(calc(-64 * var(--u)));
+}
+
+.works__mini-track.is-moving-back {
+  transform: translateX(calc(64 * var(--u)));
+}
+
+.works__mini-track.no-transition {
+  transition: none;
+}
+
+.mini {
+  position: absolute;
+  top: calc(38 * var(--u));
+  width: calc(46.47 * var(--u));
+  height: calc(96 * var(--u));
+}
+
+.mini:nth-child(1) { left: calc(13 * var(--u)); }
+.mini:nth-child(2) { left: calc(77 * var(--u)); }
+.mini:nth-child(3) { left: calc(141 * var(--u)); }
+.mini:nth-child(4) { left: calc(205 * var(--u)); }
+.mini:nth-child(5) { left: calc(269 * var(--u)); }
+.mini:nth-child(6) { left: calc(-51 * var(--u)); }
+
+.mini__phone,
+.mini__refl {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mini__phone {
+  top: 0;
+}
+
+/* Spegling i vattnet: uppochnedvänd, svagare och tonad mot vitt */
+.mini__refl {
+  top: calc(96 * var(--u));
+  opacity: 0.6;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent calc(44 * var(--u)));
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent calc(44 * var(--u)));
+}
+
+.mini__label {
+  position: absolute;
+  top: calc(-27.4 * var(--u));
+  left: calc(18.24 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(10 * var(--u));
+  height: calc(20 * var(--u));
+  font-family: var(--ff-thin-rounded);
+  font-size: calc(8 * var(--u));
+  font-weight: 700;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
+  white-space: nowrap;
+}
+
+.mini__label > * {
+  transform: rotate(-90deg);
+}
+
+.mini::before {
+  content: "";
+  position: absolute;
+  top: calc(-5.4 * var(--u));
+  left: calc(22.04 * var(--u));
+  width: calc(2.4 * var(--u));
+  height: calc(2.4 * var(--u));
+  border-radius: 50%;
+  background: var(--c-black);
+}
+
+/* Vattenyta, toning nedåt och toning i kanterna */
+.works__water,
+.works__mini::before,
+.works__mini::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.works__water {
+  top: calc(134 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(40 * var(--u));
+  background:
+    linear-gradient(to right, rgba(204, 209, 219, 0), rgba(204, 209, 219, 0.9) 50%, rgba(204, 209, 219, 0)) 0 calc(1 * var(--u)) / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3) 75%, var(--c-white));
+}
+
+.works__mini::before,
+.works__mini::after {
+  z-index: 1;
+  top: calc(26 * var(--u));
+  width: calc(18 * var(--u));
+  height: calc(148 * var(--u));
+}
+
+.works__mini::before {
+  left: 0;
+  background: linear-gradient(to right, var(--c-white), rgba(255, 255, 255, 0));
+}
+
+.works__mini::after {
+  right: 0;
+  background: linear-gradient(to left, var(--c-white), rgba(255, 255, 255, 0));
+}
+
+/* ---------- Pilar ---------- */
+.works__arrow {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+
+.works__arrow:active {
+  transform: scale(0.94);
+}
+
+.works__arrow svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.works__arrow path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mobil: mörka cirklar med vit pil */
+.works__arrow--prev {
+  top: calc(657 * var(--u));
+  left: calc(34 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+}
+
+.works__arrow--next {
+  top: calc(658 * var(--u));
+  left: calc(344 * var(--u));
+  width: calc(31 * var(--u));
+  height: calc(30 * var(--u));
+}
+
+.works__arrow circle {
+  fill: rgba(17, 17, 17, 0.68);
+}
+
+.works__arrow path {
+  stroke: var(--c-white);
+  stroke-width: 1.6;
+}
+
+/* Mobil: vänsterpilens cirkel är mindre (r 9,7 av 15) */
+.works__arrow--prev svg {
+  transform: scale(0.54);
+}
+
+/* ---------- Prickar (mobil) ---------- */
+.works__dots {
+  position: absolute;
+  top: calc(768.57 * var(--u));
+  left: calc(160 * var(--u));
+  display: flex;
+  gap: calc(8 * var(--u));
+}
+
+.works__dot {
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: calc(3 * var(--u));
+  background: rgba(0, 0, 0, 0.25);
+  transition: width 0.3s var(--ease-out), background-color 0.3s ease;
+}
+
+.works__dot.is-active {
+  width: calc(18 * var(--u));
+  background: var(--c-black);
+}
+
+/* Desktop-delar döljs på mobil */
+.works__scene,
+.works__slots {
+  display: none;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .works {
+    --u: min(1px, 0.069444vw);
+  }
+
+  .works__stage {
+    width: calc(1440 * var(--u));
+    height: calc(1079 * var(--u));
+    padding: 0;
+  }
+
+  .works__head {
+    position: absolute;
+    top: calc(100 * var(--u));
+    left: calc(599 * var(--u));
+    width: calc(662 * var(--u));
+    gap: calc(20 * var(--u));
+    padding: 0;
+  }
+
+  .works__title {
+    font-size: calc(64 * var(--u));
+  }
+
+  .works__lead {
+    font-size: calc(20 * var(--u));
+  }
+
+  .works__carousel {
+    position: absolute;
+    top: calc(125 * var(--u));
+    left: 0;
+    width: calc(1440 * var(--u));
+    height: calc(954 * var(--u));
+    margin: 0;
+  }
+
+  .works__scene {
+    position: absolute;
+    top: calc(230 * var(--u));
+    left: 0;
+    display: block;
+    width: 100%;
+    height: calc(724 * var(--u));
+  }
+
+  .works__num {
+    top: calc(2.5 * var(--u));
+    left: calc(116 * var(--u));
+  }
+
+  .works__more {
+    top: calc(-2 * var(--u));
+    left: calc(212 * var(--u));
+    width: calc(132 * var(--u));
+    height: calc(28 * var(--u));
+    font-size: calc(16 * var(--u));
+  }
+
+  .works__case {
+    top: calc(56 * var(--u));
+    left: calc(116 * var(--u));
+    gap: calc(12 * var(--u));
+  }
+
+  .works__case-title,
+  .works__case-type {
+    font-size: calc(20 * var(--u));
+  }
+
+  .works__case-text {
+    top: calc((56 + 25 + 12) * var(--u));
+    left: calc(116 * var(--u));
+    width: calc(372 * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+
+  .works__slots {
+    display: block;
+  }
+
+  .works__slot {
+    position: absolute;
+    top: calc(240 * var(--u));
+    height: calc(440 * var(--u));
+  }
+
+  .works__slot:nth-child(1) { left: calc(595 * var(--u)); width: calc(110 * var(--u)); }
+  .works__slot:nth-child(2) { left: calc(735 * var(--u)); width: calc(110 * var(--u)); }
+  .works__slot:nth-child(3) { left: calc(885 * var(--u)); width: calc(180 * var(--u)); }
+  .works__slot:nth-child(4) { left: calc(1080 * var(--u)); width: calc(185 * var(--u)); }
+
+  .works__slot:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Desktop: ljusa cirklar med svart kant och svart pil, 37 px */
+  .works__arrow--prev,
+  .works__arrow--next {
+    top: calc(558 * var(--u));
+    width: calc(37 * var(--u));
+    height: calc(37 * var(--u));
+  }
+
+  .works__arrow--prev {
+    left: calc(531 * var(--u));
+  }
+
+  .works__arrow--next {
+    left: calc(1349 * var(--u));
+  }
+
+  .works__arrow--prev svg {
+    transform: none;
+  }
+
+  .works__arrow circle {
+    fill: rgba(246, 246, 246, 0.68);
+    stroke: var(--c-black);
+    stroke-width: 1;
+  }
+
+  .works__arrow path {
+    stroke: var(--c-black);
+    stroke-width: 2;
+  }
+
+  .works__arrow:hover circle {
+    fill: var(--c-black);
+  }
+
+  .works__arrow:hover path {
+    stroke: var(--c-white);
+  }
+
+  .works__phone,
+  .works__mini,
+  .works__dots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works__scene-img,
+  .works__phone-img,
+  .works__mini-track,
+  .works__dot {
+    transition: none;
+  }
+}
