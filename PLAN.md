@@ -107,6 +107,6 @@ Greybox-versionen (del 1) ersätts helt.
 - [x] **14. My artmuseum.** Kamera-telefon, inramade tavlor, ljuskägla, skrollstyrd karusell och
   kameraknapp med blixt.
 - [x] **15. Contact.** Svart sektion med CONTACT, ingress, rader med ikoner och språkval.
-- [ ] **16. Språk, responsivitet och kontroll.** Översättningar, jämförelse mot Figma vid 407 och
+- [x] **16. Språk, responsivitet och kontroll.** Översättningar, jämförelse mot Figma vid 407 och
   1440 px, mellanbredder, tillgänglighet och prestanda (videostorlek, bildstorlekar).
 - [ ] **17. Publicera.** Push till GitHub och kontroll av den publika sidan.
