@@ -4,136 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aicha El Ouni – Portfolio</title>
-  <meta name="description" content="Portfolio – Aicha El Ouni">
+  <meta name="description" content="Aicha El Ouni – digital designer med fokus på UI och UX.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Krona+One&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Krona+One&display=swap">
+  <!-- Material Symbols används bara för sina bokstäver (tunna versaler och siffror), inte för ikoner -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght@100;700&family=Material+Symbols+Sharp:wght@100&display=swap">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container site-header__inner">
-      <a class="site-header__logo display" href="#" data-i18n="logo">Rubrik</a>
-      <nav class="site-nav" aria-label="Main menu" data-i18n-aria="navLabel">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link display" href="#" data-i18n="navWork">Work</a></li>
-          <li><a class="site-nav__link display" href="#" data-i18n="navAbout">About</a></li>
-          <li><a class="site-nav__link display" href="#" data-i18n="navContact">Contact</a></li>
-          <li><a class="site-nav__link display" href="#" data-i18n="navCv">CV</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="site-header" data-header>
+    <nav class="site-nav" aria-label="Main menu" data-i18n-aria="navLabel">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="#" data-i18n="navWork">Work</a></li>
+        <li><a class="site-nav__link" href="#" data-i18n="navAbout">About</a></li>
+        <li><a class="site-nav__link" href="#" data-i18n="navCv">CV</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main>
-    <section class="hero placeholder" aria-label="Intro" data-i18n-aria="heroLabel">
-      <h1 class="visually-hidden">Aicha El Ouni – Portfolio</h1>
-      <a class="hero__cta display" href="#" data-i18n="cta">CTA</a>
+    <section class="hero" aria-label="Intro" data-i18n-aria="heroLabel">
     </section>
 
     <section class="works" id="work" aria-labelledby="works-title">
-      <div class="container">
-        <h2 class="works__title display" id="works-title" data-i18n="worksTitle">Selected Works</h2>
-      </div>
-
-      <div class="carousel" data-carousel aria-roledescription="carousel" aria-labelledby="works-title">
-        <div class="carousel__shade carousel__shade--prev" aria-hidden="true"></div>
-        <div class="carousel__shade carousel__shade--next" aria-hidden="true"></div>
-
-        <div class="container">
-          <ul class="carousel__track" data-carousel-track tabindex="0" aria-label="Projects" data-i18n-aria="projectsLabel">
-          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="1 / 4">
-            <a class="project" href="#">
-              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="001">PROJECT 001 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
-              <div class="project__media" aria-hidden="true"></div>
-            </a>
-          </li>
-          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="2 / 4">
-            <a class="project" href="#">
-              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="002">PROJECT 002 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
-              <div class="project__media" aria-hidden="true"></div>
-            </a>
-          </li>
-          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="3 / 4">
-            <a class="project" href="#">
-              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="003">PROJECT 003 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
-              <div class="project__media" aria-hidden="true"></div>
-            </a>
-          </li>
-          <li class="carousel__item" role="group" aria-roledescription="slide" aria-label="4 / 4">
-            <a class="project" href="#">
-              <h3 class="project__title"><span class="project__line" data-i18n="projectLine1" data-n="004">PROJECT 004 -</span> <span class="project__line" data-i18n="projectLine2">FOR COMPANY:</span></h3>
-              <div class="project__media" aria-hidden="true"></div>
-            </a>
-          </li>
-          </ul>
-        </div>
-
-        <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Previous project" data-i18n-aria="prevLabel">
-          <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
-            <circle cx="22" cy="22" r="21.5" />
-            <path d="M25.6 13.5 17.4 22l8.2 8.5" />
-          </svg>
-        </button>
-        <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Next project" data-i18n-aria="nextLabel">
-          <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
-            <circle cx="22" cy="22" r="21.5" />
-            <path d="m22.1 13 8.25 8.5-8.25 8.5" />
-          </svg>
-        </button>
-      </div>
     </section>
 
-    <section class="specialised placeholder" aria-labelledby="specialised-title">
-      <div class="frame specialised__inner">
-        <h2 class="specialised__title display" id="specialised-title" data-i18n="specialisedTitle">Specialised in..</h2>
-      </div>
+    <section class="about" id="about" aria-label="About" data-theme="dark">
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="frame">
-        <h2 class="about__title display" id="about-title" data-i18n="aboutTitle">About me</h2>
-        <div class="about__media placeholder" aria-hidden="true"></div>
-      </div>
+    <section class="name-band" aria-labelledby="name-title" data-theme="dark">
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 class="contact__title display" id="contact-title" data-i18n="contactTitle">Contact</h2>
-        <p class="contact__lead" data-i18n="contactLead">Feel free to contact me for future job partnership</p>
+    <section class="museum" aria-labelledby="museum-title">
+    </section>
 
-        <div class="contact__row">
-          <h3 class="contact__label" data-i18n="getInTouch">GET IN TOUCH</h3>
-          <a class="contact__link" href="mailto:aicha_vbg@icloud.com">aicha_vbg@icloud.com</a>
-        </div>
-
-        <div class="contact__row contact__row--socials">
-          <h3 class="contact__label" data-i18n="socials">SOCIALS</h3>
-          <ul class="contact__socials">
-            <li><a class="contact__link" href="#" aria-label="LinkedIn: Aicha El Ouni">Aicha El Ouni</a></li>
-            <li><a class="contact__link" href="#" aria-label="Instagram: aicha.elouni">aicha.elouni</a></li>
-            <li><a class="contact__link" href="#" aria-label="TikTok: aicha.elouni">aicha.elouni</a></li>
-          </ul>
-        </div>
-      </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-theme="dark">
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__row">
-        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langLabel">
-          <button class="lang-switch__btn" type="button" data-lang="sv" lang="sv">SVENSKA</button><span aria-hidden="true">/</span><button class="lang-switch__btn" type="button" data-lang="en" lang="sv">ENGELSKA</button>
-        </div>
-      </div>
-    </div>
-  </footer>
-
   <script src="js/main.js" defer></script>
-  <script src="js/carousel.js" defer></script>
   <script src="js/i18n.js" defer></script>
 </body>
 </html>

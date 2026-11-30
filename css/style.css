@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Portfolio – Greybox
-   Måtten kommer från Figma (Mobile 407 px / Desc 1440 px) och skalas
-   flytande via variablerna i tokens.css.
+   Portfolio – Ready Design
+   Måtten kommer från Figma (Ready Design: Mobile 407 px / Desc 1440 px)
+   och skalas flytande via variablerna i tokens.css.
+   Layouten byts vid 768 px där mobil- och desktopdesignen skiljer sig.
    ========================================================================== */
 
 /* ---------- Reset ---------- */
@@ -32,7 +33,8 @@ ul {
 }
 
 img,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
 }
@@ -56,19 +58,20 @@ button {
 :root {
   --c-white: #ffffff;
   --c-black: #000000;
-  --c-grey: #d9d9d9;
-  --c-shade: rgba(217, 217, 217, 0.65);
-  --c-shade-light: rgba(255, 255, 255, 0.65);
+  --c-grey-100: #f6f6f6;
+  --c-grey-300: #d9d9d9;
+  --c-grey-500: #8b8b8b;
+  --c-grey-800: #262626;
+  --c-museum: #f9f9f9;
 
   --ff-display: "Krona One", "Arial Black", sans-serif;
   --ff-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  /* Tunna versaler (CONTACT, AICHA EL OUNI) och numren 01°/02° */
+  --ff-thin-rounded: "Material Symbols Rounded", var(--ff-body);
+  --ff-thin-sharp: "Material Symbols Sharp", var(--ff-body);
 
-  /* Radhöjder enligt textrutorna i Figma */
-  --lh-display: 1.25;
-  --lh-body: 1.2;
-
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
   --frame: 1440px;
-  --placeholder: url("../assets/placeholder.svg");
 }
 
 body {
@@ -77,36 +80,21 @@ body {
   color: var(--c-black);
   font-family: var(--ff-body);
   font-weight: 400;
-  line-height: var(--lh-body);
+  line-height: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Innehållsbredd: 1440 px-ramen med sidmarginal */
-.container {
-  width: 100%;
-  max-width: var(--frame);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-/* 1440 px-ramen utan sidmarginal (för element med egna x-positioner) */
-.frame {
-  position: relative;
-  width: 100%;
-  max-width: var(--frame);
-  margin-inline: auto;
-}
-
-/* Rutmönstrad platshållare (samma bild som i Figma, beskuren med "cover") */
-.placeholder {
-  background: var(--c-white) var(--placeholder) center / cover no-repeat;
 }
 
 .display {
   font-family: var(--ff-display);
   font-weight: 400;
-  line-height: var(--lh-display);
+}
+
+/* Material Symbols utan ikon-ligaturer: bokstäverna visas som text */
+.thin-letters {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
+  font-variation-settings: "FILL" 0, "GRAD" 0;
 }
 
 .visually-hidden {
@@ -120,357 +108,68 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-black);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
 /* ==========================================================================
    Header
-   Mobil: logga överst, menyn på egen rad (space-between).
-   Desktop (>= 768 px): logga till vänster, menyn på samma rad med samma
-   kolumnpositioner som i Figma (Work 425, About 710, Contact 984, CV högerkant).
+   Fast överst. Ljus frostad (7 % vit) med svart text; vid hover helt svart
+   med vit text (direkt, utan animering). Över mörka sektioner blir texten
+   vit så att menyn syns.
+   Menylänkarna växer vid hover (200 ms ease-out).
    ========================================================================== */
-.site-header__inner {
-  display: grid;
-  row-gap: var(--nav-row-gap);
-  padding-top: var(--header-pt);
-  padding-bottom: var(--header-pb);
+.site-header {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  color: var(--c-black);
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
-.site-header__logo {
-  justify-self: start;
-  font-size: var(--fs-logo);
+.site-header.is-on-dark {
+  color: var(--c-white);
+}
+
+.site-header:hover {
+  background: var(--c-black);
+  color: var(--c-white);
 }
 
 .site-nav__list {
   display: flex;
   justify-content: space-between;
+  padding: var(--nav-pt) var(--gutter) 0;
 }
 
 .site-nav__link {
   display: block;
-  font-size: var(--fs-nav);
+  font-family: var(--ff-display);
+  font-size: var(--nav-fs);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.site-nav__link:hover {
+  transform: scale(1.15);
 }
 
 @media (min-width: 768px) {
-  .site-header__inner {
-    /* 310 = 425 - 115 (menyns start), 900 = 1325 - 425 (menyns bredd) */
-    grid-template-columns: 310fr 900fr;
-    align-items: start;
-  }
-
-  .site-nav {
-    margin-top: var(--nav-mt);
-  }
-
   .site-nav__list {
-    display: grid;
-    /* Work → About 285, About → Contact 273.8, Contact → CV 314.2, CV 27 */
-    grid-template-columns: 285fr 273.8fr 314.2fr auto;
-  }
-}
-
-/* ==========================================================================
-   Hero
-   ========================================================================== */
-.hero {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  height: var(--hero-h);
-  padding-bottom: var(--cta-bottom);
-}
-
-.hero__cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--cta-w);
-  height: var(--cta-h);
-  border: 1px solid var(--c-black);
-  border-radius: calc(var(--cta-h) / 2);
-  font-size: var(--fs-cta);
-  transition: background-color 0.2s ease;
-}
-
-.hero__cta:active {
-  background-color: rgba(0, 0, 0, 0.06);
-}
-
-@media (min-width: 1024px) {
-  .hero__cta {
-    border-width: 0.5px;
-  }
-}
-
-/* ==========================================================================
-   Selected Works – karusell
-   Två kort syns åt gången. Korten bläddras med pilarna (desktop) eller
-   genom att svepa (mobil). Skuggorna i kanterna antyder nästa kort.
-   ========================================================================== */
-.works {
-  margin-top: var(--works-mt);
-}
-
-.works__title {
-  font-size: var(--fs-h2);
-}
-
-.carousel {
-  /* Titelns höjd: två rader på mobil, en rad på desktop */
-  --title-h: calc(var(--fs-project) * var(--lh-body) * 2);
-  --card-top: calc(var(--title-h) + var(--works-title-gap));
-
-  position: relative;
-  max-width: var(--frame);
-  margin-inline: auto;
-  margin-top: var(--works-title-mt);
-}
-
-.carousel__track {
-  display: flex;
-  gap: var(--card-gap);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.carousel__track::-webkit-scrollbar {
-  display: none;
-}
-
-.carousel__item {
-  flex: 0 0 calc((100% - var(--card-gap)) / 2);
-  scroll-snap-align: start;
-}
-
-.project {
-  display: block;
-}
-
-.project__title {
-  font-size: var(--fs-project);
-  font-weight: 400;
-  line-height: var(--lh-body);
-}
-
-.project__line {
-  display: block;
-}
-
-.project__media {
-  height: var(--card-h);
-  margin-top: var(--works-title-gap);
-  background: var(--c-grey);
-}
-
-.carousel__shade {
-  position: absolute;
-  top: calc(var(--card-top) + var(--shade-top));
-  width: var(--shade-w);
-  height: var(--shade-h);
-  pointer-events: none;
-}
-
-.carousel__shade--prev {
-  left: 0;
-  background: linear-gradient(to left, var(--c-shade) 35.096%, var(--c-shade-light));
-}
-
-.carousel__shade--next {
-  right: 0;
-  background: linear-gradient(to right, var(--c-shade) 35.096%, var(--c-shade-light));
-}
-
-.carousel__arrow {
-  position: absolute;
-  top: calc(var(--card-top) + var(--card-h) / 2 - var(--arrow-size) / 2);
-  display: none;
-  width: var(--arrow-size);
-  height: var(--arrow-size);
-  border-radius: 50%;
-  transition: transform 0.15s ease;
-}
-
-.carousel__arrow:active {
-  transform: scale(0.94);
-}
-
-.carousel__arrow--prev {
-  left: calc(var(--gutter) + var(--arrow-inset));
-}
-
-.carousel__arrow--next {
-  right: calc(var(--gutter) + 17.72px);
-}
-
-.carousel__arrow svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.carousel__arrow circle {
-  fill: var(--c-grey);
-  stroke: var(--c-black);
-  stroke-width: 1;
-}
-
-.carousel__arrow path {
-  fill: none;
-  stroke: var(--c-black);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@media (min-width: 768px) {
-  .carousel {
-    --title-h: calc(var(--fs-project) * var(--lh-body));
+    justify-content: center;
+    gap: var(--nav-gap);
+    padding: var(--nav-pt) 0 0;
   }
 
-  .project__line {
-    display: inline;
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--nav-item-w);
+    height: 44px;
   }
-
-  .carousel__shade--next {
-    background: linear-gradient(to left, var(--c-shade-light), var(--c-shade) 62.5%);
-  }
-
-  .carousel__arrow {
-    display: block;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel__track {
-    scroll-behavior: auto;
-  }
-}
-
-/* ==========================================================================
-   Specialised in
-   Rubriken ligger ovanpå platshållarens överkant, med en linje i full bredd.
-   ========================================================================== */
-.specialised {
-  position: relative;
-  height: var(--spec-h);
-  margin-top: var(--spec-mt);
-}
-
-.specialised::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--spec-line-top) - var(--line-w));
-  left: 0;
-  right: 0;
-  height: var(--line-w);
-  background: var(--c-black);
-}
-
-.specialised__title {
-  padding-left: var(--spec-x);
-  font-size: var(--fs-h2);
-}
-
-/* ==========================================================================
-   About me
-   ========================================================================== */
-.about {
-  margin-top: var(--about-mt);
-}
-
-.about__title {
-  padding-left: var(--about-x);
-  font-size: var(--fs-h2);
-}
-
-.about__media {
-  height: var(--about-img-h);
-  margin-top: var(--about-img-mt);
-  margin-left: var(--about-img-x);
-  margin-right: var(--about-img-xr);
-}
-
-/* ==========================================================================
-   Contact och footer (grå yta)
-   Linjerna ligger ovanför sin y-position i Figma, därför dras linjens
-   tjocklek av från avstånden ovanför.
-   ========================================================================== */
-.contact,
-.site-footer {
-  background: var(--c-grey);
-}
-
-.contact {
-  margin-top: var(--contact-mt);
-  padding-top: var(--contact-pt);
-}
-
-.contact__title {
-  font-size: var(--fs-h2);
-  text-align: center;
-}
-
-.contact__lead {
-  max-width: var(--contact-lead-w);
-  margin: var(--contact-lead-mt) auto 0;
-  font-size: var(--fs-lead);
-  text-align: center;
-}
-
-/* Linjen ritas som bakgrund (i stället för border) så att 1,5 px-tjockleken
-   inte avrundas nedåt av webbläsaren */
-.contact__row,
-.site-footer__row {
-  background: linear-gradient(var(--c-black), var(--c-black)) top left / 100% var(--line-w) no-repeat;
-  font-size: var(--fs-body);
-}
-
-.contact__row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1em;
-  margin-top: calc(var(--row-gap-1) - var(--line-w));
-  padding-top: calc(var(--line-w) + var(--row-pt));
-}
-
-.contact__lead + .contact__row {
-  margin-top: calc(var(--contact-line-mt) - var(--line-w));
-}
-
-.contact__label {
-  font-size: inherit;
-  font-weight: 400;
-}
-
-.contact__link {
-  display: inline-block;
-}
-
-.contact__socials {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--socials-gap);
-  text-align: right;
-}
-
-.site-footer {
-  padding-top: calc(var(--row-gap-2) - var(--line-w));
-  padding-bottom: var(--contact-pb);
-}
-
-.site-footer__row {
-  padding-top: calc(var(--line-w) + var(--lang-pt));
-  font-size: var(--fs-small);
-}
-
-.lang-switch__btn {
-  text-transform: uppercase;
 }
