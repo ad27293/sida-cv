@@ -2,8 +2,11 @@
    Sektionen står still medan man skrollar; tavlorna glider in i kamerans
    sökare en i taget (som stegen "in" i Figma). Mellan tavlorna saktar
    rörelsen in så att varje tavla stannar en stund i sökaren.
-   Avtryckaren tar en bild (blixt, fokusruta och miniatyr nere till
-   vänster) och bläddrar sedan vidare till nästa tavla. */
+   Kameran tar en bild (blixt, fokusruta och miniatyr nere till vänster):
+   - när man trycker på avtryckaren; sedan bläddrar den vidare till nästa
+     tavla, och efter den sista börjar den om från den första (loop),
+   - när en tavla hamnar mitt i sökaren för att man swipear eller skrollar
+     upp eller ner (en bild per tavla). */
 (function () {
   "use strict";
 
@@ -22,10 +25,13 @@
   var FINDER_X = 597;             // x när en tavla är mitt i sökaren
 
   var current = -1;               // tavlan som är i sökaren (-1 = ingen)
-  var shutterPhoto = -1;          // tavla som fotats med avtryckaren
+  var lastPhoto = -1;             // senast fotade tavlan (miniatyren)
   var shownThumb = -2;
   var ticking = false;
   var busy = false;
+  var centered = -1;              // tavlan som senast stod mitt i sökaren
+  var primed = false;             // ingen blixt vid första ritningen
+  var autoScroll = null;          // mål (y) när avtryckaren bläddrar själv
 
   function clamp(v, lo, hi) {
     return Math.min(hi, Math.max(lo, v));
@@ -90,6 +96,22 @@
 
     current = bestF > 0.5 ? best : -1;
 
+    // Avtryckaren bläddrar: klart när sidan nått målet
+    if (autoScroll !== null && Math.abs(window.pageYOffset - autoScroll) < 2) {
+      autoScroll = null;
+    }
+
+    // Swipe/skroll: en bild när en ny tavla står mitt i sökaren
+    if (bestF > 0.95) {
+      if (best !== centered) {
+        centered = best;
+        if (primed && autoScroll === null) takePhoto(best);
+      }
+    } else if (bestF < 0.5) {
+      centered = -1;
+    }
+    primed = true;
+
     if (current >= 0) {
       tech.textContent = arts[current].getAttribute("data-tech");
       tech.classList.add("is-visible");
@@ -97,10 +119,7 @@
       tech.classList.remove("is-visible");
     }
 
-    // Tavlor man skrollat förbi räknas som fotade
-    var fromScroll = Math.floor(s - 0.5) - 1;
-    if (shutterPhoto > s - 1.5) shutterPhoto = Math.min(shutterPhoto, Math.round(s) - 1);
-    setThumb(Math.max(fromScroll, shutterPhoto));
+    setThumb(lastPhoto);
   }
 
   function request() {
@@ -110,41 +129,57 @@
     }
   }
 
-  function scrollToStep(step) {
+  // Bläddra så att tavla nr i står mitt i sökaren. Tavlorna som passeras
+  // på vägen (t.ex. tillbaka till den första) fotas inte.
+  function goToArt(i) {
     var r = scrollRange();
-    // Mitt i stegets stillastående del
-    var y = r.top + (clamp(step, 0, STEPS) / STEPS) * r.total;
+    var y = Math.round(r.top + ((i + 1) / STEPS) * r.total);
+    centered = i;
+    autoScroll = y;
     window.scrollTo({ top: y, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    // Säkerhet om webbläsaren inte når exakt fram
+    window.setTimeout(function () {
+      if (autoScroll === y) autoScroll = null;
+    }, 3000);
+  }
+
+  // Ta en bild: blixt, fokusruta på tavlan och miniatyr nere till vänster
+  var flashTimer = null;
+  function takePhoto(i, done) {
+    window.clearTimeout(flashTimer);
+    arts.forEach(function (art) { art.classList.remove("is-focusing"); });
+    section.classList.remove("is-flashing");
+    void section.offsetWidth;
+    section.classList.add("is-flashing");
+    if (i >= 0) arts[i].classList.add("is-focusing");
+
+    flashTimer = window.setTimeout(function () {
+      section.classList.remove("is-flashing");
+      if (i >= 0) {
+        arts[i].classList.remove("is-focusing");
+        lastPhoto = i;
+        setThumb(i);
+      }
+      if (done) done();
+    }, reduceMotion.matches ? 50 : 550);
   }
 
   shutter.addEventListener("click", function () {
     if (busy) return;
     busy = true;
-
-    section.classList.remove("is-flashing");
-    void section.offsetWidth;
-    section.classList.add("is-flashing");
-
     var photographed = current;
-    if (photographed >= 0) {
-      arts[photographed].classList.remove("is-focusing");
-      void arts[photographed].offsetWidth;
-      arts[photographed].classList.add("is-focusing");
-    }
-
-    var delay = reduceMotion.matches ? 50 : 550;
-    window.setTimeout(function () {
-      section.classList.remove("is-flashing");
-      if (photographed >= 0) {
-        arts[photographed].classList.remove("is-focusing");
-        shutterPhoto = photographed;
-        setThumb(Math.max(shownThumb, photographed));
-      }
-      // Bläddra vidare till nästa tavla
-      var next = (photographed >= 0 ? photographed + 1 : 0) + 1;
-      if (next <= STEPS) scrollToStep(next);
+    takePhoto(photographed, function () {
+      // Vidare till nästa tavla; efter den sista tillbaka till den första
+      var next = photographed >= 0 ? photographed + 1 : 0;
+      if (next >= STEPS) next = 0;
+      goToArt(next);
       busy = false;
-    }, delay);
+    });
+  });
+
+  // Om man själv skrollar eller swipear medan avtryckaren bläddrar tar man över
+  ["wheel", "touchstart", "keydown"].forEach(function (type) {
+    window.addEventListener(type, function () { autoScroll = null; }, { passive: true });
   });
 
   window.addEventListener("scroll", request, { passive: true });
