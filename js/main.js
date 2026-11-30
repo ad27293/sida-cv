@@ -244,3 +244,52 @@
   splitTitle();
   load();
 })();
+
+/* Muscirkel: en liten cirkel som följer muspekaren överallt.
+   Den ritas med mix-blend-mode: difference, så den blir svart på ljusa ytor
+   och vit på mörka, och text under den byter färg på samma sätt (vit text
+   på svart blir svart inne i den vita cirkeln). Den flyttas direkt i varje
+   pekarhändelse, utan fördröjning eller utjämning, och använder webbläsarens
+   förutsagda läge när det finns så att den inte hamnar efter pekaren.
+   Bara på enheter med mus. */
+(function () {
+  "use strict";
+
+  var mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!mouse.matches) return;
+
+  var dot = document.createElement("div");
+  dot.className = "cursor-dot";
+  dot.setAttribute("aria-hidden", "true");
+  document.body.appendChild(dot);
+
+  function place(x, y) {
+    dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+  }
+
+  function move(event) {
+    if (event.pointerType && event.pointerType !== "mouse") return;
+    var x = event.clientX;
+    var y = event.clientY;
+    if (event.getPredictedEvents) {
+      var predicted = event.getPredictedEvents();
+      if (predicted.length) {
+        x = predicted[predicted.length - 1].clientX;
+        y = predicted[predicted.length - 1].clientY;
+      }
+    }
+    place(x, y);
+    if (!dot.classList.contains("is-visible")) dot.classList.add("is-visible");
+  }
+
+  // pointerrawupdate kommer så fort musen rör sig (Chrome), pointermove annars
+  var type = "onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove";
+  window.addEventListener(type, move, { passive: true });
+
+  document.documentElement.addEventListener("mouseleave", function () {
+    dot.classList.remove("is-visible");
+  });
+  window.addEventListener("blur", function () {
+    dot.classList.remove("is-visible");
+  });
+})();

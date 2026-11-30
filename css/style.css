@@ -1954,3 +1954,35 @@ body {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Muscirkel (js/main.js)
+   Vit cirkel med blandningsläget difference: svart på ljusa ytor, vit på
+   mörka, och texten under den byter färg. Lite större än muspekaren.
+   ========================================================================== */
+.cursor-dot {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-dot {
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border-radius: 50%;
+    background: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .cursor-dot.is-visible {
+    opacity: 1;
+  }
+}
