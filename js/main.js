@@ -271,13 +271,19 @@
   }
 
   // ---------- Slinga ----------
+  var lastFrame = 0;
+
   function frame(now) {
     if (!visible) {
       looping = false;
+      lastFrame = 0;
       return;
     }
     if (mode === "gaze") {
-      gazeNow += (gazeTarget - gazeNow) * 0.12;
+      // Dämpningen räknas på tid, inte bildrutor, så att huvudet vänder
+      // lika snabbt på alla skärmar (60 Hz, 120 Hz eller en seg dator)
+      var dt = lastFrame ? Math.min(now - lastFrame, 250) : 16;
+      gazeNow += (gazeTarget - gazeNow) * (1 - Math.exp(-dt / 130));
       if (Math.abs(gazeTarget - gazeNow) < 0.001) gazeNow = gazeTarget;
       seekGaze();
     }
@@ -285,6 +291,7 @@
       lastSample = now;
       sampleTitle();
     }
+    lastFrame = now;
     window.requestAnimationFrame(frame);
   }
 
