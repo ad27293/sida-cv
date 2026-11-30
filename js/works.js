@@ -67,24 +67,13 @@
   ];
   var LABEL_TOP = 220;
 
-  // Videon i skärmen per vinkel (02°, 03°, 04°), från Figma: appen fyller
-  // skärmen (app), Socials-videon står i full bredd på blå bakgrund (soc).
-  // x/y/w/h i förhållande till skärmens ruta, tf = snedställningen.
-  var MEDIA = {
-    1: { tf: "rotate(-50.09deg) scale(1, 0.64) skewX(-50.09deg)",
-         app: { x: -15.255, y: 5.61, w: 72.954, h: 551.808 },
-         soc: { x: -12.057, y: -25.8, w: 67.274, h: 564.544 } },
-    2: { tf: "rotate(-16.53deg) scale(1, 0.96) skewX(-16.53deg)",
-         app: { x: -16.65, y: 1.44, w: 164.507, h: 561.726 },
-         soc: { x: -2.88, y: -19.83, w: 139.391, h: 561.728 } },
-    3: { tf: "rotate(-16.57deg) scale(1, 0.96) skewX(-16.57deg)",
-         app: { x: -18.27, y: 2.42, w: 178.345, h: 581.562 },
-         soc: { x: -3.13, y: -21.49, w: 150.68, h: 583.312 } }
+  // Skärmens ruta per vinkel (02°, 03°, 04°). Videon fyller rutan rakt, som
+  // den ser ut annars, och Figmas skärmform maskar den.
+  var SCREEN_BOX = {
+    1: { w: 43.16, h: 512.94 },
+    2: { w: 133.63, h: 522.07 },
+    3: { w: 144.42, h: 540.33 }
   };
-  var SOCIALS_BACKDROP = "#a5c2e0";
-  // Socials-videon är utfylld till skärmens form; själva filmen (9:16) ligger
-  // i y 80–824 av 904
-  var SOCIALS_CROP = { x: 0, y: 80, w: 416, h: 744 };
 
   var MINI_STEP = 64;
   var MINI_LEFT = 13;
@@ -133,18 +122,15 @@
     return img.complete && img.naturalWidth ? img : null;
   }
 
-  // Alla skärmar som ritas av: { canvas, ctx, project, drawn, fit, visible }
-  // fit: "cover" fyller rutan; "soc" ritar Socials-filmen i full bredd på blå
-  // bakgrund (bara i telefonraden på desktop, som i Figma)
+  // Alla skärmar som ritas av: { canvas, ctx, project, drawn, visible }
   var screens = [];
 
-  function addScreen(canvas, project, fit) {
+  function addScreen(canvas, project) {
     var screen = {
       canvas: canvas,
       ctx: canvas.getContext("2d"),
       project: project,
       drawn: null,
-      fit: fit || "cover",
       visible: true
     };
     screens.push(screen);
@@ -173,23 +159,11 @@
     var H = screen.canvas.height;
     var sw = src.videoWidth || src.naturalWidth;
     var sh = src.videoHeight || src.naturalHeight;
-    if (screen.fit === "soc" && screen.project === 1) {
-      var c = SOCIALS_CROP;
-      var k = sw / 416;
-      var dh = W * (c.h / c.w);
-      ctx.fillStyle = SOCIALS_BACKDROP;
-      ctx.fillRect(0, 0, W, H);
-      ctx.drawImage(src, c.x * k, c.y * k, c.w * k, c.h * k, 0, (H - dh) / 2, W, dh);
-    } else if (screen.fit === "soc") {
-      // Appen i telefonraden: hela skärmen sträcks över rutan, som i Figma
-      ctx.drawImage(src, 0, 0, W, H);
-    } else {
-      // Fyll rutan (object-fit: cover)
-      var scale = Math.max(W / sw, H / sh);
-      var cw = W / scale;
-      var ch = H / scale;
-      ctx.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W, H);
-    }
+    // Fyll rutan (object-fit: cover)
+    var scale = Math.max(W / sw, H / sh);
+    var cw = W / scale;
+    var ch = H / scale;
+    ctx.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W, H);
     screen.drawn = src;
   }
 
@@ -223,8 +197,7 @@
     [1, 2, 3].forEach(function (a) {
       var box = el("div", "rp__scr rp__scr--" + (a + 1), item);
       var media = el("canvas", "rp__media", box);
-      media.style.transform = MEDIA[a].tf;
-      scr[a] = { box: box, media: media, screen: addScreen(media, 0, "soc") };
+      scr[a] = { box: box, media: media, screen: addScreen(media, 0) };
     });
     var bodies = [];
     for (var b = 1; b <= 4; b++) {
@@ -236,13 +209,11 @@
     return { item: item, label: label, scr: scr, bodies: bodies, j: null };
   }
 
-  // Skärmens video får Figmas mått för projektet (appen eller Socials)
+  // Skärmens video fyller skärmens ruta
   function placeMedia(entry, project, u) {
     [1, 2, 3].forEach(function (a) {
-      var g = MEDIA[a][project === 1 ? "soc" : "app"];
+      var g = SCREEN_BOX[a];
       var m = entry.scr[a].media;
-      m.style.left = (g.x * u).toFixed(2) + "px";
-      m.style.top = (g.y * u).toFixed(2) + "px";
       m.style.width = (g.w * u).toFixed(2) + "px";
       m.style.height = (g.h * u).toFixed(2) + "px";
     });
@@ -639,24 +610,15 @@
   // Figmas skärmformer (samma som assets/img/works/mask-0X.svg)
   var SCR = {
     1: { y: 23.24, w: 43.16, h: 512.94, my: 21.742,
-         path: "M0 29.6323C0 25.9563 1.40717 22.4197 3.93264 19.7485L18.3193 4.53181C27.2591 -4.92368 43.16 1.40313 43.16 14.4156V454.082C43.16 467.219 26.9992 473.483 18.145 463.778L3.75829 448.008C1.34041 445.357 0 441.899 0 438.312V29.6323Z",
-         angle: -50.09, sy: 0.64 },
+         path: "M0 29.6323C0 25.9563 1.40717 22.4197 3.93264 19.7485L18.3193 4.53181C27.2591 -4.92368 43.16 1.40313 43.16 14.4156V454.082C43.16 467.219 26.9992 473.483 18.145 463.778L3.75829 448.008C1.34041 445.357 0 441.899 0 438.312V29.6323Z" },
     2: { y: 16.6, w: 133.63, h: 522.07, my: 8.128,
-         path: "M0 48.9095C0 37.7475 7.39943 27.9378 18.132 24.8714L101.762 0.977112C117.732 -3.58586 133.63 8.40575 133.63 25.0152V484.219C133.63 499.739 119.637 511.508 104.346 508.849L20.7165 494.305C8.74177 492.222 0 481.829 0 469.675V48.9095Z",
-         angle: -16.53, sy: 0.96 },
+         path: "M0 48.9095C0 37.7475 7.39943 27.9378 18.132 24.8714L101.762 0.977112C117.732 -3.58586 133.63 8.40575 133.63 25.0152V484.219C133.63 499.739 119.637 511.508 104.346 508.849L20.7165 494.305C8.74177 492.222 0 481.829 0 469.675V48.9095Z" },
     3: { y: 2.49, w: 144.42, h: 540.33, my: 8.18,
-         path: "M0 52.1475C0 40.9996 7.38114 31.1987 18.0955 28.1199L112.515 0.987699C128.494 -3.60386 144.42 8.39008 144.42 25.0153V502.638C144.42 518.087 130.548 529.838 115.31 527.298L20.89 511.561C8.83533 509.552 0 499.123 0 486.902V52.1475Z",
-         angle: -16.57, sy: 0.96 }
+         path: "M0 52.1475C0 40.9996 7.38114 31.1987 18.0955 28.1199L112.515 0.987699C128.494 -3.60386 144.42 8.39008 144.42 25.0153V502.638C144.42 518.087 130.548 529.838 115.31 527.298L20.89 511.561C8.83533 509.552 0 499.123 0 486.902V52.1475Z" }
   };
   [1, 2, 3].forEach(function (a) {
     var S = SCR[a];
     S.clip = window.Path2D ? new Path2D(S.path) : null;
-    // rotate(θ) · scale(1, sy) · skewX(θ), som CSS-transformen på skärmen
-    var t = (S.angle * Math.PI) / 180;
-    var c = Math.cos(t);
-    var sn = Math.sin(t);
-    var tn = Math.tan(t);
-    S.m = [c, sn, c * tn - sn * S.sy, sn * tn + c * S.sy];
   });
 
   // Remsornas förskjutning: ett mönster som upprepar sig efter 52 remsor
@@ -723,18 +685,13 @@
       var media = e.scr[a].media;
       var S = SCR[a];
       if (w <= 0 || !media.width || !S.clip) return;
-      var g = MEDIA[a][e.project === 1 ? "soc" : "app"];
       ctx.save();
       ctx.globalAlpha = w * st.alpha;
       ctx.translate(14.94, S.y);
       ctx.translate(0, S.my);
       ctx.clip(S.clip);
       ctx.translate(0, -S.my);
-      ctx.save();
-      ctx.translate(g.x + g.w / 2, g.y + g.h / 2);
-      ctx.transform(S.m[0], S.m[1], S.m[2], S.m[3], 0, 0);
-      ctx.drawImage(media, -g.w / 2, -g.h / 2, g.w, g.h);
-      ctx.restore();
+      ctx.drawImage(media, 0, 0, S.w, S.h);
       ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
       ctx.fillRect(0, 0, S.w, S.h);
       ctx.restore();

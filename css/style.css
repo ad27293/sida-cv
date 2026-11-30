@@ -904,9 +904,7 @@ body {
   mask-position: 0 calc(8.18 * var(--u));
 }
 
-/* Videon i skärmen: snedställd som i Figma (vridning, skjuvning och
-   hoptryckning) så att den följer telefonens vinkel. Storlek och läge
-   sätts av js/works.js efter projekt. */
+/* Videon i skärmen: fyller skärmens ruta rakt, med rätt proportioner */
 .rp__media {
   position: absolute;
   top: 0;
