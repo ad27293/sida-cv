@@ -551,8 +551,7 @@ body {
   will-change: transform;
 }
 
-.mini__phone,
-.mini__refl {
+.mini__phone {
   position: absolute;
   left: 0;
   width: 100%;
@@ -563,15 +562,15 @@ body {
   top: 0;
 }
 
-/* Spegling i vattnet som i Figma ("Vågor"): remsor på 2 px som förskjuts
-   lite i sidled och tonas från 60 % till 15 % på 28 px */
-.mini__refl {
-  top: 100%;
-  opacity: 0.6;
-  transform: scaleY(-1);
-  filter: url(#water-strips-sm);
-  -webkit-mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0.25) calc(28 * var(--u)), transparent calc(30 * var(--u)));
-  mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0.25) calc(28 * var(--u)), transparent calc(30 * var(--u)));
+/* Speglingen i vattnet ritas i en canvas av js/works.js: remsor på 2 px
+   som förskjuts lite i sidled och tonas från 60 % till 15 % (Figma: "Vågor") */
+.works__mini-refl {
+  position: absolute;
+  top: calc(134 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(30 * var(--u));
+  pointer-events: none;
 }
 
 .mini__label {
@@ -752,13 +751,15 @@ body {
   height: 100%;
 }
 
-/* Spegling: hela raden och den stora telefonen vända kring ytan, tonade
-   nedåt ("Reflection fade") och skurna i vågiga remsor (#water-strips) */
+/* Spegling: hela raden och den stora telefonen vända kring ytan och skurna
+   i vågiga remsor på 4 px. Den ritas i en canvas av js/works.js (snabbare
+   än SVG-filter, särskilt i Safari) och tonas nedåt ("Reflection fade"). */
 .works__refl {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   mix-blend-mode: multiply;
-  filter: url(#water-strips);
   -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.85) 12%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0.12) 75%, transparent);
   mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.85) 12%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0.12) 75%, transparent);
 }
@@ -814,13 +815,6 @@ body {
   background: var(--c-black);
 }
 
-/* Den stora telefonens spegling (lagret "Big reflection", 85 %) */
-.works__big--refl {
-  top: calc(106.19 * var(--u));
-  opacity: 0.85;
-  transform: scaleY(-1);
-}
-
 /* ---- Telefonraden ovanför ytan ---- */
 .works__above {
   position: absolute;
@@ -838,14 +832,6 @@ body {
   left: 0;
   width: 100%;
   height: calc(677 * var(--u));
-}
-
-/* Speglingen: samma rad, klippt vid ytan och vänd nedåt */
-.works__row--refl {
-  top: calc(-677 * var(--u));
-  overflow: hidden;
-  transform-origin: 0 100%;
-  transform: scaleY(-1);
 }
 
 /* En telefon: placeras av js/works.js med transform (vänsterkant och

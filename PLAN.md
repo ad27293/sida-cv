@@ -132,3 +132,6 @@ Greybox-versionen (del 1) ersätts helt.
   skärmformerna som masker med videon snedställd som i Figma och 22 % dämpning, Figmas lägen för
   varje plats, vatten- och krusningsbilderna, speglingen i 4 px-remsor och den stora telefonen
   (`big-body.webp`). Mobilen har Figmas mått igen.
+- [x] **23. Spegling i canvas.** Speglingen ritas i en canvas (telefonerna vända kring ytan och skurna
+  i remsor som förskjuts) i stället för med SVG-filter, som Safari ritar långsamt. Det ger jämn
+  rörelse även i Safari och på iPhone, så att karusellen tydligt glider åt vänster.

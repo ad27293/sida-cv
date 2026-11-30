@@ -96,7 +96,6 @@
   var textEl = root.querySelector("[data-works-text]");
   var scene = root.querySelector(".works__scene");
   var rowEl = root.querySelector("[data-row]");
-  var rowReflEl = root.querySelector("[data-row-refl]");
   var miniTrack = root.querySelector("[data-mini-track]");
   var miniBox = root.querySelector(".works__mini");
   var bigScreens = root.querySelectorAll("[data-big-screen]");
@@ -105,7 +104,6 @@
     videos[parseInt(v.getAttribute("data-works-video"), 10)] = v;
   });
   var dots = root.querySelectorAll("[data-works-dot]");
-  var waves = document.querySelectorAll("[data-waves]");
 
   function mod(n, m) {
     return ((n % m) + m) % m;
@@ -252,27 +250,21 @@
     var label = el("span", "mini__label", item);
     el("span", "", label);
     var phone = el("div", "mini__phone", item);
-    var refl = el("div", "mini__refl", item);
     return {
       item: item,
       label: label,
       screen: addScreen(frontFace(phone), 0),
-      refl: addScreen(frontFace(refl), 0),
+      x: null,
       j: null
     };
   }
 
   var rows = [];
-  var rowRefls = [];
   var minis = [];
   for (var i = 0; i < POOL; i++) {
     if (rowEl) rows.push(makeRowPhone(rowEl, true));
-    if (rowReflEl) rowRefls.push(makeRowPhone(rowReflEl, false));
     if (miniTrack) minis.push(makeMini(miniTrack));
   }
-
-  var bigRefl = root.querySelector("[data-big-refl]");
-  var bigReflScreen = bigRefl ? addScreen(bigRefl, 0) : null;
 
   // ---------- Läge ----------
   var s = 0; // var karusellen står; heltal = vila, decimaler = mitt i en glidning
@@ -316,10 +308,6 @@
       entry.screen.project = project;
       entry.screen.drawn = null;
     }
-    if (entry.refl && entry.refl.project !== project) {
-      entry.refl.project = project;
-      entry.refl.drawn = null;
-    }
     if (entry.label) entry.label.firstChild.textContent = PROJECTS[project].num;
   }
 
@@ -358,15 +346,17 @@
       var p = j - s;
 
       if (isDesktop) {
-        var st = slotState(p);
-        [rows[k], rowRefls[k]].forEach(function (entry) {
-          if (!entry) return;
-          setPhoneProject(entry, j, u);
-          layoutRowPhone(entry, st, u);
-        });
+        if (rows[k]) {
+          var st = slotState(p);
+          setPhoneProject(rows[k], j, u);
+          layoutRowPhone(rows[k], st, u);
+          rows[k].st = st;
+          rows[k].project = mod(j, 2);
+        }
       } else if (minis[k]) {
         setPhoneProject(minis[k], j, u);
-        minis[k].item.style.transform = "translate3d(" + ((MINI_LEFT + MINI_STEP * p) * u).toFixed(2) + "px,0,0)";
+        minis[k].x = MINI_LEFT + MINI_STEP * p;
+        minis[k].item.style.transform = "translate3d(" + (minis[k].x * u).toFixed(2) + "px,0,0)";
       }
     }
   }
@@ -453,10 +443,6 @@
     bigScreens.forEach(function (screen) {
       screen.setAttribute("data-project", String(project));
     });
-    if (bigReflScreen) {
-      bigReflScreen.project = project;
-      bigReflScreen.drawn = null;
-    }
     if (first || immediate || reduceMotion.matches) {
       renderInfo();
       return;
@@ -603,20 +589,235 @@
   // ---------- Ritslinga ----------
   var looping = false;
   var lastVideoTimes = [];
-  var WAVE_SPEED = 0.06; // vågornas fart i förhållande till vågtexturens storlek per sekund
+  // ---------- Spegling i vattnet (canvas) ----------
+  // Speglingen ritas i en canvas i stället för med SVG-filter: telefonerna
+  // ritas vända kring vattenytan och skurna i remsor (4 px på desktop, 2 px
+  // på mobil) som förskjuts i sidled. Remsmönstret flyttas nedåt hela tiden,
+  // så vågorna rör sig. Det är snabbt i alla webbläsare, även Safari.
+  var reflCanvas = root.querySelector("[data-refl]");
+  var miniReflCanvas = root.querySelector("[data-mini-refl]");
+  var rowBuf = document.createElement("canvas");
+  var miniBuf = document.createElement("canvas");
 
-  function moveWaves(now) {
-    if (reduceMotion.matches) return;
-    waves.forEach(function (wave) {
-      var size = parseFloat(wave.getAttribute("data-waves"));
-      // Vågtexturen innehåller två hela våglängder i höjdled. Den flyttas en
-      // våglängd och börjar sedan om (sömlöst), och hålls hela tiden så att
-      // den täcker hela ytan – annars kan webbläsaren klippa bort den och
-      // vågorna försvinner en stund.
-      var period = size / 2;
-      var phase = ((now / 1000) * WAVE_SPEED * size) % period;
-      var offset = wave.hasAttribute("data-waves-up") ? -phase : phase - period;
-      wave.setAttribute("y", offset.toFixed(1));
+  function loadImg(src) {
+    var img = new Image();
+    img.src = src;
+    return img;
+  }
+
+  function imgReady(img) {
+    return img.complete && img.naturalWidth > 0;
+  }
+
+  var BODY_IMGS = [1, 2, 3, 4].map(function (n) {
+    return loadImg("assets/img/works/body-0" + n + ".webp");
+  });
+  var BODY_SIZE = [[52.29, 363.5, 0], [108.73, 360, 0], [185.09, 363, 0], [186.75, 362.5, -3.32]];
+  var BIG_BODY = loadImg("assets/img/works/big-body.webp");
+  var MINI_FRAME = loadImg("assets/img/phone-frame.webp");
+
+  // Figmas skärmformer (samma som assets/img/works/mask-0X.svg)
+  var SCR = {
+    1: { y: 23.24, w: 43.16, h: 512.94, my: 21.742,
+         path: "M0 29.6323C0 25.9563 1.40717 22.4197 3.93264 19.7485L18.3193 4.53181C27.2591 -4.92368 43.16 1.40313 43.16 14.4156V454.082C43.16 467.219 26.9992 473.483 18.145 463.778L3.75829 448.008C1.34041 445.357 0 441.899 0 438.312V29.6323Z",
+         angle: -50.09, sy: 0.64 },
+    2: { y: 16.6, w: 133.63, h: 522.07, my: 8.128,
+         path: "M0 48.9095C0 37.7475 7.39943 27.9378 18.132 24.8714L101.762 0.977112C117.732 -3.58586 133.63 8.40575 133.63 25.0152V484.219C133.63 499.739 119.637 511.508 104.346 508.849L20.7165 494.305C8.74177 492.222 0 481.829 0 469.675V48.9095Z",
+         angle: -16.53, sy: 0.96 },
+    3: { y: 2.49, w: 144.42, h: 540.33, my: 8.18,
+         path: "M0 52.1475C0 40.9996 7.38114 31.1987 18.0955 28.1199L112.515 0.987699C128.494 -3.60386 144.42 8.39008 144.42 25.0153V502.638C144.42 518.087 130.548 529.838 115.31 527.298L20.89 511.561C8.83533 509.552 0 499.123 0 486.902V52.1475Z",
+         angle: -16.57, sy: 0.96 }
+  };
+  [1, 2, 3].forEach(function (a) {
+    var S = SCR[a];
+    S.clip = window.Path2D ? new Path2D(S.path) : null;
+    // rotate(θ) · scale(1, sy) · skewX(θ), som CSS-transformen på skärmen
+    var t = (S.angle * Math.PI) / 180;
+    var c = Math.cos(t);
+    var sn = Math.sin(t);
+    var tn = Math.tan(t);
+    S.m = [c, sn, c * tn - sn * S.sy, sn * tn + c * S.sy];
+  });
+
+  // Remsornas förskjutning: ett mönster som upprepar sig efter 52 remsor
+  var STRIP_N = 52;
+  var STRIPS = (function () {
+    var tau = Math.PI * 2;
+    var vals = [];
+    var max = 0;
+    for (var n = 0; n < STRIP_N; n++) {
+      var v = 0.62 * Math.sin((tau * n * 8) / STRIP_N + 0.4) +
+        0.3 * Math.sin((tau * n * 13) / STRIP_N + 1.9) +
+        0.18 * Math.sin((tau * n * 3) / STRIP_N + 2.7);
+      vals.push(v);
+      max = Math.max(max, Math.abs(v));
+    }
+    return vals.map(function (v) { return v / max; });
+  })();
+  var STRIPS_PER_SECOND = 6;
+
+  function wave(n, t) {
+    var x = mod(n - t, STRIP_N);
+    var i = Math.floor(x);
+    var f = x - i;
+    return STRIPS[i] * (1 - f) + STRIPS[(i + 1) % STRIP_N] * f;
+  }
+
+  function sizeCanvas(canvas, w, h) {
+    w = Math.max(1, Math.round(w));
+    h = Math.max(1, Math.round(h));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawCover(ctx, src, x, y, w, h) {
+    var sw = src.videoWidth || src.naturalWidth;
+    var sh = src.videoHeight || src.naturalHeight;
+    if (!sw || !sh) return;
+    var scale = Math.max(w / sw, h / sh);
+    var cw = w / scale;
+    var ch = h / scale;
+    ctx.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, x, y, w, h);
+  }
+
+  // En telefon i raden, i Figmas koordinater (samma lager som i HTML:en)
+  function drawRowPhone(ctx, e) {
+    var st = e.st;
+    if (!st || st.alpha <= 0.001) return;
+    ctx.save();
+    ctx.translate(st.L, st.T);
+    [1, 2, 3].forEach(function (a) {
+      var w = 1 - Math.abs(st.a - a);
+      var media = e.scr[a].media;
+      var S = SCR[a];
+      if (w <= 0 || !media.width || !S.clip) return;
+      var g = MEDIA[a][e.project === 1 ? "soc" : "app"];
+      ctx.save();
+      ctx.globalAlpha = w * st.alpha;
+      ctx.translate(14.94, S.y);
+      ctx.translate(0, S.my);
+      ctx.clip(S.clip);
+      ctx.translate(0, -S.my);
+      ctx.save();
+      ctx.translate(g.x + g.w / 2, g.y + g.h / 2);
+      ctx.transform(S.m[0], S.m[1], S.m[2], S.m[3], 0, 0);
+      ctx.drawImage(media, -g.w / 2, -g.h / 2, g.w, g.h);
+      ctx.restore();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+      ctx.fillRect(0, 0, S.w, S.h);
+      ctx.restore();
+    });
+    ctx.globalCompositeOperation = "multiply";
+    for (var b = 0; b < 4; b++) {
+      var wb = 1 - Math.abs(st.a - b);
+      if (wb <= 0 || !imgReady(BODY_IMGS[b])) continue;
+      var bs = BODY_SIZE[b];
+      ctx.globalAlpha = wb * st.alpha;
+      ctx.drawImage(BODY_IMGS[b], 0, bs[2], bs[0], bs[1]);
+    }
+    ctx.restore();
+  }
+
+  // Den stora telefonen (kropp, skärm och ö), i rutan 304 × 628
+  function drawBig(ctx) {
+    if (imgReady(BIG_BODY)) ctx.drawImage(BIG_BODY, 0, 0, 304.006, 628.026);
+    ctx.save();
+    roundRect(ctx, 19.55, 27.37, 267.478, 581.1, 35.977);
+    ctx.clip();
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(19.55, 27.37, 267.478, 581.1);
+    var src = sourceFor(Math.max(bigProject, 0));
+    if (src) drawCover(ctx, src, 19.55, 27.37, 267.478, 581.1);
+    ctx.restore();
+    ctx.fillStyle = "#000";
+    roundRect(ctx, 110.28, 33.63, 85.249, 25.809, 12.905);
+    ctx.fill();
+  }
+
+  function drawReflection(now) {
+    if (!reflCanvas || !reflCanvas.offsetWidth) return;
+    var u = scene.offsetWidth / 1440;
+    var k = u * Math.min(window.devicePixelRatio || 1, 2);
+    var W = 1440 * k;
+    var H = 277 * k;
+    sizeCanvas(reflCanvas, W, H);
+    sizeCanvas(rowBuf, W, H);
+    W = reflCanvas.width;
+
+    // 1. Telefonraden mellan y 400 och vattenytan (677), som ska speglas
+    var b = rowBuf.getContext("2d");
+    b.setTransform(1, 0, 0, 1, 0, 0);
+    b.clearRect(0, 0, rowBuf.width, rowBuf.height);
+    b.setTransform(k, 0, 0, k, 0, -400 * k);
+    rows.forEach(function (e) { drawRowPhone(b, e); });
+
+    // 2. Den stora telefonens spegling (85 %) och raden i vågiga remsor
+    var o = reflCanvas.getContext("2d");
+    o.setTransform(1, 0, 0, 1, 0, 0);
+    o.globalAlpha = 1;
+    o.clearRect(0, 0, reflCanvas.width, reflCanvas.height);
+    o.save();
+    o.setTransform(k, 0, 0, -k, 116.1 * k, (106.19 + 628.026) * k);
+    o.globalAlpha = 0.85;
+    drawBig(o);
+    o.restore();
+
+    var t = reduceMotion.matches ? 0 : (now / 1000) * STRIPS_PER_SECOND;
+    for (var y = 0; y < 277; y += 4) {
+      // ±3 px vid ytan, ±9 px längre ner (som remsorna i Figma)
+      var amp = 9 * (0.33 + 0.67 * Math.min(1, y / 208));
+      var off = amp * wave(y / 4, t);
+      o.setTransform(1, 0, 0, -1, off * k, (y + 4) * k);
+      o.drawImage(rowBuf, 0, (277 - y - 4) * k, W, 4 * k, 0, 0, W, 4 * k);
+    }
+  }
+
+  // Mobil: de små telefonernas spegling, 30 px under ytan
+  function drawMiniReflection(now) {
+    if (!miniReflCanvas || !miniReflCanvas.offsetWidth) return;
+    var u = miniBox.offsetWidth / 264;
+    var k = u * Math.min(window.devicePixelRatio || 1, 2);
+    sizeCanvas(miniReflCanvas, 264 * k, 30 * k);
+    sizeCanvas(miniBuf, 46.47 * k, 30 * k);
+    var o = miniReflCanvas.getContext("2d");
+    o.setTransform(1, 0, 0, 1, 0, 0);
+    o.globalAlpha = 1;
+    o.clearRect(0, 0, miniReflCanvas.width, miniReflCanvas.height);
+    var b = miniBuf.getContext("2d");
+    var t = reduceMotion.matches ? 0 : (now / 1000) * STRIPS_PER_SECOND;
+
+    minis.forEach(function (m) {
+      if (m.x === null || m.x < -47 || m.x > 264) return;
+      // Telefonens nedersta 30 px: skärmen och ramen ovanpå
+      b.setTransform(1, 0, 0, 1, 0, 0);
+      b.clearRect(0, 0, miniBuf.width, miniBuf.height);
+      b.setTransform(k, 0, 0, k, 0, -66 * k);
+      if (m.screen.canvas.width) {
+        b.save();
+        roundRect(b, 3.65, 4.1, 39.16, 88.4, 5.5);
+        b.clip();
+        b.drawImage(m.screen.canvas, 3.65, 4.1, 39.16, 88.4);
+        b.restore();
+      }
+      if (imgReady(MINI_FRAME)) b.drawImage(MINI_FRAME, 0, 0, 46.47, 96);
+      for (var y = 0; y < 30; y += 2) {
+        o.globalAlpha = 0.6 - 0.45 * Math.min(1, y / 28);
+        var off = 1.2 * wave(y / 2, t);
+        o.setTransform(1, 0, 0, -1, (m.x + off) * k, (y + 2) * k);
+        o.drawImage(miniBuf, 0, (30 - y - 2) * k, miniBuf.width, 2 * k, 0, 0, miniBuf.width, 2 * k);
+      }
     });
   }
 
@@ -647,7 +848,11 @@
       drawScreen(screen, newFrames);
     });
 
-    moveWaves(now);
+    if (desktop.matches) {
+      drawReflection(now);
+    } else {
+      drawMiniReflection(now);
+    }
     window.requestAnimationFrame(frame);
   }
 
@@ -659,7 +864,7 @@
   }
 
   function resize() {
-    rows.concat(rowRefls).forEach(function (entry) { entry.u = null; });
+    rows.forEach(function (entry) { entry.u = null; });
     screens.forEach(sizeScreen);
     layoutDirty = true;
     startLoop();
