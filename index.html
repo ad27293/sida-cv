@@ -205,7 +205,104 @@
       <p class="name-band__name thin-letters" lang="sv">Aicha El Ouni</p>
     </section>
 
-    <section class="museum" aria-labelledby="museum-title">
+    <section class="museum" aria-labelledby="museum-title" data-museum>
+      <div class="museum__sticky">
+        <div class="museum__stage">
+          <h2 class="museum__title display" id="museum-title"><span>My</span> <span>artmuseum</span></h2>
+          <p class="museum__tech thin-letters" data-museum-tech aria-live="polite"></p>
+
+          <div class="museum__scene">
+            <!-- Kameran (telefon i kameraläge) -->
+            <div class="camera">
+              <div class="camera__finder"></div>
+              <span class="camera__bar camera__bar--top"></span>
+              <span class="camera__bar camera__bar--bottom"></span>
+              <span class="camera__lamp" aria-hidden="true"><span class="camera__lamp-arm"></span><span class="camera__lamp-shade"></span><span class="camera__lamp-glow"></span></span>
+              <span class="camera__sign"></span>
+              <span class="camera__zoom" aria-hidden="true"><span class="camera__zoom-dot"></span><span style="--x:120.5">0,5</span><span style="--x:155.5">1x</span><span style="--x:186.5">2</span><span style="--x:216.5">4</span><span style="--x:246.5">8</span></span>
+              <span class="camera__last" aria-hidden="true"><span class="camera__thumb" data-museum-thumb></span></span>
+              <span class="camera__mode" aria-hidden="true"><span class="camera__mode-active"></span><span class="camera__mode-video">VIDEO</span><span class="camera__mode-photo">BILD</span></span>
+              <span class="camera__flip" aria-hidden="true"><svg viewBox="0 0 23 23"><path d="M1 6v4h4M22 17v-4h-4"/><path d="M19.64 8.63a9 9 0 0 0-14.24-3.23L.96 9.58m21.08 3.84-4.45 4.18a9 9 0 0 1-14.23-3.22"/></svg></span>
+              <button class="camera__shutter" type="button" data-museum-shutter aria-label="Ta en bild" data-i18n-aria="shutterLabel"></button>
+            </div>
+
+          <figure class="art" data-art="0" data-tech="Charcoal">
+            <span class="art__bevel art__bevel--top"></span>
+            <span class="art__bevel art__bevel--bottom"></span>
+            <span class="art__bevel art__bevel--left"></span>
+            <span class="art__bevel art__bevel--right"></span>
+            <span class="art__lip"></span>
+            <span class="art__mat"></span>
+            <picture class="art__work">
+              <source srcset="assets/img/art-squid.webp" type="image/webp">
+              <img src="assets/img/art-squid.jpg" alt="Kolteckning: porträtt av en kvinna med pannlugg" data-i18n-alt="art0Alt" width="390" height="488">
+            </picture>
+            <span class="art__light"></span>
+            <span class="art__focus"></span>
+            <span class="art__tone"></span>
+          </figure>
+          <figure class="art" data-art="1" data-tech="Acrylic">
+            <span class="art__bevel art__bevel--top"></span>
+            <span class="art__bevel art__bevel--bottom"></span>
+            <span class="art__bevel art__bevel--left"></span>
+            <span class="art__bevel art__bevel--right"></span>
+            <span class="art__lip"></span>
+            <span class="art__mat"></span>
+            <picture class="art__work">
+              <source srcset="assets/img/art-vallmo.webp" type="image/webp">
+              <img src="assets/img/art-vallmo.jpg" alt="Akrylmålning: flicka med halmhatt i ett vallmofält" data-i18n-alt="art1Alt" width="390" height="488">
+            </picture>
+            <span class="art__light"></span>
+            <span class="art__focus"></span>
+            <span class="art__tone"></span>
+          </figure>
+          <figure class="art" data-art="2" data-tech="Charcoal">
+            <span class="art__bevel art__bevel--top"></span>
+            <span class="art__bevel art__bevel--bottom"></span>
+            <span class="art__bevel art__bevel--left"></span>
+            <span class="art__bevel art__bevel--right"></span>
+            <span class="art__lip"></span>
+            <span class="art__mat"></span>
+            <picture class="art__work">
+              <source srcset="assets/img/art-krom.webp" type="image/webp">
+              <img src="assets/img/art-krom.jpg" alt="Kolteckning: ansikte i blank krom" data-i18n-alt="art2Alt" width="390" height="488">
+            </picture>
+            <span class="art__light"></span>
+            <span class="art__focus"></span>
+            <span class="art__tone"></span>
+          </figure>
+          <figure class="art" data-art="3" data-tech="Charcoal">
+            <span class="art__bevel art__bevel--top"></span>
+            <span class="art__bevel art__bevel--bottom"></span>
+            <span class="art__bevel art__bevel--left"></span>
+            <span class="art__bevel art__bevel--right"></span>
+            <span class="art__lip"></span>
+            <span class="art__mat"></span>
+            <picture class="art__work">
+              <source srcset="assets/img/art-hatt.webp" type="image/webp">
+              <img src="assets/img/art-hatt.jpg" alt="Kolteckning: figur med cowboyhatt" data-i18n-alt="art3Alt" width="390" height="488">
+            </picture>
+            <span class="art__light"></span>
+            <span class="art__focus"></span>
+            <span class="art__tone"></span>
+          </figure>
+
+            <svg class="museum__cone" viewBox="0 0 321.356 351" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="museum-cone-blur" x="0" y="0" width="321.356" height="351" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5"/></filter>
+                <linearGradient id="museum-cone-fill" x1="160.678" y1="10.5" x2="160.678" y2="340.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFECC4" stop-opacity="0.45"/>
+                  <stop offset="0.45" stop-color="#FFECC4" stop-opacity="0.14"/>
+                  <stop offset="1" stop-color="#FFECC4" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path filter="url(#museum-cone-blur)" d="M112.678 10.5h96l102 330h-300l102-330Z" fill="url(#museum-cone-fill)" stroke="#000"/>
+            </svg>
+            <span class="camera__flash" data-museum-flash></span>
+            <span class="museum__wash" data-museum-wash></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title" data-theme="dark">
@@ -214,6 +311,7 @@
 
   <script src="js/main.js" defer></script>
   <script src="js/works.js" defer></script>
+  <script src="js/museum.js" defer></script>
   <script src="js/i18n.js" defer></script>
 </body>
 </html>

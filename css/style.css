@@ -1019,3 +1019,546 @@ body {
   line-height: 1.2;
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   My artmuseum
+   Scenen ritas i Figmas koordinater (1440 × 865) multiplicerade med --u.
+   Sektionen är högre än skärmen; scenen står still (sticky) medan man
+   skrollar och tavlorna glider in i kamerans sökare en i taget.
+   När sista tavlan passerat skrollar sidan vidare som vanligt.
+   Mobil: samma scen i 62 % storlek, beskuren och centrerad på kameran,
+   med rubriken överst (som i Figma).
+   ========================================================================== */
+.museum {
+  /* --m: mobilens enhet (1 px vid 407 px bredd), --u: scenens enhet */
+  --m: min(1.5px, 0.24570vw, 0.16667vh);
+  --u: calc(0.62 * var(--m));
+  --scroll-len: 240vh;
+  position: relative;
+  height: calc(100vh + var(--scroll-len));
+  background: var(--c-museum);
+}
+
+.museum__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.museum__stage {
+  position: relative;
+  flex: none;
+  width: calc(407 * var(--m));
+  height: calc(600 * var(--m));
+}
+
+.museum__title {
+  position: relative;
+  z-index: 3;
+  padding-top: calc(28 * var(--m));
+  font-size: calc(24 * var(--m));
+  line-height: calc(70 * var(--m));
+  text-align: center;
+  white-space: nowrap;
+}
+
+.museum__tech {
+  display: none;
+}
+
+.museum__scene {
+  position: absolute;
+  top: calc(70 * var(--m));
+  left: calc(-243 * var(--m));
+  width: calc(1440 * var(--u));
+  height: calc(865 * var(--u));
+}
+
+/* ---------- Kameran ---------- */
+.camera {
+  position: absolute;
+  top: calc(93 * var(--u));
+  left: calc(564 * var(--u));
+  width: calc(311 * var(--u));
+  height: calc(680 * var(--u));
+  overflow: hidden;
+  border-radius: calc(31 * var(--u));
+}
+
+.camera > * {
+  position: absolute;
+}
+
+.camera__finder {
+  top: calc(100 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(418 * var(--u));
+  background:
+    radial-gradient(calc(190 * var(--u)) calc(220 * var(--u)) at calc(155.5 * var(--u)) calc(186 * var(--u)),
+      #fff8e8, rgba(255, 240, 212, 0.8) 30%, rgba(250, 232, 200, 0.35) 60%, rgba(250, 232, 200, 0)),
+    var(--c-white);
+}
+
+.camera__bar {
+  left: 0;
+  width: calc(317 * var(--u));
+  background: rgba(88, 88, 88, 0.53);
+}
+
+.camera__bar--top {
+  top: 0;
+  height: calc(100 * var(--u));
+}
+
+.camera__bar--bottom {
+  top: calc(518 * var(--u));
+  left: calc(-6 * var(--u));
+  height: calc(162 * var(--u));
+}
+
+.camera__lamp {
+  top: calc(110 * var(--u));
+  left: calc(100.5 * var(--u));
+  width: calc(110 * var(--u));
+  height: calc(30 * var(--u));
+}
+
+.camera__lamp > span {
+  position: absolute;
+}
+
+.camera__lamp-arm {
+  top: calc(12 * var(--u));
+  left: calc(53 * var(--u));
+  width: calc(4 * var(--u));
+  height: calc(18 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: linear-gradient(to right, #785c30, #d6b46e 50%, #6e542c);
+}
+
+.camera__lamp-shade {
+  top: calc(2 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(12 * var(--u));
+  border-radius: calc(6 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));
+  background: linear-gradient(to bottom, #e8c880, #b08a4a 45%, #604824);
+  box-shadow: 0 calc(3 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.35);
+}
+
+.camera__lamp-glow {
+  top: calc(13 * var(--u));
+  left: calc(7 * var(--u));
+  width: calc(96 * var(--u));
+  height: calc(3 * var(--u));
+  border-radius: calc(1.5 * var(--u));
+  background: #fff2d1;
+  filter: blur(calc(1 * var(--u)));
+}
+
+.camera__sign {
+  top: calc(419 * var(--u));
+  left: calc(286 * var(--u));
+  width: calc(18 * var(--u));
+  height: calc(11 * var(--u));
+  border-radius: calc(1 * var(--u));
+  background: #171b23;
+  opacity: 0.85;
+  box-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.2);
+}
+
+.camera__zoom,
+.camera__mode {
+  inset: 0;
+  font-size: calc(11 * var(--u));
+  font-weight: 500;
+  line-height: calc(10 * var(--u));
+}
+
+.camera__zoom > span {
+  position: absolute;
+  top: calc(481 * var(--u));
+  left: calc(var(--x) * var(--u));
+  color: #3d3b38;
+  transform: translateX(-50%);
+}
+
+.camera__zoom > .camera__zoom-dot {
+  top: calc(471 * var(--u));
+  left: calc(141 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: 50%;
+  background: #e0e0e0;
+  transform: none;
+}
+
+.camera__mode::before,
+.camera__mode-active {
+  content: "";
+  position: absolute;
+  background: rgba(38, 38, 38, 0.19);
+}
+
+.camera__mode::before {
+  top: calc(618 * var(--u));
+  left: calc(92 * var(--u));
+  width: calc(130 * var(--u));
+  height: calc(36 * var(--u));
+  border-radius: calc(18 * var(--u));
+}
+
+.camera__mode-active {
+  top: calc(620 * var(--u));
+  left: calc(154 * var(--u));
+  width: calc(66 * var(--u));
+  height: calc(32 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: rgba(38, 38, 38, 0.34);
+}
+
+.camera__mode-video,
+.camera__mode-photo {
+  position: absolute;
+  top: calc(631 * var(--u));
+  color: #ebeccd;
+  transform: translateX(-50%);
+}
+
+.camera__mode-video {
+  left: calc(127.5 * var(--u));
+}
+
+.camera__mode-photo {
+  left: calc(186.5 * var(--u));
+}
+
+.camera__last,
+.camera__flip {
+  top: calc(617 * var(--u));
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.camera__last {
+  left: calc(24 * var(--u));
+  background: #747474;
+}
+
+/* Senaste bild: miniatyr av den tavla som fotades senast */
+.camera__thumb {
+  position: absolute;
+  top: calc(-5.96 * var(--u));
+  left: calc(-0.95 * var(--u));
+  width: calc(39.9 * var(--u));
+  height: calc(49.926 * var(--u));
+  background: center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.camera__thumb.has-photo {
+  opacity: 1;
+}
+
+.camera__flip {
+  left: calc(252 * var(--u));
+  background: rgba(38, 38, 38, 0.19);
+}
+
+.camera__flip svg {
+  position: absolute;
+  top: calc(7 * var(--u));
+  left: calc(7 * var(--u));
+  width: calc(23 * var(--u));
+  height: calc(23 * var(--u));
+  fill: none;
+  stroke: var(--c-white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Avtryckaren: vit ring och vit fylld cirkel */
+.camera__shutter {
+  top: calc(529 * var(--u));
+  left: calc(125 * var(--u));
+  width: calc(61 * var(--u));
+  height: calc(61 * var(--u));
+  border: 1px solid var(--c-white);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--c-white) calc(26.5 * var(--u)), transparent calc(26.5 * var(--u) + 0.5px)),
+    rgba(0, 0, 0, 0.1);
+  transition: transform 0.12s ease;
+}
+
+.camera__shutter:active {
+  transform: scale(0.92);
+}
+
+.camera__shutter:focus-visible {
+  outline: 2px solid var(--c-black);
+  outline-offset: 2px;
+}
+
+/* ---------- Tavlorna ---------- */
+.art {
+  position: absolute;
+  top: calc(229 * var(--u));
+  left: calc(285 * var(--u));
+  width: calc(245 * var(--u));
+  height: calc(294 * var(--u));
+  margin: 0;
+  border-radius: calc(1 * var(--u));
+  background: #4e301c;
+  filter:
+    drop-shadow(0 calc(3 * var(--u)) calc(1.5 * var(--u)) rgba(0, 0, 0, 0.6))
+    drop-shadow(0 calc(14 * var(--u)) calc(9 * var(--u)) rgba(0, 0, 0, 0.55));
+  will-change: transform, opacity;
+}
+
+.art > * {
+  position: absolute;
+  display: block;
+}
+
+.art__bevel--top,
+.art__bevel--bottom {
+  left: 0;
+  width: 100%;
+  height: calc(11 * var(--u));
+}
+
+.art__bevel--left,
+.art__bevel--right {
+  top: 0;
+  width: calc(11 * var(--u));
+  height: 100%;
+}
+
+.art__bevel--top {
+  top: 0;
+  background: linear-gradient(#ba8456, #805230);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 11 * var(--u)) 100%, calc(11 * var(--u)) 100%);
+}
+
+.art__bevel--bottom {
+  bottom: 0;
+  background: linear-gradient(#341e11, #1e1109);
+  clip-path: polygon(calc(11 * var(--u)) 0, calc(100% - 11 * var(--u)) 0, 100% 100%, 0 100%);
+}
+
+.art__bevel--left {
+  left: 0;
+  background: linear-gradient(to right, #70482a, #56361f);
+  clip-path: polygon(0 0, 100% calc(11 * var(--u)), 100% calc(100% - 11 * var(--u)), 0 100%);
+}
+
+.art__bevel--right {
+  right: 0;
+  background: linear-gradient(to right, #462b19, #321e11);
+  clip-path: polygon(100% 0, 100% 100%, 0 calc(100% - 11 * var(--u)), 0 calc(11 * var(--u)));
+}
+
+.art__lip {
+  top: calc(9.5 * var(--u));
+  left: calc(9.5 * var(--u));
+  width: calc(226 * var(--u));
+  height: calc(275 * var(--u));
+  background: #2a190e;
+}
+
+.art__mat,
+.art__light {
+  top: calc(11 * var(--u));
+  left: calc(11 * var(--u));
+  width: calc(223 * var(--u));
+  height: calc(272 * var(--u));
+}
+
+.art__mat {
+  background: #faf8f3;
+  box-shadow: inset 0 calc(3 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+
+.art__work {
+  top: calc(25 * var(--u));
+  left: calc(25 * var(--u));
+  width: calc(195 * var(--u));
+  height: calc(244 * var(--u));
+}
+
+.art__work img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Svag inre skugga på konstverket */
+.art__work::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.2);
+}
+
+.art__light {
+  background: linear-gradient(to bottom, rgba(255, 240, 215, 0.18), rgba(255, 240, 215, 0) 45%, rgba(0, 0, 0, 0.18));
+}
+
+/* Gul fokusruta när kameran tar en bild */
+.art__focus {
+  top: calc(53 * var(--u));
+  left: calc(54 * var(--u));
+  width: calc(137 * var(--u));
+  height: calc(160 * var(--u));
+  border: max(1px, calc(1.2 * var(--u))) solid #ffd426;
+  opacity: 0;
+}
+
+.art.is-focusing .art__focus {
+  animation: museum-focus 0.6s ease;
+}
+
+@keyframes museum-focus {
+  0% { opacity: 0; transform: scale(1.12); }
+  25% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Vit toning över tavlor som inte är i sökaren */
+.art__tone {
+  top: calc(-7 * var(--u));
+  left: calc(-4 * var(--u));
+  width: calc(249 * var(--u));
+  height: calc(301 * var(--u));
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Ljuskägla, blixt ---------- */
+.museum__cone {
+  position: absolute;
+  top: calc((219 - 10.5) * var(--u));
+  left: calc((569.5 - 10.678) * var(--u));
+  width: calc(321.356 * var(--u));
+  height: calc(351 * var(--u));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.camera__flash,
+.museum__wash {
+  position: absolute;
+  pointer-events: none;
+  background: var(--c-white);
+  opacity: 0;
+}
+
+.camera__flash {
+  top: calc(93 * var(--u));
+  left: calc(564 * var(--u));
+  width: calc(311 * var(--u));
+  height: calc(680 * var(--u));
+  border-radius: calc(31 * var(--u));
+}
+
+.museum__wash {
+  inset: -50vh -50vw;
+}
+
+.museum.is-flashing .camera__flash {
+  animation: museum-flash 0.5s ease-out;
+}
+
+.museum.is-flashing .museum__wash {
+  animation: museum-wash 0.5s ease-out;
+}
+
+@keyframes museum-flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes museum-wash {
+  0% { opacity: 0.75; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .museum {
+    --u: min(1px, 0.069444vw, 0.115607vh);
+    --scroll-len: 260vh;
+  }
+
+  .museum__stage {
+    width: calc(1440 * var(--u));
+    height: calc(865 * var(--u));
+  }
+
+  .museum__scene {
+    top: 0;
+    left: 0;
+  }
+
+  .museum__title {
+    position: absolute;
+    top: calc(273 * var(--u));
+    left: calc(942 * var(--u));
+    padding: 0;
+    font-size: calc(48 * var(--u));
+    line-height: calc(70 * var(--u));
+    text-align: left;
+  }
+
+  .museum__title span {
+    display: block;
+  }
+
+  .museum__tech {
+    position: absolute;
+    z-index: 3;
+    top: calc(455 * var(--u));
+    left: calc(942 * var(--u));
+    display: block;
+    padding-left: calc(30 * var(--u));
+    font-family: var(--ff-thin-rounded);
+    font-size: calc(20 * var(--u));
+    font-weight: 100;
+    line-height: 1.2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .museum__tech::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(14 * var(--u));
+    width: calc(3 * var(--u));
+    height: calc(3 * var(--u));
+    border-radius: 50%;
+    background: currentColor;
+    transform: translateY(-50%);
+  }
+
+  .museum__tech.is-visible {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum.is-flashing .camera__flash,
+  .museum.is-flashing .museum__wash,
+  .art.is-focusing .art__focus {
+    animation-duration: 0.01s;
+  }
+}

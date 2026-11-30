@@ -104,7 +104,7 @@ Greybox-versionen (del 1) ersätts helt.
 - [x] **12. About.** Svart sektion med porträtt, presentation och CV-raderna Profil, Utbildning,
   Kompetenser och Verktyg med ikoner.
 - [x] **13. About me.** "About me" och det stora namnet AICHA EL OUNI.
-- [ ] **14. My artmuseum.** Kamera-telefon, inramade tavlor, ljuskägla, skrollstyrd karusell och
+- [x] **14. My artmuseum.** Kamera-telefon, inramade tavlor, ljuskägla, skrollstyrd karusell och
   kameraknapp med blixt.
 - [ ] **15. Contact.** Svart sektion med CONTACT, ingress, rader med ikoner och språkval.
 - [ ] **16. Språk, responsivitet och kontroll.** Översättningar, jämförelse mot Figma vid 407 och
