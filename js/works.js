@@ -550,12 +550,14 @@
     userGo(next);
   }
 
+  // Pilarna flyttar karusellen åt det håll de pekar: vänsterpilen åt
+  // vänster (samma håll som den glider av sig själv), högerpilen åt höger
   root.querySelector("[data-works-prev]").addEventListener("click", function () {
-    userStep(target - 1);
+    userStep(target + 1);
   });
 
   root.querySelector("[data-works-next]").addEventListener("click", function () {
-    userStep(target + 1);
+    userStep(target - 1);
   });
 
   // Klick på telefon nr k i raden (desktop) flyttar fram k steg så att den
@@ -593,10 +595,10 @@
   root.addEventListener("keydown", function (event) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      userStep(target + 1);
+      userStep(target - 1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      userStep(target - 1);
+      userStep(target + 1);
     }
   });
 
